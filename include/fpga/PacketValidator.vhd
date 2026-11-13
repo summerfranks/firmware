@@ -48,35 +48,45 @@ end PacketValidator;
 architecture PacketValidatorImplemenatation of PacketValidator is
 
 	constant PayloadTypeFilterwheelPos : std_logic_vector(15 downto 0) := x"4006";
+	-- needs 16 bytes for its header, type/length fields, CRC, and footer.
+	constant MaxPayloadLen : natural := (2 ** PeekRamDepth) - 17;
 
-	signal LastFooterFound : std_logic;
+	--~ signal LastFooterFound : std_logic;
 	
   begin
   
-  	process (clk, rst, FooterFound)
+	process (clk, rst)
 	  begin
 	  
 		if (rst = '1') then
 		  
-			LastFooterFound <= '0';
+			--~ LastFooterFound <= '0';
 			PacketFound <= '0';
 			
 		else
 		
 		  if ( (clk'event) and (clk = '1') ) then
 		  
-			LastFooterFound <= FooterFound;
+			--~ LastFooterFound <= FooterFound;
 
-			if ( (LastFooterFound = '0') and (FooterFound = '1') ) then
+			--~ if ( (LastFooterFound = '0') and (FooterFound = '1') ) then
 			
-				if ( (HeaderEndPos + std_logic_vector(to_unsigned(12, PeekRamDepth)) + PayloadLen) = FooterEndPos) then
+				--~ if ( (HeaderEndPos + std_logic_vector(to_unsigned(12, PeekRamDepth)) + PayloadLen) = FooterEndPos) then
 				
 					--~ --Crc calc isn't right yet...if (PacketCrc = CalcCrc) then 
 
-						PacketFound <= '1'; 
+						--~ PacketFound <= '1'; 
 					
 					--~ end if;
 					
+			if FooterFound = '1' then
+			
+				if (HeaderFound = '1') and
+				   (unsigned(PayloadLen) <= to_unsigned(MaxPayloadLen, PayloadLen'length)) and
+				   (unsigned(HeaderEndPos) + to_unsigned(12, PeekRamDepth) + resize(unsigned(PayloadLen), PeekRamDepth) = unsigned(FooterEndPos)) and
+				   (PacketCrc = CalcCrc) then
+				
+					PacketFound <= '1';
 				else
 				
 					PacketFound <= '0'; 

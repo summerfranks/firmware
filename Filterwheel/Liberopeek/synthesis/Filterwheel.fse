@@ -28,15 +28,3 @@ fsm_state_encoding {31594591} 10 {10}
 fsm_state_encoding {31594591} 11 {11}
 
 fsm_registers {31594591} {BytePos[1]}  {BytePos[0]} 
-
-fsm_encoding {31594592} sequential
-
-fsm_state_encoding {31594592} 00 {00}
-
-fsm_state_encoding {31594592} 01 {01}
-
-fsm_state_encoding {31594592} 10 {10}
-
-fsm_state_encoding {31594592} 11 {11}
-
-fsm_registers {31594592} {BytePos[1]}  {BytePos[0]} 

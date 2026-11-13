@@ -53,6 +53,7 @@ architecture PeekRamReaderImplemenatation of PeekRamReader is
 	signal LastStart : std_logic;
 	signal Done_i : std_logic;
 	signal DataOut_i : std_logic_vector((NumBytes * 8) - 1 downto 0);
+	signal ReadValid : std_logic;
 	
   begin
   
@@ -64,10 +65,12 @@ architecture PeekRamReaderImplemenatation of PeekRamReader is
 		if (rst = '1') then
 		  
 			DataOut <= (others => '0');
+			PeekRamAddress <= (others => '0');
 			CurrentByte <= NumBytes;
 			LastStart <= '0';
 			Done_i <= '1';
 			DataOut_i <= (others => '0');
+			ReadValid <= '0';
 		
 		else
 		
@@ -80,20 +83,30 @@ architecture PeekRamReaderImplemenatation of PeekRamReader is
 				PeekRamAddress <= StartAddress; 
 				CurrentByte <= 0;
 				Done_i <= '0';
+				ReadValid <= '0';
 			
 			else
 			
 				if (CurrentByte < NumBytes) then
 				
-					DataOut_i((((CurrentByte + 1) * 8) - 1) downto (CurrentByte * 8)) <= PeekRamByte;
-					CurrentByte <= CurrentByte + 1;
+					--~ DataOut_i((((CurrentByte + 1) * 8) - 1) downto (CurrentByte * 8)) <= PeekRamByte;
+					--~ CurrentByte <= CurrentByte + 1;
 					--~ PeekRamAddress <= StartAddress + std_logic_vector(to_unsigned(CurrentByte + 1, PeekRamDepth)); --wtf even does this?? lol
+					
+					if ReadValid = '0' then
+						ReadValid <= '1';
+					else
+						DataOut_i((((CurrentByte + 1) * 8) - 1) downto (CurrentByte * 8)) <= PeekRamByte;
+						CurrentByte <= CurrentByte + 1;
+					end if;
+
 					PeekRamAddress <= PeekRamAddress + std_logic_vector(to_unsigned(1, PeekRamDepth));
 					
 				else
 				
 					Done_i <= '1';
 					DataOut <= DataOut_i;
+					ReadValid <= '0';
 					
 				end if;
 				

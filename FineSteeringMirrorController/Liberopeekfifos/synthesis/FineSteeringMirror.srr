@@ -1,9 +1,9 @@
 #Build: Synplify Pro (R) T-2022.09M-SP2-1, Build 179R, Jun 27 2023
 #install: /home/summer/microchip/Libero_SoC_v2023.2/SynplifyPro
 #OS: Linux 
-#Hostname: homework2
+#Hostname: homework
 
-# Thu Oct 15 19:43:16 2026
+# Fri Nov 13 13:50:11 2026
 
 #Implementation: synthesis
 
@@ -17,9 +17,9 @@ Tool: Synplify Pro (R)
 Build: T-2022.09M-SP2-1
 Install: /home/summer/microchip/Libero_SoC_v2023.2/SynplifyPro
 OS: Linux Mint 22.3
-Hostname: homework2
+Hostname: homework
 max virtual memory: unlimited (bytes)
-max user processes: 190989
+max user processes: 126468
 max stack size: 8388608 (bytes)
 
 
@@ -38,9 +38,9 @@ Tool: Synplify Pro (R)
 Build: T-2022.09M-SP2-1
 Install: /home/summer/microchip/Libero_SoC_v2023.2/SynplifyPro
 OS: Linux Mint 22.3
-Hostname: homework2
+Hostname: homework
 max virtual memory: unlimited (bytes)
-max user processes: 190989
+max user processes: 126468
 max stack size: 8388608 (bytes)
 
 
@@ -92,13 +92,12 @@ Synopsys VHDL Compiler, Version comp202209synp2, Build 179R, Built Jun 27 2023 0
 @N: CD140 :	| Using the VHDL 2008 Standard for file '/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/Main.vhd'.
 VHDL syntax check successful!
 @N: CD231 :"/home/summer/microchip/Libero_SoC_v2023.2/SynplifyPro/lib/vhd2008/std1164.vhd":889:16:889:17|Using onehot encoding for type mvl9plus. For example, enumeration 'U' is mapped to "1000000000".
-File /home/summer/projects/CGraph/firmware/include/fpga/PeekRamReader.vhd changed - recompiling
 
 At c_vhdl Exit (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 144MB peak: 144MB)
 
 
 Process completed successfully.
-# Thu Oct 15 19:43:16 2026
+# Fri Nov 13 13:50:11 2026
 
 ###########################################################]
 ###########################################################[
@@ -112,9 +111,9 @@ Tool: Synplify Pro (R)
 Build: T-2022.09M-SP2-1
 Install: /home/summer/microchip/Libero_SoC_v2023.2/SynplifyPro
 OS: Linux Mint 22.3
-Hostname: homework2
+Hostname: homework
 max virtual memory: unlimited (bytes)
-max user processes: 190989
+max user processes: 126468
 max stack size: 8388608 (bytes)
 
 
@@ -164,7 +163,7 @@ At c_ver Exit (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory
 
 
 Process completed successfully.
-# Thu Oct 15 19:43:16 2026
+# Fri Nov 13 13:50:12 2026
 
 ###########################################################]
 ###########################################################[
@@ -205,7 +204,6 @@ Process completed successfully.
 @I::"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/work/FineSteeringMirror/FineSteeringMirror.v" (library work)
 @N|stack limit increased to max
 Verilog syntax check successful!
-File /home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/synthesis/synwork/_verilog_hintfile changed - recompiling
 @N: CG364 :"/home/summer/microchip/Libero_SoC_v2023.2/SynplifyPro/lib/generic/smartfusion2.v":362:7:362:12|Synthesizing module CLKINT in library work.
 Running optimization stage 1 on CLKINT .......
 Finished optimization stage 1 on CLKINT (CPU Time 0h:00m:00s, Memory Used current: 137MB peak: 137MB)
@@ -589,49 +587,12 @@ At c_ver Exit (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory
 
 
 Process completed successfully.
-# Thu Oct 15 19:43:16 2026
+# Fri Nov 13 13:50:12 2026
 
 ###########################################################]
 ###########################################################[
 @N|stack limit increased to max
 @N:"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/Main.vhd":14:7:14:10|Top entity is set to Main.
-File /home/summer/projects/CGraph/firmware/include/fpga/IBufP1.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/include/fpga/IBufP2.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/include/fpga/IBufP3.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/include/fpga/SpiMasterQuad.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/include/fpga/PPSCount.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/include/fpga/crc_byte.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/include/fpga/CGraphTypes.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/include/fpga/UartRxRaw.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/include/fpga/ClockDivider.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/include/fpga/OneShot.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/include/fpga/SpiMaster.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/include/fpga/SpiMasterDual.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/include/fpga/fifo_gen.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/include/fpga/UartTx.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/include/fpga/DacDitherer.vhd changed - recompiling
-File /home/summer/microchip/Libero_SoC_v2023.2/SynplifyPro/lib/vhd2008/numeric_std_unsigned.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/include/fpga/Ltc2378AccumQuad.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/include/fpga/crc_stream.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/include/fpga/PacketGenerator.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/include/fpga/PeekRamReader.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/include/fpga/FieldLatcher.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/include/fpga/PacketValidator.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/include/fpga/PeekRam.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/include/fpga/PatternFinder.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/include/fpga/PeekRingBuffer.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/include/fpga/UartRxExtClk.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/include/fpga/UartRxFifoExtClkPeek.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/include/fpga/crc_fifo.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/RegisterSpace.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/include/fpga/SpiDac.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/include/fpga/SpiDacQuad.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/include/fpga/SpiDeviceDual.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/include/fpga/gated_fifo.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/include/fpga/UartRxFifoExtClk.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/include/fpga/UartTxFifoExtClk.vhd changed - recompiling
-File /home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/Main.vhd changed - recompiling
 @N: CD140 :	| Using the VHDL 2008 Standard for file '/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/BuildNumber.vhd'.
 @N: CD140 :	| Using the VHDL 2008 Standard for file '/home/summer/projects/CGraph/firmware/include/fpga/VariableClockDivider.vhd'.
 @N: CD140 :	| Using the VHDL 2008 Standard for file '/home/summer/projects/CGraph/firmware/include/fpga/IBufP1.vhd'.
@@ -675,7 +636,6 @@ File /home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeek
 VHDL syntax check successful!
 @N: CD231 :"/home/summer/microchip/Libero_SoC_v2023.2/SynplifyPro/lib/vhd2008/std1164.vhd":889:16:889:17|Using onehot encoding for type mvl9plus. For example, enumeration 'U' is mapped to "1000000000".
 @N: CD630 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/Main.vhd":14:7:14:10|Synthesizing work.main.architecture_main.
-@W: CD277 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/Main.vhd":465:7:465:17|Port direction mismatch between component and entity
 @W: CD796 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/Main.vhd":1199:10:1199:24|Bit 10 of signal rambusaddress_i is undriven. Possible simulation mismatch as initial value or default value is ignored. To avoid simulation mismatches, explicitly drive this bit. 
 @W: CD638 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/Main.vhd":1351:10:1351:27|Signal uart0rxfiforeadack is undriven. Either assign the signal a value or remove the signal declaration.
 @W: CD638 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/Main.vhd":1369:10:1369:19|Signal uartrx0dbg is undriven. Either assign the signal a value or remove the signal declaration.
@@ -717,13 +677,13 @@ Finished optimization stage 1 on UartTx (CPU Time 0h:00m:00s, Memory Used curren
 Post processing for work.fifo.rtl
 Running optimization stage 1 on fifo .......
 @N: CL134 :"/home/summer/projects/CGraph/firmware/include/fpga/fifo_gen.vhd":46:17:46:19|Found RAM ram, depth=2048, width=8
-Finished optimization stage 1 on fifo (CPU Time 0h:00m:00s, Memory Used current: 147MB peak: 147MB)
+Finished optimization stage 1 on fifo (CPU Time 0h:00m:00s, Memory Used current: 148MB peak: 148MB)
 Post processing for work.gated_fifo.rtl
 Running optimization stage 1 on gated_fifo .......
-Finished optimization stage 1 on gated_fifo (CPU Time 0h:00m:00s, Memory Used current: 147MB peak: 147MB)
+Finished optimization stage 1 on gated_fifo (CPU Time 0h:00m:00s, Memory Used current: 148MB peak: 148MB)
 Post processing for work.uarttxfifoextclk.implementation
 Running optimization stage 1 on UartTxFifoExtClk .......
-Finished optimization stage 1 on UartTxFifoExtClk (CPU Time 0h:00m:00s, Memory Used current: 147MB peak: 147MB)
+Finished optimization stage 1 on UartTxFifoExtClk (CPU Time 0h:00m:00s, Memory Used current: 148MB peak: 148MB)
 @N: CD630 :"/home/summer/projects/CGraph/firmware/include/fpga/UartRxFifoExtClk.vhd":34:7:34:22|Synthesizing work.uartrxfifoextclk.implementation.
 @N: CD630 :"/home/summer/projects/CGraph/firmware/include/fpga/UartRxExtClk.vhd":34:7:34:18|Synthesizing work.uartrxextclk.implementation.
 @N: CD630 :"/home/summer/projects/CGraph/firmware/include/fpga/UartRxRaw.vhd":32:7:32:15|Synthesizing work.uartrxraw.behaviour.
@@ -767,16 +727,15 @@ Running optimization stage 1 on crc_byte .......
 Finished optimization stage 1 on crc_byte (CPU Time 0h:00m:00s, Memory Used current: 149MB peak: 149MB)
 Post processing for work.crcstream.implementation
 Running optimization stage 1 on CrcStream .......
-Finished optimization stage 1 on CrcStream (CPU Time 0h:00m:00s, Memory Used current: 149MB peak: 149MB)
+Finished optimization stage 1 on CrcStream (CPU Time 0h:00m:00s, Memory Used current: 150MB peak: 150MB)
 Post processing for work.packetgenerator.packetgeneratorimplemenatation
 Running optimization stage 1 on PacketGenerator .......
 @W: CL271 :"/home/summer/projects/CGraph/firmware/include/fpga/PacketGenerator.vhd":124:7:124:8|Pruning unused bits 7 to 0 of CalcCrc_7(31 downto 0). If this is not the intended behavior, drive the inputs with valid values, or inputs from the top level.
 @A: CL282 :"/home/summer/projects/CGraph/firmware/include/fpga/PacketGenerator.vhd":114:1:114:2|Feedback mux created for signal LastStart. It is possible a set/reset assignment for this is signal missing. To improve timing and area, specify a set/reset value.
-Finished optimization stage 1 on PacketGenerator (CPU Time 0h:00m:00s, Memory Used current: 158MB peak: 158MB)
+Finished optimization stage 1 on PacketGenerator (CPU Time 0h:00m:00s, Memory Used current: 157MB peak: 157MB)
 @N: CD630 :"/home/summer/projects/CGraph/firmware/include/fpga/PeekRamReader.vhd":31:7:31:19|Synthesizing work.peekramreader.peekramreaderimplemenatation.
 Post processing for work.peekramreader.peekramreaderimplemenatation
 Running optimization stage 1 on PeekRamReader .......
-@A: CL282 :"/home/summer/projects/CGraph/firmware/include/fpga/PeekRamReader.vhd":64:2:64:3|Feedback mux created for signal PeekRamAddress[10:0]. It is possible a set/reset assignment for this is signal missing. To improve timing and area, specify a set/reset value.
 Finished optimization stage 1 on PeekRamReader (CPU Time 0h:00m:00s, Memory Used current: 158MB peak: 158MB)
 Post processing for work.packetdecoder.packetdecoderimplemenatation
 Running optimization stage 1 on PacketDecoder .......
@@ -847,16 +806,13 @@ Running optimization stage 1 on PacketDecoder .......
 @W: CL260 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd":255:2:255:3|Pruning register bit 0 of ResponseGeneratorPayloadType(15 downto 0). If this is not the intended behavior, drive the input with valid values, or an input from the top level.
 Finished optimization stage 1 on PacketDecoder (CPU Time 0h:00m:00s, Memory Used current: 158MB peak: 158MB)
 @N: CD630 :"/home/summer/projects/CGraph/firmware/include/fpga/crc_fifo.vhd":40:7:40:13|Synthesizing work.crcfifo.implementation.
-@W: CG296 :"/home/summer/projects/CGraph/firmware/include/fpga/crc_fifo.vhd":105:1:105:7|Incomplete sensitivity list; assuming completeness. Make sure all referenced variables in message CG290 are included in the sensitivity list.
-@W: CG290 :"/home/summer/projects/CGraph/firmware/include/fpga/crc_fifo.vhd":112:21:112:33|Referenced variable fifostartaddr is not in sensitivity list.
+@W: CG296 :"/home/summer/projects/CGraph/firmware/include/fpga/crc_fifo.vhd":106:1:106:7|Incomplete sensitivity list; assuming completeness. Make sure all referenced variables in message CG290 are included in the sensitivity list.
+@W: CG290 :"/home/summer/projects/CGraph/firmware/include/fpga/crc_fifo.vhd":113:21:113:33|Referenced variable fifostartaddr is not in sensitivity list.
 Post processing for work.crcfifo.implementation
 Running optimization stage 1 on CrcFifo .......
 Finished optimization stage 1 on CrcFifo (CPU Time 0h:00m:00s, Memory Used current: 158MB peak: 158MB)
 @N: CD630 :"/home/summer/projects/CGraph/firmware/include/fpga/UartRxFifoExtClkPeek.vhd":36:7:36:26|Synthesizing work.uartrxfifoextclkpeek.implementation.
 @N: CD630 :"/home/summer/projects/CGraph/firmware/include/fpga/PeekRingBuffer.vhd":31:7:31:20|Synthesizing work.peekringbuffer.peekringbufferimplemenatation.
-@W: CG296 :"/home/summer/projects/CGraph/firmware/include/fpga/PeekRingBuffer.vhd":329:1:329:7|Incomplete sensitivity list; assuming completeness. Make sure all referenced variables in message CG290 are included in the sensitivity list.
-@W: CG290 :"/home/summer/projects/CGraph/firmware/include/fpga/PeekRingBuffer.vhd":336:16:336:28|Referenced variable footerlatched is not in sensitivity list.
-@W: CG290 :"/home/summer/projects/CGraph/firmware/include/fpga/PeekRingBuffer.vhd":338:21:338:38|Referenced variable datastartaddress_i is not in sensitivity list.
 @N: CD630 :"/home/summer/projects/CGraph/firmware/include/fpga/PacketValidator.vhd":31:7:31:21|Synthesizing work.packetvalidator.packetvalidatorimplemenatation.
 Post processing for work.packetvalidator.packetvalidatorimplemenatation
 Running optimization stage 1 on PacketValidator .......
@@ -888,18 +844,7 @@ Running optimization stage 1 on PeekRam .......
 Finished optimization stage 1 on PeekRam (CPU Time 0h:00m:00s, Memory Used current: 158MB peak: 158MB)
 Post processing for work.peekringbuffer.peekringbufferimplemenatation
 Running optimization stage 1 on PeekRingBuffer .......
-@W: CL190 :"/home/summer/projects/CGraph/firmware/include/fpga/PeekRingBuffer.vhd":352:4:352:5|Optimizing register bit DataStartAddress_i(0) to a constant 0. To keep the instance, apply constraint syn_preserve=1 on the instance.
-@W: CL190 :"/home/summer/projects/CGraph/firmware/include/fpga/PeekRingBuffer.vhd":352:4:352:5|Optimizing register bit DataStartAddress_i(1) to a constant 0. To keep the instance, apply constraint syn_preserve=1 on the instance.
-@W: CL190 :"/home/summer/projects/CGraph/firmware/include/fpga/PeekRingBuffer.vhd":352:4:352:5|Optimizing register bit DataStartAddress_i(2) to a constant 0. To keep the instance, apply constraint syn_preserve=1 on the instance.
-@W: CL190 :"/home/summer/projects/CGraph/firmware/include/fpga/PeekRingBuffer.vhd":352:4:352:5|Optimizing register bit DataStartAddress_i(3) to a constant 0. To keep the instance, apply constraint syn_preserve=1 on the instance.
-@W: CL190 :"/home/summer/projects/CGraph/firmware/include/fpga/PeekRingBuffer.vhd":352:4:352:5|Optimizing register bit DataStartAddress_i(4) to a constant 0. To keep the instance, apply constraint syn_preserve=1 on the instance.
-@W: CL190 :"/home/summer/projects/CGraph/firmware/include/fpga/PeekRingBuffer.vhd":352:4:352:5|Optimizing register bit DataStartAddress_i(5) to a constant 0. To keep the instance, apply constraint syn_preserve=1 on the instance.
-@W: CL190 :"/home/summer/projects/CGraph/firmware/include/fpga/PeekRingBuffer.vhd":352:4:352:5|Optimizing register bit DataStartAddress_i(6) to a constant 0. To keep the instance, apply constraint syn_preserve=1 on the instance.
-@W: CL190 :"/home/summer/projects/CGraph/firmware/include/fpga/PeekRingBuffer.vhd":352:4:352:5|Optimizing register bit DataStartAddress_i(7) to a constant 0. To keep the instance, apply constraint syn_preserve=1 on the instance.
-@W: CL190 :"/home/summer/projects/CGraph/firmware/include/fpga/PeekRingBuffer.vhd":352:4:352:5|Optimizing register bit DataStartAddress_i(8) to a constant 0. To keep the instance, apply constraint syn_preserve=1 on the instance.
-@W: CL190 :"/home/summer/projects/CGraph/firmware/include/fpga/PeekRingBuffer.vhd":352:4:352:5|Optimizing register bit DataStartAddress_i(9) to a constant 0. To keep the instance, apply constraint syn_preserve=1 on the instance.
-@W: CL190 :"/home/summer/projects/CGraph/firmware/include/fpga/PeekRingBuffer.vhd":352:4:352:5|Optimizing register bit DataStartAddress_i(10) to a constant 0. To keep the instance, apply constraint syn_preserve=1 on the instance.
-@W: CL169 :"/home/summer/projects/CGraph/firmware/include/fpga/PeekRingBuffer.vhd":352:4:352:5|Pruning unused register DataStartAddress_i(10 downto 0). Make sure that there are no unused intermediate registers.
+@W: CL111 :"/home/summer/projects/CGraph/firmware/include/fpga/PeekRingBuffer.vhd":375:4:375:5|All reachable assignments to CrcRst are '0'; removing register. To preserve a constant register, use the syn_preserve attribute.
 Finished optimization stage 1 on PeekRingBuffer (CPU Time 0h:00m:00s, Memory Used current: 158MB peak: 158MB)
 Post processing for work.uartrxfifoextclkpeek.implementation
 Running optimization stage 1 on UartRxFifoExtClkPeek .......
@@ -1098,12 +1043,8 @@ Finished optimization stage 2 on FieldLatcher_1 (CPU Time 0h:00m:00s, Memory Use
 Running optimization stage 2 on FieldLatcher_4 .......
 Finished optimization stage 2 on FieldLatcher_4 (CPU Time 0h:00m:00s, Memory Used current: 175MB peak: 175MB)
 Running optimization stage 2 on PacketValidator .......
-@N: CL159 :"/home/summer/projects/CGraph/firmware/include/fpga/PacketValidator.vhd":37:1:37:11|Input HeaderFound is unused.
-@N: CL159 :"/home/summer/projects/CGraph/firmware/include/fpga/PacketValidator.vhd":42:1:42:9|Input PacketCrc is unused.
-@N: CL159 :"/home/summer/projects/CGraph/firmware/include/fpga/PacketValidator.vhd":43:1:43:7|Input CalcCrc is unused.
 Finished optimization stage 2 on PacketValidator (CPU Time 0h:00m:00s, Memory Used current: 175MB peak: 175MB)
 Running optimization stage 2 on PeekRingBuffer .......
-@N: CL159 :"/home/summer/projects/CGraph/firmware/include/fpga/PeekRingBuffer.vhd":43:4:43:13|Input PopAddress is unused.
 Finished optimization stage 2 on PeekRingBuffer (CPU Time 0h:00m:00s, Memory Used current: 175MB peak: 175MB)
 Running optimization stage 2 on UartRxFifoExtClkPeek .......
 @N: CL159 :"/home/summer/projects/CGraph/firmware/include/fpga/UartRxFifoExtClkPeek.vhd":55:2:55:9|Input ReadFifo is unused.
@@ -1117,7 +1058,7 @@ Finished optimization stage 2 on crc_byte (CPU Time 0h:00m:00s, Memory Used curr
 Running optimization stage 2 on CrcStream_work_main_architecture_main_0layer1 .......
 Finished optimization stage 2 on CrcStream_work_main_architecture_main_0layer1 (CPU Time 0h:00m:00s, Memory Used current: 175MB peak: 175MB)
 Running optimization stage 2 on PacketGenerator .......
-Finished optimization stage 2 on PacketGenerator (CPU Time 0h:00m:00s, Memory Used current: 180MB peak: 180MB)
+Finished optimization stage 2 on PacketGenerator (CPU Time 0h:00m:00s, Memory Used current: 179MB peak: 179MB)
 Running optimization stage 2 on PacketDecoder .......
 @W: CL246 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd":76:1:76:10|Input port bits 47 to 32 of adcsamplea(47 downto 0) are unused. Assign logic for all port bits or change the input port size.
 @N: CL159 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd":46:1:46:12|Input HeaderEndPos is unused.
@@ -1133,7 +1074,7 @@ Running optimization stage 2 on PacketDecoder .......
 @N: CL159 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd":77:1:77:10|Input AdcSampleB is unused.
 @N: CL159 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd":78:1:78:10|Input AdcSampleC is unused.
 @N: CL159 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd":79:1:79:12|Input AdcNumAccums is unused.
-Finished optimization stage 2 on PacketDecoder (CPU Time 0h:00m:00s, Memory Used current: 180MB peak: 180MB)
+Finished optimization stage 2 on PacketDecoder (CPU Time 0h:00m:00s, Memory Used current: 179MB peak: 179MB)
 Running optimization stage 2 on VariableClockDividerPorts_work_main_architecture_main_0layer1 .......
 @W: CL247 :"/home/summer/projects/CGraph/firmware/include/fpga/VariableClockDivider.vhd":39:2:39:10|Input port bit 7 of rst_count(7 downto 0) is unused 
 Finished optimization stage 2 on VariableClockDividerPorts_work_main_architecture_main_0layer1 (CPU Time 0h:00m:00s, Memory Used current: 180MB peak: 180MB)
@@ -1153,21 +1094,21 @@ Finished optimization stage 2 on fifo_8_11 (CPU Time 0h:00m:00s, Memory Used cur
 Running optimization stage 2 on gated_fifo_8_11 .......
 Finished optimization stage 2 on gated_fifo_8_11 (CPU Time 0h:00m:00s, Memory Used current: 180MB peak: 180MB)
 Running optimization stage 2 on UartTx .......
-Finished optimization stage 2 on UartTx (CPU Time 0h:00m:00s, Memory Used current: 180MB peak: 180MB)
+Finished optimization stage 2 on UartTx (CPU Time 0h:00m:00s, Memory Used current: 181MB peak: 181MB)
 Running optimization stage 2 on UartTxFifoExtClk_11 .......
-Finished optimization stage 2 on UartTxFifoExtClk_11 (CPU Time 0h:00m:00s, Memory Used current: 180MB peak: 180MB)
+Finished optimization stage 2 on UartTxFifoExtClk_11 (CPU Time 0h:00m:00s, Memory Used current: 181MB peak: 181MB)
 Running optimization stage 2 on PPSCountPorts_work_main_architecture_main_0layer1 .......
-Finished optimization stage 2 on PPSCountPorts_work_main_architecture_main_0layer1 (CPU Time 0h:00m:00s, Memory Used current: 182MB peak: 182MB)
+Finished optimization stage 2 on PPSCountPorts_work_main_architecture_main_0layer1 (CPU Time 0h:00m:00s, Memory Used current: 183MB peak: 183MB)
 Running optimization stage 2 on IBufP2Ports .......
-Finished optimization stage 2 on IBufP2Ports (CPU Time 0h:00m:00s, Memory Used current: 182MB peak: 182MB)
+Finished optimization stage 2 on IBufP2Ports (CPU Time 0h:00m:00s, Memory Used current: 183MB peak: 183MB)
 Running optimization stage 2 on SpiMasterPorts_work_main_architecture_main_0layer1 .......
-Finished optimization stage 2 on SpiMasterPorts_work_main_architecture_main_0layer1 (CPU Time 0h:00m:00s, Memory Used current: 182MB peak: 182MB)
+Finished optimization stage 2 on SpiMasterPorts_work_main_architecture_main_0layer1 (CPU Time 0h:00m:00s, Memory Used current: 183MB peak: 183MB)
 Running optimization stage 2 on SpiDacPorts_work_main_architecture_main_0layer1 .......
-Finished optimization stage 2 on SpiDacPorts_work_main_architecture_main_0layer1 (CPU Time 0h:00m:00s, Memory Used current: 182MB peak: 182MB)
+Finished optimization stage 2 on SpiDacPorts_work_main_architecture_main_0layer1 (CPU Time 0h:00m:00s, Memory Used current: 183MB peak: 183MB)
 Running optimization stage 2 on Main .......
 @W: CL247 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/Main.vhd":72:1:72:13|Input port bit 10 of rambusaddress(10 downto 0) is unused 
 @N: CL159 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/Main.vhd":77:1:77:11|Input RamBusLatch is unused.
-Finished optimization stage 2 on Main (CPU Time 0h:00m:00s, Memory Used current: 182MB peak: 182MB)
+Finished optimization stage 2 on Main (CPU Time 0h:00m:00s, Memory Used current: 183MB peak: 183MB)
 
 For a summary of runtime per design unit, please see file:
 ==========================================================
@@ -1175,11 +1116,11 @@ For a summary of runtime per design unit, please see file:
 
 
 
-At c_vhdl Exit (Real Time elapsed 0h:00m:01s; CPU Time elapsed 0h:00m:01s; Memory used current: 182MB peak: 182MB)
+At c_vhdl Exit (Real Time elapsed 0h:00m:03s; CPU Time elapsed 0h:00m:03s; Memory used current: 183MB peak: 183MB)
 
 
 Process completed successfully.
-# Thu Oct 15 19:43:18 2026
+# Fri Nov 13 13:50:15 2026
 
 ###########################################################]
 ###########################################################[
@@ -1193,9 +1134,9 @@ Tool: Synplify Pro (R)
 Build: T-2022.09M-SP2-1
 Install: /home/summer/microchip/Libero_SoC_v2023.2/SynplifyPro
 OS: Linux Mint 22.3
-Hostname: homework2
+Hostname: homework
 max virtual memory: unlimited (bytes)
-max user processes: 190989
+max user processes: 126468
 max stack size: 8388608 (bytes)
 
 
@@ -1203,10 +1144,6 @@ Implementation : synthesis
 Synopsys Synopsys Netlist Linker, Version comp202209synp2, Build 179R, Built Jun 27 2023 09:29:53, @4799148
 
 @N|Running in 64-bit mode
-File /home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/synthesis/synwork/layer0.srs changed - recompiling
-File /home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/synthesis/synwork/layer1.srs changed - recompiling
-@W: Z198 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/work/FineSteeringMirror/FineSteeringMirror.v":458:5:458:10|Unbound component Main of instance Main_0 
-@W: BN666 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/work/FineSteeringMirror/FineSteeringMirror.v":458:5:458:10|Unlinked cross language instance Main_0 
 
 =======================================================================================
 For a summary of linker messages for components that did not bind, please see log file:
@@ -1214,12 +1151,12 @@ For a summary of linker messages for components that did not bind, please see lo
 =======================================================================================
 
 
-At syn_nfilter Exit (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 139MB peak: 139MB)
+At syn_nfilter Exit (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 140MB peak: 140MB)
 
 Process took 0h:00m:01s realtime, 0h:00m:01s cputime
 
 Process completed successfully.
-# Thu Oct 15 19:43:18 2026
+# Fri Nov 13 13:50:15 2026
 
 ###########################################################]
 
@@ -1229,12 +1166,12 @@ For a summary of runtime and memory usage for all design units, please see file:
 
 @END
 
-At c_hdl Exit (Real Time elapsed 0h:00m:02s; CPU Time elapsed 0h:00m:02s; Memory used current: 45MB peak: 45MB)
+At c_hdl Exit (Real Time elapsed 0h:00m:04s; CPU Time elapsed 0h:00m:04s; Memory used current: 45MB peak: 45MB)
 
-Process took 0h:00m:02s realtime, 0h:00m:02s cputime
+Process took 0h:00m:04s realtime, 0h:00m:04s cputime
 
 Process completed successfully.
-# Thu Oct 15 19:43:18 2026
+# Fri Nov 13 13:50:16 2026
 
 ###########################################################]
 ###########################################################[
@@ -1248,9 +1185,9 @@ Tool: Synplify Pro (R)
 Build: T-2022.09M-SP2-1
 Install: /home/summer/microchip/Libero_SoC_v2023.2/SynplifyPro
 OS: Linux Mint 22.3
-Hostname: homework2
+Hostname: homework
 max virtual memory: unlimited (bytes)
-max user processes: 190989
+max user processes: 126468
 max stack size: 8388608 (bytes)
 
 
@@ -1258,19 +1195,18 @@ Implementation : synthesis
 Synopsys Synopsys Netlist Linker, Version comp202209synp2, Build 179R, Built Jun 27 2023 09:29:53, @4799148
 
 @N|Running in 64-bit mode
-File /home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/synthesis/synwork/FineSteeringMirror_comp.srs changed - recompiling
 
-At syn_nfilter Exit (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 130MB peak: 130MB)
+At syn_nfilter Exit (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 145MB peak: 145MB)
 
 Process took 0h:00m:01s realtime, 0h:00m:01s cputime
 
 Process completed successfully.
-# Thu Oct 15 19:43:19 2026
+# Fri Nov 13 13:50:17 2026
 
 ###########################################################]
 Premap Report
 
-# Thu Oct 15 19:43:19 2026
+# Fri Nov 13 13:50:17 2026
 
 
 Copyright (C) 1994-2022 Synopsys, Inc.
@@ -1282,9 +1218,9 @@ Tool: Synplify Pro (R)
 Build: T-2022.09M-SP2-1
 Install: /home/summer/microchip/Libero_SoC_v2023.2/SynplifyPro
 OS: Linux Mint 22.3
-Hostname: homework2
+Hostname: homework
 max virtual memory: unlimited (bytes)
-max user processes: 190989
+max user processes: 126468
 max stack size: 8388608 (bytes)
 
 
@@ -1304,30 +1240,38 @@ See clock summary report "/home/summer/projects/CGraph/firmware/FineSteeringMirr
 @N: MF248 |Running in 64-bit mode.
 @N: MF667 |Clock conversion disabled. (Command "set_option -fix_gated_and_generated_clocks 0" in the project file.)
 
-Design Input Complete (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 242MB peak: 242MB)
+Design Input Complete (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 253MB peak: 253MB)
 
 
-Mapper Initialization Complete (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 242MB peak: 242MB)
+Mapper Initialization Complete (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 253MB peak: 253MB)
 
 
-Start loading timing files (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 242MB peak: 242MB)
+Start loading timing files (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 256MB peak: 256MB)
 
 
-Finished loading timing files (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 244MB peak: 244MB)
+Finished loading timing files (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 258MB peak: 258MB)
 
 NConnInternalConnection caching is on
 @W: BN132 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":1089:4:1089:9|Removing sequential instance FineSteeringMirror_sb_0.CORERESETP_0.MDDR_DDR_AXI_S_CORE_RESET_N_int because it is equivalent to instance FineSteeringMirror_sb_0.CORERESETP_0.FDDR_CORE_RESET_N_int. To keep the instance, apply constraint syn_preserve=1 on the instance.
+@W: BN132 :"/home/summer/projects/CGraph/firmware/include/fpga/Ltc2378AccumQuad.vhd":318:2:318:3|Removing sequential instance Main_0.ltc2378.SampleLatched because it is equivalent to instance Main_0.ltc2378.SpiRst. To keep the instance, apply constraint syn_preserve=1 on the instance.
+@W: FX1172 :"/home/summer/projects/CGraph/firmware/include/fpga/UartRxRaw.vhd":62:5:62:6|User-specified initial value defined for instance Main_0.RS422_Rx0.Uart.Uart.RxDPrev is being ignored due to limitations in architecture. 
+@W: BN393 :"/home/summer/projects/CGraph/firmware/include/fpga/PeekRingBuffer.vhd":348:11:348:65|Resolving multiple drivers on net GND, connecting output pin:OUT[0] inst:CrcRst_1 of PrimLib.andv(prim) to GND
+@N: BN362 :"/home/summer/projects/CGraph/firmware/include/fpga/PeekRingBuffer.vhd":375:4:375:5|Removing sequential instance LastHeaderFound (in view: work.PeekRingBuffer(peekringbufferimplemenatation)) of type view:PrimLib.dffr(prim) because it does not drive other instances.
+@W: FX1172 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd":255:2:255:3|User-specified initial value defined for instance Main_0.PacketDecoder0.CurrentState[1:0] is being ignored due to limitations in architecture. 
+@W: FX1172 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd":255:2:255:3|User-specified initial value defined for instance Main_0.PacketDecoder0.NextState[1:0] is being ignored due to limitations in architecture. 
+@W: BN132 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd":255:2:255:3|Removing sequential instance Main_0.PacketDecoder0.ResponseGeneratorPayloadType[1] because it is equivalent to instance Main_0.PacketDecoder0.ResponseGeneratorPayloadType[13]. To keep the instance, apply constraint syn_preserve=1 on the instance.
 
-Starting HSTDM IP insertion (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 278MB peak: 278MB)
+Starting HSTDM IP insertion (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 296MB peak: 296MB)
 
 
-Finished HSTDM IP insertion (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 278MB peak: 278MB)
+Finished HSTDM IP insertion (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 296MB peak: 296MB)
 
 @N: MO111 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/work/FineSteeringMirror_sb/FABOSC_0/FineSteeringMirror_sb_FABOSC_0_OSC.v":17:7:17:20|Tristate driver RCOSC_1MHZ_CCC (in view: work.FineSteeringMirror_sb_FABOSC_0_OSC(verilog)) on net RCOSC_1MHZ_CCC (in view: work.FineSteeringMirror_sb_FABOSC_0_OSC(verilog)) has its enable tied to GND.
 @N: MO111 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/work/FineSteeringMirror_sb/FABOSC_0/FineSteeringMirror_sb_FABOSC_0_OSC.v":18:7:18:20|Tristate driver RCOSC_1MHZ_O2F (in view: work.FineSteeringMirror_sb_FABOSC_0_OSC(verilog)) on net RCOSC_1MHZ_O2F (in view: work.FineSteeringMirror_sb_FABOSC_0_OSC(verilog)) has its enable tied to GND.
 @N: MO111 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/work/FineSteeringMirror_sb/FABOSC_0/FineSteeringMirror_sb_FABOSC_0_OSC.v":15:7:15:24|Tristate driver RCOSC_25_50MHZ_CCC (in view: work.FineSteeringMirror_sb_FABOSC_0_OSC(verilog)) on net RCOSC_25_50MHZ_CCC (in view: work.FineSteeringMirror_sb_FABOSC_0_OSC(verilog)) has its enable tied to GND.
 @N: MO111 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/work/FineSteeringMirror_sb/FABOSC_0/FineSteeringMirror_sb_FABOSC_0_OSC.v":19:7:19:16|Tristate driver XTLOSC_CCC (in view: work.FineSteeringMirror_sb_FABOSC_0_OSC(verilog)) on net XTLOSC_CCC (in view: work.FineSteeringMirror_sb_FABOSC_0_OSC(verilog)) has its enable tied to GND.
 @N: MO111 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/work/FineSteeringMirror_sb/FABOSC_0/FineSteeringMirror_sb_FABOSC_0_OSC.v":20:7:20:16|Tristate driver XTLOSC_O2F (in view: work.FineSteeringMirror_sb_FABOSC_0_OSC(verilog)) on net XTLOSC_O2F (in view: work.FineSteeringMirror_sb_FABOSC_0_OSC(verilog)) has its enable tied to GND.
+@N: MO111 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/Main.vhd":1199:10:1199:24|Tristate driver RamBusAddress_i_tri10 (in view: work.Main(architecture_main)) on net RamBusAddress_i_tri10 (in view: work.Main(architecture_main)) has its enable tied to GND.
 @W: MO129 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":676:4:676:9|Sequential instance FineSteeringMirror_sb_0.CORERESETP_0.SDIF0_PERST_N_q1 is reduced to a combinational gate by constant propagation.
 @W: MO129 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":695:4:695:9|Sequential instance FineSteeringMirror_sb_0.CORERESETP_0.SDIF1_PERST_N_q1 is reduced to a combinational gate by constant propagation.
 @W: MO129 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":714:4:714:9|Sequential instance FineSteeringMirror_sb_0.CORERESETP_0.SDIF2_PERST_N_q1 is reduced to a combinational gate by constant propagation.
@@ -1343,527 +1287,12 @@ Finished HSTDM IP insertion (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:0
 @W: MO129 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":714:4:714:9|Sequential instance FineSteeringMirror_sb_0.CORERESETP_0.SDIF2_PERST_N_q3 is reduced to a combinational gate by constant propagation.
 @W: MO129 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":733:4:733:9|Sequential instance FineSteeringMirror_sb_0.CORERESETP_0.SDIF3_PERST_N_q3 is reduced to a combinational gate by constant propagation.
 @W: MO129 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":1388:4:1388:9|Sequential instance FineSteeringMirror_sb_0.CORERESETP_0.RESET_N_F2M_int is reduced to a combinational gate by constant propagation.
-
-Started DisTri Cleanup (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 278MB peak: 278MB)
-
-
-Finished DisTri Cleanup (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 278MB peak: 278MB)
-
-@N: BN362 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":1089:4:1089:9|Removing sequential instance DDR_READY_int (in view: work.CoreResetP_Z2_layer0(verilog)) of type view:PrimLib.dffre(prim) because it does not drive other instances.
-@N: BN362 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":1089:4:1089:9|Removing sequential instance SDIF_READY_int (in view: work.CoreResetP_Z2_layer0(verilog)) of type view:PrimLib.dffre(prim) because it does not drive other instances.
-@N: BN362 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":1089:4:1089:9|Removing sequential instance SDIF_RELEASED_int (in view: work.CoreResetP_Z2_layer0(verilog)) of type view:PrimLib.dffre(prim) because it does not drive other instances.
-@N: BN362 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":1089:4:1089:9|Removing sequential instance FDDR_CORE_RESET_N_int (in view: work.CoreResetP_Z2_layer0(verilog)) of type view:PrimLib.dffre(prim) because it does not drive other instances.
-@N: BN362 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":1170:4:1170:9|Removing sequential instance SDIF0_PHY_RESET_N_int (in view: work.CoreResetP_Z2_layer0(verilog)) of type view:PrimLib.dffre(prim) because it does not drive other instances.
-@N: BN362 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":1170:4:1170:9|Removing sequential instance SDIF0_CORE_RESET_N_0 (in view: work.CoreResetP_Z2_layer0(verilog)) of type view:PrimLib.dffre(prim) because it does not drive other instances.
-@N: BN362 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":1235:4:1235:9|Removing sequential instance SDIF1_PHY_RESET_N_int (in view: work.CoreResetP_Z2_layer0(verilog)) of type view:PrimLib.dffre(prim) because it does not drive other instances.
-@N: BN362 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":1235:4:1235:9|Removing sequential instance SDIF1_CORE_RESET_N_0 (in view: work.CoreResetP_Z2_layer0(verilog)) of type view:PrimLib.dffre(prim) because it does not drive other instances.
-@N: BN362 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":1300:4:1300:9|Removing sequential instance SDIF2_PHY_RESET_N_int (in view: work.CoreResetP_Z2_layer0(verilog)) of type view:PrimLib.dffre(prim) because it does not drive other instances.
-@N: BN362 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":1300:4:1300:9|Removing sequential instance SDIF2_CORE_RESET_N_0 (in view: work.CoreResetP_Z2_layer0(verilog)) of type view:PrimLib.dffre(prim) because it does not drive other instances.
-@N: BN362 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":1365:4:1365:9|Removing sequential instance SDIF3_PHY_RESET_N_int (in view: work.CoreResetP_Z2_layer0(verilog)) of type view:PrimLib.dffre(prim) because it does not drive other instances.
-@N: BN362 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":1365:4:1365:9|Removing sequential instance SDIF3_CORE_RESET_N_0 (in view: work.CoreResetP_Z2_layer0(verilog)) of type view:PrimLib.dffre(prim) because it does not drive other instances.
-@N: BN362 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":1170:4:1170:9|Removing sequential instance sdif0_state[3:0] (in view: work.CoreResetP_Z2_layer0(verilog)) of type view:PrimLib.statemachine(prim) because it does not drive other instances.
-@N: BN362 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":1235:4:1235:9|Removing sequential instance sdif1_state[3:0] (in view: work.CoreResetP_Z2_layer0(verilog)) of type view:PrimLib.statemachine(prim) because it does not drive other instances.
-@N: BN362 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":1300:4:1300:9|Removing sequential instance sdif2_state[3:0] (in view: work.CoreResetP_Z2_layer0(verilog)) of type view:PrimLib.statemachine(prim) because it does not drive other instances.
-@N: BN362 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":1365:4:1365:9|Removing sequential instance sdif3_state[3:0] (in view: work.CoreResetP_Z2_layer0(verilog)) of type view:PrimLib.statemachine(prim) because it does not drive other instances.
-@N: BN362 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":797:4:797:9|Removing sequential instance sdif0_areset_n_clk_base (in view: work.CoreResetP_Z2_layer0(verilog)) of type view:PrimLib.dffr(prim) because it does not drive other instances.
-@N: BN362 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":811:4:811:9|Removing sequential instance sdif1_areset_n_clk_base (in view: work.CoreResetP_Z2_layer0(verilog)) of type view:PrimLib.dffr(prim) because it does not drive other instances.
-@N: BN362 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":825:4:825:9|Removing sequential instance sdif2_areset_n_clk_base (in view: work.CoreResetP_Z2_layer0(verilog)) of type view:PrimLib.dffr(prim) because it does not drive other instances.
-@N: BN362 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":839:4:839:9|Removing sequential instance sdif3_areset_n_clk_base (in view: work.CoreResetP_Z2_layer0(verilog)) of type view:PrimLib.dffr(prim) because it does not drive other instances.
-@N: BN362 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":797:4:797:9|Removing sequential instance sdif0_areset_n_q1 (in view: work.CoreResetP_Z2_layer0(verilog)) of type view:PrimLib.dffr(prim) because it does not drive other instances.
-@N: BN362 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":811:4:811:9|Removing sequential instance sdif1_areset_n_q1 (in view: work.CoreResetP_Z2_layer0(verilog)) of type view:PrimLib.dffr(prim) because it does not drive other instances.
-@N: BN362 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":825:4:825:9|Removing sequential instance sdif2_areset_n_q1 (in view: work.CoreResetP_Z2_layer0(verilog)) of type view:PrimLib.dffr(prim) because it does not drive other instances.
-@N: BN362 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":839:4:839:9|Removing sequential instance sdif3_areset_n_q1 (in view: work.CoreResetP_Z2_layer0(verilog)) of type view:PrimLib.dffr(prim) because it does not drive other instances.
-@N: FX1184 |Applying syn_allowed_resources blockrams=21 on top level netlist FineSteeringMirror 
-
-Finished netlist restructuring (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 278MB peak: 278MB)
-
-
-
-Clock Summary
-******************
-
-          Start                                                                         Requested     Requested     Clock        Clock                     Clock
-Level     Clock                                                                         Frequency     Period        Type         Group                     Load 
-----------------------------------------------------------------------------------------------------------------------------------------------------------------
-0 -       CLK0_PAD                                                                      51.0 MHz      19.608        virtual      default_clkgroup          0    
-                                                                                                                                                                
-0 -       System                                                                        100.0 MHz     10.000        system       system_clkgroup           0    
-                                                                                                                                                                
-0 -       FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock                       100.0 MHz     10.000        inferred     Inferred_clkgroup_0_1     36   
-                                                                                                                                                                
-0 -       FineSteeringMirror_sb_FABOSC_0_OSC|N_RCOSC_25_50MHZ_CLKOUT_inferred_clock     100.0 MHz     10.000        inferred     Inferred_clkgroup_0_2     15   
-================================================================================================================================================================
-
-
-
-Clock Load Summary
-***********************
-
-                                                                              Clock     Source                                                                       Clock Pin                                                                       Non-clock Pin     Non-clock Pin                                                              
-Clock                                                                         Load      Pin                                                                          Seq Example                                                                     Seq Example       Comb Example                                                               
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-CLK0_PAD                                                                      0         -                                                                            -                                                                               -                 -                                                                          
-                                                                                                                                                                                                                                                                                                                                                  
-System                                                                        0         -                                                                            -                                                                               -                 -                                                                          
-                                                                                                                                                                                                                                                                                                                                                  
-FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock                       36        FineSteeringMirror_sb_0.CCC_0.CCC_INST.GL0(CCC)                              FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST.CLK_BASE     -                 FineSteeringMirror_sb_0.CCC_0.GL0_INST.I(BUFG)                             
-                                                                                                                                                                                                                                                                                                                                                  
-FineSteeringMirror_sb_FABOSC_0_OSC|N_RCOSC_25_50MHZ_CLKOUT_inferred_clock     15        FineSteeringMirror_sb_0.FABOSC_0.I_RCOSC_25_50MHZ.CLKOUT(RCOSC_25_50MHZ)     FineSteeringMirror_sb_0.CORERESETP_0.release_sdif0_core.C                       -                 FineSteeringMirror_sb_0.FABOSC_0.I_RCOSC_25_50MHZ_FAB.A(RCOSC_25_50MHZ_FAB)
-==================================================================================================================================================================================================================================================================================================================================================
-
-@W: MT530 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":565:4:565:9|Found inferred clock FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock which controls 36 sequential elements including FineSteeringMirror_sb_0.CORERESETP_0.MSS_HPMS_READY_int. This clock has no specified timing constraint which may adversely impact design performance. 
-@W: MT530 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":912:4:912:9|Found inferred clock FineSteeringMirror_sb_FABOSC_0_OSC|N_RCOSC_25_50MHZ_CLKOUT_inferred_clock which controls 15 sequential elements including FineSteeringMirror_sb_0.CORERESETP_0.sdif3_areset_n_rcosc_q1. This clock has no specified timing constraint which may adversely impact design performance. 
-
-@N: FX1143 |Skipping assigning INTERNAL_VREF to iobanks, because the table of mapping from pin to iobank is not initialized.
-Finished Pre Mapping Phase.
-@N: BN225 |Writing default property annotation file /home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/synthesis/FineSteeringMirror.sap.
-
-Starting constraint checker (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 278MB peak: 278MB)
-
-Encoding state machine sm0_state[6:0] (in view: work.CoreResetP_Z2_layer0(verilog))
-original code -> new code
-   000 -> 0000001
-   001 -> 0000010
-   010 -> 0000100
-   011 -> 0001000
-   100 -> 0010000
-   101 -> 0100000
-   110 -> 1000000
-
-Finished constraint checker preprocessing (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 278MB peak: 278MB)
-
-
-Finished constraint checker (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 278MB peak: 278MB)
-
-Pre-mapping successful!
-
-At Mapper Exit (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 278MB peak: 278MB)
-
+@E: BN354 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/Main.vhd":83:1:83:3|True (VCC) and false (GND) driving same net in netlist "Main," port Oe0. Multiple-driver error
+Connection 1: Direction is (Output ) pin:TP4 inst:ltc2378 of work.Ltc2378AccumQuadPorts(ltc2378accumquad)
+Connection 2: Direction is (Output ) pin:TP2 inst:ltc2378 of work.Ltc2378AccumQuadPorts(ltc2378accumquad)
+Connection 3: Direction is (Output ) pin:O inst:IBufSarAdcnDrdyA of work.IBufP2Ports_15(ibufp2)
+ 1 Errors occurred during mapping - no output produced
 Process took 0h:00m:01s realtime, 0h:00m:01s cputime
-# Thu Oct 15 19:43:20 2026
-
-###########################################################]
-Map & Optimize Report
-
-# Thu Oct 15 19:43:20 2026
-
-
-Copyright (C) 1994-2022 Synopsys, Inc.
-This Synopsys software and all associated documentation are proprietary to Synopsys, Inc.
-and may only be used pursuant to the terms and conditions of a written license agreement
-with Synopsys, Inc. All other use, reproduction, modification, or distribution of the
-Synopsys software or the associated documentation is strictly prohibited.
-Tool: Synplify Pro (R)
-Build: T-2022.09M-SP2-1
-Install: /home/summer/microchip/Libero_SoC_v2023.2/SynplifyPro
-OS: Linux Mint 22.3
-Hostname: homework2
-max virtual memory: unlimited (bytes)
-max user processes: 190989
-max stack size: 8388608 (bytes)
-
-
-Implementation : synthesis
-Synopsys Microchip Technology Mapper, Version map202209actsp2, Build 145R, Built Jun 27 2023 10:02:01, @4799148
-
-
-Mapper Startup Complete (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 230MB peak: 230MB)
-
-@N: MF916 |Option synthesis_strategy=base is enabled. 
-@N: MF248 |Running in 64-bit mode.
-@N: MF667 |Clock conversion disabled. (Command "set_option -fix_gated_and_generated_clocks 0" in the project file.)
-
-Design Input Complete (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 242MB peak: 242MB)
-
-
-Mapper Initialization Complete (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 242MB peak: 242MB)
-
-
-Start loading timing files (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 242MB peak: 242MB)
-
-
-Finished loading timing files (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 242MB peak: 242MB)
-
-
-
-Starting Optimization and Mapping (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 273MB peak: 273MB)
-
-@N: MO111 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/work/FineSteeringMirror_sb/FABOSC_0/FineSteeringMirror_sb_FABOSC_0_OSC.v":20:7:20:16|Tristate driver XTLOSC_O2F (in view: work.FineSteeringMirror_sb_FABOSC_0_OSC(verilog)) on net XTLOSC_O2F (in view: work.FineSteeringMirror_sb_FABOSC_0_OSC(verilog)) has its enable tied to GND.
-@N: MO111 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/work/FineSteeringMirror_sb/FABOSC_0/FineSteeringMirror_sb_FABOSC_0_OSC.v":19:7:19:16|Tristate driver XTLOSC_CCC (in view: work.FineSteeringMirror_sb_FABOSC_0_OSC(verilog)) on net XTLOSC_CCC (in view: work.FineSteeringMirror_sb_FABOSC_0_OSC(verilog)) has its enable tied to GND.
-@N: MO111 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/work/FineSteeringMirror_sb/FABOSC_0/FineSteeringMirror_sb_FABOSC_0_OSC.v":18:7:18:20|Tristate driver RCOSC_1MHZ_O2F (in view: work.FineSteeringMirror_sb_FABOSC_0_OSC(verilog)) on net RCOSC_1MHZ_O2F (in view: work.FineSteeringMirror_sb_FABOSC_0_OSC(verilog)) has its enable tied to GND.
-@N: MO111 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/work/FineSteeringMirror_sb/FABOSC_0/FineSteeringMirror_sb_FABOSC_0_OSC.v":17:7:17:20|Tristate driver RCOSC_1MHZ_CCC (in view: work.FineSteeringMirror_sb_FABOSC_0_OSC(verilog)) on net RCOSC_1MHZ_CCC (in view: work.FineSteeringMirror_sb_FABOSC_0_OSC(verilog)) has its enable tied to GND.
-@N: MO111 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/work/FineSteeringMirror_sb/FABOSC_0/FineSteeringMirror_sb_FABOSC_0_OSC.v":15:7:15:24|Tristate driver RCOSC_25_50MHZ_CCC (in view: work.FineSteeringMirror_sb_FABOSC_0_OSC(verilog)) on net RCOSC_25_50MHZ_CCC (in view: work.FineSteeringMirror_sb_FABOSC_0_OSC(verilog)) has its enable tied to GND.
-@W: BN132 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":963:4:963:9|Removing sequential instance FineSteeringMirror_sb_0.CORERESETP_0.sdif3_spll_lock_q1 because it is equivalent to instance FineSteeringMirror_sb_0.CORERESETP_0.CONFIG2_DONE_q1. To keep the instance, apply constraint syn_preserve=1 on the instance.
-@W: BN132 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":946:4:946:9|Removing sequential instance FineSteeringMirror_sb_0.CORERESETP_0.CONFIG2_DONE_q1 because it is equivalent to instance FineSteeringMirror_sb_0.CORERESETP_0.CONFIG1_DONE_q1. To keep the instance, apply constraint syn_preserve=1 on the instance.
-@W: BN132 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":946:4:946:9|Removing sequential instance FineSteeringMirror_sb_0.CORERESETP_0.CONFIG2_DONE_clk_base because it is equivalent to instance FineSteeringMirror_sb_0.CORERESETP_0.sdif3_spll_lock_q2. To keep the instance, apply constraint syn_preserve=1 on the instance.
-@W: BN132 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v":929:4:929:9|Removing sequential instance FineSteeringMirror_sb_0.CORERESETP_0.CONFIG1_DONE_clk_base because it is equivalent to instance FineSteeringMirror_sb_0.CORERESETP_0.sdif3_spll_lock_q2. To keep the instance, apply constraint syn_preserve=1 on the instance.
-@W: BN114 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/work/FineSteeringMirror_sb/FineSteeringMirror_sb.v":461:9:461:20|Removing instance FineSteeringMirror_sb_0.SYSRESET_POR (in view: work.FineSteeringMirror(verilog)) because it does not drive other instances.
-@N: BN115 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/work/FineSteeringMirror_sb/FineSteeringMirror_sb.v":347:0:347:11|Removing instance FineSteeringMirror_sb_0.CORERESETP_0 (in view: work.FineSteeringMirror(verilog)) because it does not drive other instances.
-
-Available hyper_sources - for debug and ip models
-	None Found
-
-
-Finished RTL optimizations (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 274MB peak: 274MB)
-
-
-Starting factoring (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 274MB peak: 274MB)
-
-
-Finished factoring (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 274MB peak: 274MB)
-
-NConnInternalConnection caching is on
-
-Finished generic timing optimizations - Pass 1 (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 274MB peak: 274MB)
-
-
-Starting Early Timing Optimization (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 274MB peak: 274MB)
-
-
-Finished Early Timing Optimization (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 274MB peak: 274MB)
-
-
-Finished generic timing optimizations - Pass 2 (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 274MB peak: 274MB)
-
-
-Finished preparing to map (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 274MB peak: 274MB)
-
-
-Finished technology mapping (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 274MB peak: 274MB)
-
-Pass		 CPU time		Worst Slack		Luts / Registers
-------------------------------------------------------------
-   1		0h:00m:00s		     0.45ns		  35 /         0
-   2		0h:00m:00s		     0.45ns		  35 /         0
-   3		0h:00m:00s		     0.53ns		  35 /         0
-
-Added 0 Buffers
-Added 0 Cells via replication
-	Added 0 Sequential Cells via replication
-	Added 0 Combinational Cells via replication
-
-Finished technology timing optimizations and critical path resynthesis (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 274MB peak: 274MB)
-
-
-Finished restoring hierarchy (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 274MB peak: 274MB)
-
-@N: MT611 :|Automatically generated clock FineSteeringMirror_sb_FABOSC_0_OSC|N_RCOSC_25_50MHZ_CLKOUT_inferred_clock is not used and is being removed
-
-Starting CDBProcessSetClockGroups... (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 274MB peak: 274MB)
-
-
-Finished with CDBProcessSetClockGroups (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 274MB peak: 274MB)
-
-
-Start Writing Netlists (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 274MB peak: 274MB)
-
-Writing Analyst data base /home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/synthesis/synwork/FineSteeringMirror_m.srm
-
-Finished Writing Netlist Databases (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 274MB peak: 274MB)
-
-Writing Verilog Simulation files
-@N: BW103 |The default time unit for the Synopsys Constraint File (SDC or FDC) is 1ns.
-@N: BW107 |Synopsys Constraint File capacitance units using default value of 1pF 
-@W: BW156 :|Option "-name" of set_clock_groups cannot be forward-annotated; there is no equivalent option in your place-and-route tool.
-@W: BW150 :|Clock FineSteeringMirror_sb_FABOSC_0_OSC|N_RCOSC_25_50MHZ_CLKOUT_inferred_clock in set_clock_groups command cannot be found and will not be forward annotated
-
-Finished Writing Verilog Simulation files (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 274MB peak: 274MB)
-
-
-Finished Writing Netlists (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 274MB peak: 274MB)
-
-
-Start final timing analysis (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 274MB peak: 274MB)
-
-@W: MT246 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/work/FineSteeringMirror/FineSteeringMirror.v":458:5:458:10|Blackbox Main is missing a user supplied timing model. This may have a negative effect on timing analysis and optimizations (Quality of Results)
-@W: MT246 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/work/FineSteeringMirror_sb/CCC_0/FineSteeringMirror_sb_CCC_0_FCCC.v":20:36:20:43|Blackbox CCC is missing a user supplied timing model. This may have a negative effect on timing analysis and optimizations (Quality of Results)
-@W: MT420 |Found inferred clock FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock with period 10.00ns. Please declare a user-defined clock on net FineSteeringMirror_sb_0.CCC_0.GL0_net.
-
-
-##### START OF TIMING REPORT #####[
-# Timing report written on Thu Oct 15 19:43:21 2026
-#
-
-
-Top view:               FineSteeringMirror
-Requested Frequency:    51.0 MHz
-Wire load mode:         top
-Paths requested:        5
-Constraint File(s):    /home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/designer/FineSteeringMirror/synthesis.fdc
-                       
-@N: MT320 |This timing report is an estimate of place and route data. For final timing results, use the FPGA vendor place and route report.
-
-@N: MT322 |Clock constraints include only register-to-register paths associated with each individual clock.
-
-
-
-Performance Summary
-*******************
-
-
-Worst slack in design: 1.579
-
-                                                            Requested     Estimated     Requested     Estimated               Clock        Clock                
-Starting Clock                                              Frequency     Frequency     Period        Period        Slack     Type         Group                
-----------------------------------------------------------------------------------------------------------------------------------------------------------------
-CLK0_PAD                                                    51.0 MHz      NA            19.608        NA            NA        virtual      default_clkgroup     
-FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock     100.0 MHz     118.7 MHz     10.000        8.421         1.579     inferred     Inferred_clkgroup_0_1
-System                                                      100.0 MHz     272.7 MHz     10.000        3.667         6.333     system       system_clkgroup      
-================================================================================================================================================================
-Estimated period and frequency reported as NA means no slack depends directly on the clock waveform
-
-
-
-
-
-Clock Relationships
-*******************
-
-Clocks                                                                                                            |    rise  to  rise   |    fall  to  fall   |    rise  to  fall   |    fall  to  rise 
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-Starting                                                 Ending                                                   |  constraint  slack  |  constraint  slack  |  constraint  slack  |  constraint  slack
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-System                                                   System                                                   |  10.000      6.333  |  No paths    -      |  No paths    -      |  No paths    -    
-System                                                   FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock  |  10.000      6.941  |  No paths    -      |  No paths    -      |  No paths    -    
-FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock  System                                                   |  10.000      4.325  |  No paths    -      |  No paths    -      |  No paths    -    
-FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock  FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock  |  10.000      1.579  |  No paths    -      |  No paths    -      |  No paths    -    
-========================================================================================================================================================================================================
- Note: 'No paths' indicates there are no paths in the design for that pair of clock edges.
-       'Diff grp' indicates that paths exist but the starting clock and ending clock are in different clock groups.
-
-
-
-Interface Information 
-*********************
-
-No IO constraint found
-
-
-
-====================================
-Detailed Report for Clock: FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock
-====================================
-
-
-
-Starting Points with Worst Slack
-********************************
-
-                                                                       Starting                                                                                                                                               Arrival          
-Instance                                                               Reference                                                   Type        Pin                 Net                                                        Time        Slack
-                                                                       Clock                                                                                                                                                                   
------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST     FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock     MSS_010     F_HM0_ADDR[15]      AMBA_SLAVE_0_PADDRS_net_0[15]                              3.614       1.579
-FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST     FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock     MSS_010     F_HM0_SEL           FineSteeringMirror_sb_MSS_TMP_0_FIC_0_APB_MASTER_PSELx     3.524       1.604
-FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST     FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock     MSS_010     F_HM0_ADDR[14]      AMBA_SLAVE_0_PADDRS_net_0[14]                              3.688       1.692
-FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST     FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock     MSS_010     F_HM0_ADDR[13]      AMBA_SLAVE_0_PADDRS_net_0[13]                              3.682       1.798
-FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST     FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock     MSS_010     F_HM0_ADDR[12]      AMBA_SLAVE_0_PADDRS_net_0[12]                              3.713       1.893
-FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST     FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock     MSS_010     F_HM0_ADDR[8]       AMBA_SLAVE_0_PADDRS_net_0[8]                               3.983       4.900
-FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST     FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock     MSS_010     F_HM0_WDATA[7]      FineSteeringMirror_sb_0_AMBA_SLAVE_0_PWDATAS[7]            3.918       4.965
-FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST     FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock     MSS_010     F_HM0_WDATA[17]     FineSteeringMirror_sb_0_AMBA_SLAVE_0_PWDATAS[17]           3.918       4.965
-FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST     FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock     MSS_010     F_HM0_WDATA[3]      FineSteeringMirror_sb_0_AMBA_SLAVE_0_PWDATAS[3]            3.878       5.005
-FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST     FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock     MSS_010     F_HM0_WDATA[19]     FineSteeringMirror_sb_0_AMBA_SLAVE_0_PWDATAS[19]           3.851       5.032
-===============================================================================================================================================================================================================================================
-
-
-Ending Points with Worst Slack
-******************************
-
-                                                                       Starting                                                                                                                   Required          
-Instance                                                               Reference                                                   Type        Pin                 Net                            Time         Slack
-                                                                       Clock                                                                                                                                        
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST     FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock     MSS_010     F_HM0_READY         Main_0_RamBusAck_i_m_i         8.471        1.579
-FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST     FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock     MSS_010     F_HM0_RDATA[3]      Main_0_RamBusDataOut_m[3]      9.469        2.590
-FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST     FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock     MSS_010     F_HM0_RDATA[4]      Main_0_RamBusDataOut_m[4]      9.535        2.656
-FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST     FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock     MSS_010     F_HM0_RDATA[9]      Main_0_RamBusDataOut_m[9]      9.600        2.721
-FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST     FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock     MSS_010     F_HM0_RDATA[23]     Main_0_RamBusDataOut_m[23]     9.612        2.733
-FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST     FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock     MSS_010     F_HM0_RDATA[0]      Main_0_RamBusDataOut_m[0]      9.628        2.749
-FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST     FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock     MSS_010     F_HM0_RDATA[29]     Main_0_RamBusDataOut_m[29]     9.638        2.759
-FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST     FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock     MSS_010     F_HM0_RDATA[30]     Main_0_RamBusDataOut_m[30]     9.642        2.763
-FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST     FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock     MSS_010     F_HM0_RDATA[13]     Main_0_RamBusDataOut_m[13]     9.655        2.776
-FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST     FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock     MSS_010     F_HM0_RDATA[16]     Main_0_RamBusDataOut_m[16]     9.663        2.784
-====================================================================================================================================================================================================================
-
-
-
-Worst Path Information
-***********************
-
-
-Path information for path number 1: 
-      Requested Period:                      10.000
-    - Setup time:                            1.529
-    + Clock delay at ending point:           0.000 (ideal)
-    = Required time:                         8.471
-
-    - Propagation time:                      6.892
-    - Clock delay at starting point:         0.000 (ideal)
-    = Slack (critical) :                     1.579
-
-    Number of logic level(s):                3
-    Starting point:                          FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST / F_HM0_ADDR[15]
-    Ending point:                            FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST / F_HM0_READY
-    The start point is clocked by            FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock [rising] (rise=0.000 fall=5.000 period=10.000) on pin CLK_BASE
-    The end   point is clocked by            FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock [rising] (rise=0.000 fall=5.000 period=10.000) on pin CLK_BASE
-
-Instance / Net                                                                            Pin                Pin               Arrival     No. of    
-Name                                                                          Type        Name               Dir     Delay     Time        Fan Out(s)
------------------------------------------------------------------------------------------------------------------------------------------------------
-FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST            MSS_010     F_HM0_ADDR[15]     Out     3.614     3.614 f     -         
-AMBA_SLAVE_0_PADDRS_net_0[15]                                                 Net         -                  -       0.248     -           1         
-FineSteeringMirror_sb_0.CoreAPB3_0.iPSELS_1_0[0]                              CFG2        A                  In      -         3.862 f     -         
-FineSteeringMirror_sb_0.CoreAPB3_0.iPSELS_1_0[0]                              CFG2        Y                  Out     0.100     3.962 r     -         
-iPSELS_1[0]                                                                   Net         -                  -       0.248     -           1         
-FineSteeringMirror_sb_0.CoreAPB3_0.iPSELS[0]                                  CFG4        B                  In      -         4.211 r     -         
-FineSteeringMirror_sb_0.CoreAPB3_0.iPSELS[0]                                  CFG4        Y                  Out     0.165     4.375 r     -         
-FineSteeringMirror_sb_0_AMBA_SLAVE_0_PSELS0                                   Net         -                  -       1.299     -           34        
-FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST_RNO_31     CFG2        A                  In      -         5.675 r     -         
-FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST_RNO_31     CFG2        Y                  Out     0.100     5.775 f     -         
-Main_0_RamBusAck_i_m_i                                                        Net         -                  -       1.117     -           1         
-FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST            MSS_010     F_HM0_READY        In      -         6.892 f     -         
-=====================================================================================================================================================
-Total path delay (propagation time + setup) of 8.421 is 5.508(65.4%) logic and 2.913(34.6%) route.
-Path delay compensated for clock skew. Clock skew is added to clock-to-out value, and is subtracted from setup time value
-
-
-
-
-====================================
-Detailed Report for Clock: System
-====================================
-
-
-
-Starting Points with Worst Slack
-********************************
-
-                                 Starting                                                                  Arrival          
-Instance                         Reference     Type     Pin                   Net                          Time        Slack
-                                 Clock                                                                                      
-----------------------------------------------------------------------------------------------------------------------------
-FCCC_C0_0.FCCC_C0_0.CCC_INST     System        CCC      GL0                   GL0_net                      0.000       6.333
-FCCC_C0_0.FCCC_C0_0.CCC_INST     System        CCC      GL1                   GL1_net                      0.000       6.333
-Main_0                           System        Main     RamBusAck             Main_0_RamBusAck             0.000       6.941
-Main_0                           System        Main     RamBusDataOut[3]      Main_0_RamBusDataOut[3]      0.000       7.939
-Main_0                           System        Main     RamBusDataOut[4]      Main_0_RamBusDataOut[4]      0.000       8.005
-Main_0                           System        Main     RamBusDataOut[9]      Main_0_RamBusDataOut[9]      0.000       8.070
-Main_0                           System        Main     RamBusDataOut[23]     Main_0_RamBusDataOut[23]     0.000       8.082
-Main_0                           System        Main     RamBusDataOut[0]      Main_0_RamBusDataOut[0]      0.000       8.098
-Main_0                           System        Main     RamBusDataOut[29]     Main_0_RamBusDataOut[29]     0.000       8.108
-Main_0                           System        Main     RamBusDataOut[30]     Main_0_RamBusDataOut[30]     0.000       8.112
-============================================================================================================================
-
-
-Ending Points with Worst Slack
-******************************
-
-                                                                       Starting                                                                     Required          
-Instance                                                               Reference     Type        Pin                 Net                            Time         Slack
-                                                                       Clock                                                                                          
-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
-FineSteeringMirror_sb_0.CCC_0.CCC_INST                                 System        CCC         CLK0                FCCC_C0_0_GL0                  10.000       6.333
-Main_0                                                                 System        Main        clk                 FCCC_C0_0_GL1                  10.000       6.333
-FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST     System        MSS_010     F_HM0_READY         Main_0_RamBusAck_i_m_i         8.471        6.941
-FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST     System        MSS_010     F_HM0_RDATA[3]      Main_0_RamBusDataOut_m[3]      9.469        7.939
-FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST     System        MSS_010     F_HM0_RDATA[4]      Main_0_RamBusDataOut_m[4]      9.535        8.005
-FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST     System        MSS_010     F_HM0_RDATA[9]      Main_0_RamBusDataOut_m[9]      9.600        8.070
-FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST     System        MSS_010     F_HM0_RDATA[23]     Main_0_RamBusDataOut_m[23]     9.612        8.082
-FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST     System        MSS_010     F_HM0_RDATA[0]      Main_0_RamBusDataOut_m[0]      9.628        8.098
-FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST     System        MSS_010     F_HM0_RDATA[29]     Main_0_RamBusDataOut_m[29]     9.638        8.108
-FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST     System        MSS_010     F_HM0_RDATA[30]     Main_0_RamBusDataOut_m[30]     9.642        8.112
-======================================================================================================================================================================
-
-
-
-Worst Path Information
-***********************
-
-
-Path information for path number 1: 
-      Requested Period:                      10.000
-    - Setup time:                            0.000
-    + Clock delay at ending point:           0.000 (ideal)
-    + Estimated clock delay at ending point: 0.000
-    = Required time:                         10.000
-
-    - Propagation time:                      3.667
-    - Clock delay at starting point:         0.000 (ideal)
-    - Estimated clock delay at start point:  -0.000
-    = Slack (non-critical) :                 6.333
-
-    Number of logic level(s):                1
-    Starting point:                          FCCC_C0_0.FCCC_C0_0.CCC_INST / GL0
-    Ending point:                            FineSteeringMirror_sb_0.CCC_0.CCC_INST / CLK0
-    The start point is clocked by            System [rising]
-    The end   point is clocked by            System [rising]
-
-Instance / Net                                        Pin      Pin               Arrival     No. of    
-Name                                       Type       Name     Dir     Delay     Time        Fan Out(s)
--------------------------------------------------------------------------------------------------------
-FCCC_C0_0.FCCC_C0_0.CCC_INST               CCC        GL0      Out     0.000     0.000 r     -         
-GL0_net                                    Net        -        -       1.830     -           1         
-FCCC_C0_0.FCCC_C0_0.GL0_INST               CLKINT     A        In      -         1.830 r     -         
-FCCC_C0_0.FCCC_C0_0.GL0_INST               CLKINT     Y        Out     0.387     2.217 r     -         
-FCCC_C0_0_GL0                              Net        -        -       1.450     -           1         
-FineSteeringMirror_sb_0.CCC_0.CCC_INST     CCC        CLK0     In      -         3.667 r     -         
-=======================================================================================================
-Total path delay (propagation time + setup) of 3.667 is 0.387(10.6%) logic and 3.280(89.4%) route.
-Path delay compensated for clock skew. Clock skew is added to clock-to-out value, and is subtracted from setup time value
-
-
-
-##### END OF TIMING REPORT #####]
-
-Timing exceptions that could not be applied
-
-Finished final timing analysis (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 274MB peak: 274MB)
-
-
-Finished timing report (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 274MB peak: 274MB)
-
----------------------------------------
-Resource Usage Report for FineSteeringMirror 
-
-Mapping to part: m2s010vf400std
-Cell usage:
-CCC             2 uses
-CLKINT          3 uses
-MSS_010         1 use
-Main            1 use
-CFG2           34 uses
-CFG4           1 use
-
-
-Sequential Cells: 
-SLE            0 uses
-
-DSP Blocks:    0 of 22 (0%)
-
-I/O ports: 85
-I/O primitives: 84
-INBUF          32 uses
-OUTBUF         52 uses
-
-
-Global Clock Buffers: 3
-
-Total LUTs:    35
-
-Extra resources required for RAM and MACC interface logic during P&R:
-
-RAM64x18 Interface Logic : SLEs = 0; LUTs = 0;
-RAM1K18  Interface Logic : SLEs = 0; LUTs = 0;
-MACC     Interface Logic : SLEs = 0; LUTs = 0;
-
-Total number of SLEs after P&R:  0 + 0 + 0 + 0 = 0;
-Total number of LUTs after P&R:  35 + 0 + 0 + 0 = 35;
-
-Mapper successful!
-
-At Mapper Exit (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 274MB peak: 274MB)
-
-Process took 0h:00m:01s realtime, 0h:00m:01s cputime
-# Thu Oct 15 19:43:21 2026
+# Fri Nov 13 13:50:17 2026
 
 ###########################################################]

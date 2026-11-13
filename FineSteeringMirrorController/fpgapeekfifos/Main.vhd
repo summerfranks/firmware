@@ -462,7 +462,7 @@ architecture architecture_Main of Main is
 							PayloadField15 : out std_logic_vector(7 downto 0);							
 							PacketCrc : out std_logic_vector(31 downto 0);
 							CalcCrc : out std_logic_vector(31 downto 0);
-							PacketFound : in std_logic;
+							PacketFound : out std_logic;
 							--Fifo status:
 							FifoFull	: out std_logic;
 							FifoEmpty	: out std_logic;

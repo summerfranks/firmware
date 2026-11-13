@@ -139,6 +139,8 @@ architecture PacketGeneratorImplemenatation of PacketGenerator is
 				
 					--Strobe write signal
 					WriteTxd_i <= not(WriteTxd_i);
+
+					if (WriteTxd_i = '1') and (BytePos = 5) then CrcRst <= '0'; end if;
 					
 					--Do all calc's on setup of write signal
 					if (WriteTxd_i = '0') then
@@ -146,8 +148,7 @@ architecture PacketGeneratorImplemenatation of PacketGenerator is
 						--Done?
 						if (BytePos > 15 + PayloadLen) then Done <= '1'; WriteTxd_i <= '0'; end if;
 						
-						--Move to next byte
-						BytePos <= BytePos + 1;
+						if (BytePos <= 15 + PayloadLen) then BytePos <= BytePos + 1; end if;
 						
 						--Header
 						if (BytePos = 0) then TxdByte_i <= x"BE"; end if;
@@ -156,7 +157,7 @@ architecture PacketGeneratorImplemenatation of PacketGenerator is
 						if (BytePos = 3) then TxdByte_i <= x"1B"; end if;
 						
 						--PayloadType
-						if (BytePos = 4) then TxdByte_i <= PayloadType(7 downto 0); CrcRst <= '0'; end if;
+						if (BytePos = 4) then TxdByte_i <= PayloadType(7 downto 0); end if;
 						if (BytePos = 5) then TxdByte_i <= PayloadType(15 downto 8); end if;
 						
 						--PayloadLen

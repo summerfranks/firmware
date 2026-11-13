@@ -128,6 +128,10 @@ architecture PeekRingBufferImplemenatation of PeekRingBuffer is
 	end component;
 
 	component CrcStream is
+	generic (
+		CRC_INIT_STATE : std_logic_vector(31 downto 0) := x"FFFFFFFF";
+		CRC_FINAL_XOR : std_logic_vector(31 downto 0) := x"FFFFFFFF"
+	);
 	port (
 	
 		--Globals
@@ -160,12 +164,19 @@ architecture PeekRingBufferImplemenatation of PeekRingBuffer is
 
 	signal LastPopReq : std_logic;
 	signal LastWriteReq : std_logic;
+	signal PopAccepted : std_logic;
+	signal PopInvalidatesParser : std_logic;
+	signal WriteAccepted : std_logic;
+	signal Full_i : std_logic;
 
 	signal LastHeaderFound : std_logic;
+	signal HeaderValid : std_logic;
 	signal FooterFound_i : std_logic;
 	signal FooterLatched : std_logic;	
 	signal LastFooterFound : std_logic;
 	signal CalcCrc_i : std_logic_vector(31 downto 0);
+	signal CalcCrcLatched : std_logic_vector(31 downto 0);
+	signal PayloadLenLow : std_logic_vector(7 downto 0);
 	
 	signal LatchPayloadType : std_logic;
 	signal LatchPayloadLen : std_logic;
@@ -187,6 +198,8 @@ architecture PeekRingBufferImplemenatation of PeekRingBuffer is
 	signal LatchPayloadField15 : std_logic;
 	signal LatchCrc : std_logic;	
 	signal CrcRst : std_logic;
+	signal CrcClk : std_logic;
+	signal ValidatorRst : std_logic;
 	
   begin
   
@@ -199,7 +212,7 @@ architecture PeekRingBufferImplemenatation of PeekRingBuffer is
 		WriteAddress => WriteAddress,
 		ByteIn => ByteIn,
 		ByteOut => ByteOut,
-		WriteReq => WriteReq
+		WriteReq => WriteAccepted
 	);
 	
 	HeaderFinder : PatternFinder
@@ -219,7 +232,7 @@ architecture PeekRingBufferImplemenatation of PeekRingBuffer is
 		clk => clk,
 		rst => rst,
 		ByteIn => ByteIn,
-		WriteReq => WriteReq,
+		WriteReq => WriteAccepted,
 		Found => HeaderFound--,
 	);
 	
@@ -236,7 +249,7 @@ architecture PeekRingBufferImplemenatation of PeekRingBuffer is
 		clk => clk,
 		rst => rst,
 		ByteIn => ByteIn,
-		WriteReq => WriteReq,
+		WriteReq => WriteAccepted,
 		Found => FooterFound_i--,
 	);
 	
@@ -250,7 +263,7 @@ architecture PeekRingBufferImplemenatation of PeekRingBuffer is
 		clk => clk,
 		rst => rst,
 		ByteIn => ByteIn,
-		WriteReq => WriteReq,
+		WriteReq => WriteAccepted,
 		Latch => LatchPayloadType,
 		FieldLatched => PayloadType--,
 	);
@@ -263,29 +276,29 @@ architecture PeekRingBufferImplemenatation of PeekRingBuffer is
 	port map 
 	(
 		clk => clk,
-		rst => rst,
+		rst => ValidatorRst,
 		ByteIn => ByteIn,
-		WriteReq => WriteReq,
+		WriteReq => WriteAccepted,
 		Latch => LatchPayloadLen,
 		FieldLatched => PayloadLen--,
 	);
 	
-	PayloadField0Latcher : FieldLatcher generic map (NumBytes => 1) port map (clk => clk, rst => rst, ByteIn => ByteIn, WriteReq => WriteReq, Latch => LatchPayloadField0, FieldLatched => PayloadField0);
-	PayloadField1Latcher : FieldLatcher generic map (NumBytes => 1) port map (clk => clk, rst => rst, ByteIn => ByteIn, WriteReq => WriteReq, Latch => LatchPayloadField1, FieldLatched => PayloadField1);
-	PayloadField2Latcher : FieldLatcher generic map (NumBytes => 1) port map (clk => clk, rst => rst, ByteIn => ByteIn, WriteReq => WriteReq, Latch => LatchPayloadField2, FieldLatched => PayloadField2);
-	PayloadField3Latcher : FieldLatcher generic map (NumBytes => 1) port map (clk => clk, rst => rst, ByteIn => ByteIn, WriteReq => WriteReq, Latch => LatchPayloadField3, FieldLatched => PayloadField3);
-	PayloadField4Latcher : FieldLatcher generic map (NumBytes => 1) port map (clk => clk, rst => rst, ByteIn => ByteIn, WriteReq => WriteReq, Latch => LatchPayloadField4, FieldLatched => PayloadField4);
-	PayloadField5Latcher : FieldLatcher generic map (NumBytes => 1) port map (clk => clk, rst => rst, ByteIn => ByteIn, WriteReq => WriteReq, Latch => LatchPayloadField5, FieldLatched => PayloadField5);
-	PayloadField6Latcher : FieldLatcher generic map (NumBytes => 1) port map (clk => clk, rst => rst, ByteIn => ByteIn, WriteReq => WriteReq, Latch => LatchPayloadField6, FieldLatched => PayloadField6);
-	PayloadField7Latcher : FieldLatcher generic map (NumBytes => 1) port map (clk => clk, rst => rst, ByteIn => ByteIn, WriteReq => WriteReq, Latch => LatchPayloadField7, FieldLatched => PayloadField7);
-	PayloadField8Latcher : FieldLatcher generic map (NumBytes => 1) port map (clk => clk, rst => rst, ByteIn => ByteIn, WriteReq => WriteReq, Latch => LatchPayloadField8, FieldLatched => PayloadField8);
-	PayloadField9Latcher : FieldLatcher generic map (NumBytes => 1) port map (clk => clk, rst => rst, ByteIn => ByteIn, WriteReq => WriteReq, Latch => LatchPayloadField9, FieldLatched => PayloadField9);
-	PayloadField10Latcher : FieldLatcher generic map (NumBytes => 1) port map (clk => clk, rst => rst, ByteIn => ByteIn, WriteReq => WriteReq, Latch => LatchPayloadField10, FieldLatched => PayloadField10);
-	PayloadField11Latcher : FieldLatcher generic map (NumBytes => 1) port map (clk => clk, rst => rst, ByteIn => ByteIn, WriteReq => WriteReq, Latch => LatchPayloadField11, FieldLatched => PayloadField11);
-	PayloadField12Latcher : FieldLatcher generic map (NumBytes => 1) port map (clk => clk, rst => rst, ByteIn => ByteIn, WriteReq => WriteReq, Latch => LatchPayloadField12, FieldLatched => PayloadField12);
-	PayloadField13Latcher : FieldLatcher generic map (NumBytes => 1) port map (clk => clk, rst => rst, ByteIn => ByteIn, WriteReq => WriteReq, Latch => LatchPayloadField13, FieldLatched => PayloadField13);
-	PayloadField14Latcher : FieldLatcher generic map (NumBytes => 1) port map (clk => clk, rst => rst, ByteIn => ByteIn, WriteReq => WriteReq, Latch => LatchPayloadField14, FieldLatched => PayloadField14);
-	PayloadField15Latcher : FieldLatcher generic map (NumBytes => 1) port map (clk => clk, rst => rst, ByteIn => ByteIn, WriteReq => WriteReq, Latch => LatchPayloadField15, FieldLatched => PayloadField15);
+	PayloadField0Latcher : FieldLatcher generic map (NumBytes => 1) port map (clk => clk, rst => rst, ByteIn => ByteIn, WriteReq => WriteAccepted, Latch => LatchPayloadField0, FieldLatched => PayloadField0);
+	PayloadField1Latcher : FieldLatcher generic map (NumBytes => 1) port map (clk => clk, rst => rst, ByteIn => ByteIn, WriteReq => WriteAccepted, Latch => LatchPayloadField1, FieldLatched => PayloadField1);
+	PayloadField2Latcher : FieldLatcher generic map (NumBytes => 1) port map (clk => clk, rst => rst, ByteIn => ByteIn, WriteReq => WriteAccepted, Latch => LatchPayloadField2, FieldLatched => PayloadField2);
+	PayloadField3Latcher : FieldLatcher generic map (NumBytes => 1) port map (clk => clk, rst => rst, ByteIn => ByteIn, WriteReq => WriteAccepted, Latch => LatchPayloadField3, FieldLatched => PayloadField3);
+	PayloadField4Latcher : FieldLatcher generic map (NumBytes => 1) port map (clk => clk, rst => rst, ByteIn => ByteIn, WriteReq => WriteAccepted, Latch => LatchPayloadField4, FieldLatched => PayloadField4);
+	PayloadField5Latcher : FieldLatcher generic map (NumBytes => 1) port map (clk => clk, rst => rst, ByteIn => ByteIn, WriteReq => WriteAccepted, Latch => LatchPayloadField5, FieldLatched => PayloadField5);
+	PayloadField6Latcher : FieldLatcher generic map (NumBytes => 1) port map (clk => clk, rst => rst, ByteIn => ByteIn, WriteReq => WriteAccepted, Latch => LatchPayloadField6, FieldLatched => PayloadField6);
+	PayloadField7Latcher : FieldLatcher generic map (NumBytes => 1) port map (clk => clk, rst => rst, ByteIn => ByteIn, WriteReq => WriteAccepted, Latch => LatchPayloadField7, FieldLatched => PayloadField7);
+	PayloadField8Latcher : FieldLatcher generic map (NumBytes => 1) port map (clk => clk, rst => rst, ByteIn => ByteIn, WriteReq => WriteAccepted, Latch => LatchPayloadField8, FieldLatched => PayloadField8);
+	PayloadField9Latcher : FieldLatcher generic map (NumBytes => 1) port map (clk => clk, rst => rst, ByteIn => ByteIn, WriteReq => WriteAccepted, Latch => LatchPayloadField9, FieldLatched => PayloadField9);
+	PayloadField10Latcher : FieldLatcher generic map (NumBytes => 1) port map (clk => clk, rst => rst, ByteIn => ByteIn, WriteReq => WriteAccepted, Latch => LatchPayloadField10, FieldLatched => PayloadField10);
+	PayloadField11Latcher : FieldLatcher generic map (NumBytes => 1) port map (clk => clk, rst => rst, ByteIn => ByteIn, WriteReq => WriteAccepted, Latch => LatchPayloadField11, FieldLatched => PayloadField11);
+	PayloadField12Latcher : FieldLatcher generic map (NumBytes => 1) port map (clk => clk, rst => rst, ByteIn => ByteIn, WriteReq => WriteAccepted, Latch => LatchPayloadField12, FieldLatched => PayloadField12);
+	PayloadField13Latcher : FieldLatcher generic map (NumBytes => 1) port map (clk => clk, rst => rst, ByteIn => ByteIn, WriteReq => WriteAccepted, Latch => LatchPayloadField13, FieldLatched => PayloadField13);
+	PayloadField14Latcher : FieldLatcher generic map (NumBytes => 1) port map (clk => clk, rst => rst, ByteIn => ByteIn, WriteReq => WriteAccepted, Latch => LatchPayloadField14, FieldLatched => PayloadField14);
+	PayloadField15Latcher : FieldLatcher generic map (NumBytes => 1) port map (clk => clk, rst => rst, ByteIn => ByteIn, WriteReq => WriteAccepted, Latch => LatchPayloadField15, FieldLatched => PayloadField15);
 
 	CRCLatcher : FieldLatcher
 	generic map 
@@ -297,7 +310,7 @@ architecture PeekRingBufferImplemenatation of PeekRingBuffer is
 		clk => clk,
 		rst => rst,
 		ByteIn => ByteIn,
-		WriteReq => WriteReq,
+		WriteReq => WriteAccepted,
 		Latch => LatchCRC,
 		FieldLatched => PacketCrc--,
 	);
@@ -305,7 +318,7 @@ architecture PeekRingBufferImplemenatation of PeekRingBuffer is
 	Crcer : CrcStream
 	port map
 	(
-		clk => WriteReq,
+		clk => CrcClk,
 		rst => CrcRst,
 		data => ByteIn,
 		crc => CalcCrc_i--,
@@ -314,21 +327,27 @@ architecture PeekRingBufferImplemenatation of PeekRingBuffer is
 	PacketValidator_i : PacketValidator
 	port map
 	(
-		rst => CrcRst,
+		rst => ValidatorRst,
 		clk => clk,
 		PacketFound => PacketFound,
-		HeaderFound => HeaderFound,
+		HeaderFound => HeaderValid,
 		FooterFound => FooterLatched,
 		HeaderEndPos => HeaderEndPos,
 		FooterEndPos => FooterEndPos,
 		PayloadLen => PayloadLen,
 		PacketCrc => PacketCrc,
-		CalcCrc => CalcCrc_i--,
+		CalcCrc => CalcCrcLatched--,
 	);
 
-	process (clk, rst, PopReq, WriteReq, WriteAddress, HeaderEndPos, FooterEndPos, HeaderFound, FooterFound_i, latchcrc, latchpayloadlen, latchpayloadtype)
-  begin
-  
+	PopAccepted <= PopReq and not LastPopReq;
+	CrcClk <= not WriteAccepted;
+	PopInvalidatesParser <= '1' when PopAccepted = '1' and (unsigned(PopAddress) - unsigned(DataStartAddress_i) > (unsigned(HeaderEndPos) - to_unsigned(3, PeekRamDepth)) - unsigned(DataStartAddress_i)) else '0';
+	Full_i <= '1' when unsigned(WriteAddress) + 1 = unsigned(DataStartAddress_i) else '0';
+	-- A full buffer can accept a write only if this pop actually frees space.
+	WriteAccepted <= WriteReq and not LastWriteReq when Full_i = '0' or (PopAccepted = '1' and PopAddress /= DataStartAddress_i) else '0'; -- peekringbuffer's rising edge write req
+	CrcRst <= HeaderFound and not LastHeaderFound and not HeaderValid; -- rising header found without current active header
+	ValidatorRst <= rst or CrcRst or PopInvalidatesParser; -- rst, new header, or pop invalidates the current packet.
+
 	Dbg1 <= LatchCrc;
 	Dbg2 <= LatchPayloadType;
 	Dbg3 <= LatchPayloadLen;
@@ -337,30 +356,36 @@ architecture PeekRingBufferImplemenatation of PeekRingBuffer is
   
 	DataStartAddress <= DataStartAddress_i;
 	DataEndAddress <= WriteAddress;
-	
-	Empty <= '1' when (DataStartAddress_i = WriteAddress) else '0';
+	CalcCrc <= CalcCrcLatched;
+	Empty <= '1' when DataStartAddress_i = WriteAddress else '0';
+	Full <= Full_i;
+	Count <= std_logic_vector(unsigned(WriteAddress) - unsigned(DataStartAddress_i));
 
-	Full <= '1' when ( 	( (DataStartAddress_i = 0) and (WriteAddress = ((2**PeekRamDepth) - 1)) ) or 
-						( (DataStartAddress_i = 1) and (WriteAddress = 0) ) or
-						( (DataStartAddress_i > 1) and (WriteAddress = (DataStartAddress_i - 1)) ) 
-					 )
-	else '0';
+	--~ Full <= '1' when ( 	( (DataStartAddress_i = 0) and (WriteAddress = ((2**PeekRamDepth) - 1)) ) or 
+						--~ ( (DataStartAddress_i = 1) and (WriteAddress = 0) ) or
+						--~ ( (DataStartAddress_i > 1) and (WriteAddress = (DataStartAddress_i - 1)) ) 
+					 --~ )
+	--~ else '0';
 	
-	Count <= (WriteAddress - DataStartAddress_i) when (WriteAddress >= DataStartAddress_i) else 
-			 ( ((2**PeekRamDepth) - WriteAddress) - DataStartAddress_i);	
-	
+	--~ Count <= (WriteAddress - DataStartAddress_i) when (WriteAddress >= DataStartAddress_i) else 
+			 --~ ( ((2**PeekRamDepth) - WriteAddress) - DataStartAddress_i);	
+
+  process (clk, rst)
+  begin
     if (rst = '1') then
       
 		LastPopReq <= '0';
 		LastWriteReq <= '0';
 		LastHeaderFound <= '0';
+		HeaderValid <= '0';
 		LastFooterFound <= '0';
 		FooterLatched <= '0';
 		DataStartAddress_i <= (others => '0');
 		WriteAddress <= (others => '0');
 		HeaderEndPos <= (others => '0');
 		FooterEndPos <= (others => '0');
-		CalcCrc <= (others => '0');
+		CalcCrcLatched <= (others => '0');
+		PayloadLenLow <= (others => '0');
 		LatchPayloadType <= '0';
 		LatchPayloadLen <= '0';
 		LatchPayloadField0 <= '0';
@@ -389,18 +414,43 @@ architecture PeekRingBufferImplemenatation of PeekRingBuffer is
 	    LastWriteReq <= WriteReq;
 		LastHeaderFound <= HeaderFound;
 		LastFooterFound <= FooterFound_i;
+		FooterLatched <= '0';
+		LatchPayloadType <= '0';
+		LatchPayloadLen <= '0';
+		LatchPayloadField0 <= '0';
+		LatchPayloadField1 <= '0';
+		LatchPayloadField2 <= '0';
+		LatchPayloadField3 <= '0';
+		LatchPayloadField4 <= '0';
+		LatchPayloadField5 <= '0';
+		LatchPayloadField6 <= '0';
+		LatchPayloadField7 <= '0';
+		LatchPayloadField8 <= '0';
+		LatchPayloadField9 <= '0';
+		LatchPayloadField10 <= '0';
+		LatchPayloadField11 <= '0';
+		LatchPayloadField12 <= '0';
+		LatchPayloadField13 <= '0';
+		LatchPayloadField14 <= '0';
+		LatchPayloadField15 <= '0';
+		LatchCrc <= '0';
 	  
-        if ( (LastPopReq = '0') and (PopReq = '1') ) then
+	    if PopAccepted = '1' then
 		
-			--~ --Do a pop; let's just clear the whole damn buffer for now since we don't know how to wrap anyway!
-			DataStartAddress_i <= (others => '0');
-			WriteAddress <= (others => '0');
+			DataStartAddress_i <= PopAddress;
+		end if;
+
+	    if PopInvalidatesParser = '1' then
+
+			HeaderValid <= '0';
 			HeaderEndPos <= (others => '0');
 			FooterEndPos <= (others => '0');
 			
 		end if;
 
-        if ( (LastWriteReq = '0') and (WriteReq = '1') ) then
+		if FooterLatched = '1' then HeaderValid <= '0'; end if;
+
+		if WriteAccepted = '1' then
 		
 			if (WriteAddress < ( (2**PeekRamDepth) - 1) ) then
 		
@@ -413,13 +463,15 @@ architecture PeekRingBufferImplemenatation of PeekRingBuffer is
 			end if;
 			
 			--If we wrap footer or header, clear!
-			if (HeaderEndPos = WriteAddress + std_logic_vector(to_unsigned(1, PeekRamDepth))) then HeaderEndPos <= (others => '0'); end if;			
+			if (HeaderEndPos = WriteAddress + std_logic_vector(to_unsigned(1, PeekRamDepth))) then HeaderEndPos <= (others => '0'); HeaderValid <= '0'; end if;
 			if (FooterEndPos = WriteAddress + std_logic_vector(to_unsigned(1, PeekRamDepth))) then FooterEndPos <= (others => '0'); end if;
 			
 			--Grab the payload len?
 			
 			if (WriteAddress = HeaderEndPos + 2) then LatchPayloadType <= '1'; else LatchPayloadType <= '0'; end if;
+			if (WriteAddress = HeaderEndPos + 3) then PayloadLenLow <= ByteIn; end if; -- latch the low byte of the payload length
 			if (WriteAddress = HeaderEndPos + 4) then LatchPayloadLen <= '1'; else LatchPayloadLen <= '0'; end if;
+			if (HeaderValid = '1') and (WriteAddress = HeaderEndPos + 5) and (unsigned(PayloadLen) > to_unsigned((2 ** PeekRamDepth) - 17, PayloadLen'length)) then HeaderValid <= '0'; end if; -- if the payload length is too long, invalidate the header
 			if (WriteAddress = HeaderEndPos + 5) then LatchPayloadField0 <= '1'; else LatchPayloadField0 <= '0'; end if;
 			if (WriteAddress = HeaderEndPos + 6) then LatchPayloadField1 <= '1'; else LatchPayloadField1 <= '0'; end if;
 			if (WriteAddress = HeaderEndPos + 7) then LatchPayloadField2 <= '1'; else LatchPayloadField2 <= '0'; end if;
@@ -436,16 +488,19 @@ architecture PeekRingBufferImplemenatation of PeekRingBuffer is
 			if (WriteAddress = HeaderEndPos + 18) then LatchPayloadField13 <= '1'; else LatchPayloadField13 <= '0'; end if;
 			if (WriteAddress = HeaderEndPos + 19) then LatchPayloadField14 <= '1'; else LatchPayloadField14 <= '0'; end if;
 			if (WriteAddress = HeaderEndPos + 20) then LatchPayloadField15 <= '1'; else LatchPayloadField15 <= '0'; end if;
-			if (WriteAddress = HeaderEndPos + 4 + PayloadLen) then CalcCrc <= CalcCrc_i; end if;
-			if (WriteAddress = HeaderEndPos + 8 + PayloadLen) then LatchCrc <= '1'; else LatchCrc <= '0'; end if;
-			
-		else
-		
+			if (HeaderValid = '1') and (unsigned(WriteAddress) = unsigned(HeaderEndPos) + to_unsigned(4, PeekRamDepth) + resize(unsigned(PayloadLen), PeekRamDepth)) then CalcCrcLatched <= CalcCrc_i; end if; -- latch the calculated CRC
+			if (HeaderValid = '1') and (WriteAddress = HeaderEndPos + 4) and (PayloadLenLow = x"00") and (ByteIn = x"00") then CalcCrcLatched <= CalcCrc_i; end if; -- latch the calculated CRC if the payload length is zero
+			if (unsigned(WriteAddress) = unsigned(HeaderEndPos) + to_unsigned(8, PeekRamDepth) + resize(unsigned(PayloadLen), PeekRamDepth)) then LatchCrc <= '1'; else LatchCrc <= '0'; end if; -- latch the CRC when we are at the end of the payload
+
+		end if;
+
+		-- End the active packet at its expected footer position.
+		if (HeaderValid = '1') and (unsigned(WriteAddress) = unsigned(HeaderEndPos) + to_unsigned(13, PeekRamDepth) + resize(unsigned(PayloadLen), PeekRamDepth)) then
+			if (LastFooterFound = '0') and (FooterFound_i = '1') then FooterEndPos <= WriteAddress - std_logic_vector(to_unsigned(1, PeekRamDepth)); FooterLatched <= '1'; else HeaderValid <= '0'; end if;
 		end if;
 
 		--Update on the edge of found; can't put this on the writereq edge, because the flag will toggle on the next clock after, not synchrounously!
-		if ( (LastHeaderFound = '0') and (HeaderFound = '1') ) then HeaderEndPos <= WriteAddress - std_logic_vector(to_unsigned(1, PeekRamDepth)); CrcRst <= '1'; else CrcRst <= '0'; FooterLatched <= '0'; end if;
-		if ( (LastFooterFound = '0') and (FooterFound_i = '1') ) then FooterEndPos <= WriteAddress - std_logic_vector(to_unsigned(1, PeekRamDepth)); FooterLatched <= '1'; end if;
+		if CrcRst = '1' then HeaderEndPos <= WriteAddress - std_logic_vector(to_unsigned(1, PeekRamDepth)); HeaderValid <= '1'; PayloadLenLow <= (others => '0'); end if;
 		
   	  end if;  
     end if;
