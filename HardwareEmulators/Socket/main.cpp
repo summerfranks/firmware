@@ -22,15 +22,16 @@ using namespace std;
 
 #include "cgraph/CGraphPacket.hpp"
 
-//~ #include "uart/linux_pinout_server_socket.hpp"
+#include "uart/linux_pinout_server_socket.hpp"
 
 #include "eeprom/CircularFifoFlattened.hpp"
+#include "cgraph/CGraphCommon.hpp"
 #include "eeprom/linux_pinout_server_socket_fifo.hpp"
 
 
 #include "uart/IUart.h"
 
-//~ #include "uart/BinaryUart.hpp"
+#include "uart/BinaryUart.hpp"
 #include "uart/BinaryUartRingBuffer.hpp"
 
 #include "uart/AsciiCmdUserInterfaceLinux.h"
@@ -81,26 +82,28 @@ struct SocketBinaryUartCallbacks : public BinaryUartCallbacks
 
 CGraphPacket BinaryProtocol;
 
-//~ linux_pinout_server_socket LocalPortPinout;@
-//~ BinaryUart UartParser(LocalPortPinout, BinaryProtocol, BinaryCmds, NumBinaryCmds, PacketCallbacks, false);
+linux_pinout_server_socket LocalPortPinout;
+BinaryUart UartParser(LocalPortPinout, BinaryProtocol, BinaryCmds, NumBinaryCmds, PacketCallbacks, false);
 
-linux_pinout_server_socket_fifo LocalPortPinout;
-CircularFifoFlattened FifoFlattener(LocalPortPinout.RxData._array, &LocalPortPinout.RxData._head, &LocalPortPinout.RxData._tail, LocalPortPinout.RxData.len(), &LocalPortPinout.RxData.ManyToPop);
-BinaryUart UartParser(FifoFlattener, BinaryProtocol, LocalPortPinout, BinaryCmds, NumBinaryCmds, PacketCallbacks, false);
+//~ linux_pinout_server_socket_fifo LocalPortPinout;
+//~ CircularFifoFlattened FifoFlattener(LocalPortPinout.RxData._array, &LocalPortPinout.RxData._head, &LocalPortPinout.RxData._tail, LocalPortPinout.RxData.len(), &LocalPortPinout.RxData.ManyToPop);
+//~ FpgaRingBufferCrcer(volatile uint32_t* const crcstartaddr, volatile uint32_t* const crcendaddr, volatile uint32_t* const crccurentaddr, volatile uint32_t* const crcresult) :
+//~ FpgaRingBufferCrcer Crcer();
+//~ BinaryUartRingBuffer UartParser(FifoFlattener, Crcer, BinaryProtocol, LocalPortPinout, BinaryCmds, NumBinaryCmds, PacketCallbacks, false);
 
 #include "cgraph/CGraphFSMHardwareInterface.hpp"
 CGraphFSMHardwareInterface iFSM;
-CGraphFSMHardwareInterface* FSM = &iFSM;
+CGraphFSMHardwareInterface* volatile FSM = &iFSM;
 
 #include "cgraph/CGraphDMHardwareInterface.hpp"
 CGraphDMHardwareInterface iDM;
-CGraphDMHardwareInterface* DM = &iDM;
+CGraphDMHardwareInterface* volatile DM = &iDM;
 CGraphDMRamInterface idRAM;
 CGraphDMRamInterface* dRAM = &idRAM;
 
 #include "cgraph/CGraphFWHardwareInterface.hpp"
 CGraphFWHardwareInterface iFW;
-CGraphFWHardwareInterface* FW = &iFW;
+CGraphFWHardwareInterface* volatile FW = &iFW;
 
 
 bool Process()
@@ -193,8 +196,12 @@ int main(int argc, char *argv[])
 		//~ BinaryUart UartParser(LocalPortPinout, BinaryProtocol, BinaryCmds, NumBinaryCmds, PacketCallbacks, false);
 
 		
-		if (LocalPortPinout.Process())  { Bored = false; }
-		if (LocalPortPinout.RxData.Process())  { Bored = false; }
+		//BinaryUartRingBuffer Only:
+		{
+			//~ if (LocalPortPinout.Process())  { Bored = false; }
+			//~ if (LocalPortPinout.RxData.Process())  { Bored = false; }
+		}
+		
 		if (UartParser.Process())  { Bored = false; }
 		
 		//We probably didn't connect when we initialized, so just keep trying until we get a client...

@@ -175,7 +175,7 @@ struct CGraphDMHardwareInterface
 
 } __attribute__((packed, aligned(4)));
 
-extern CGraphDMHardwareInterface* DM;
+extern CGraphDMHardwareInterface* volatile DM;
 
 struct CGraphDMRamInterface
 {

@@ -226,7 +226,7 @@ public:
         {
             return(false);
         }
-        uint32_t CRC = CRC32BZIP2((const uint8_t*)(&Header->PayloadType), sizeof(CGraphPacketHeader) + Header->PayloadLen);
+        uint32_t CRC = CRC32BZIP2((const uint8_t*)(&Header->PayloadType), (sizeof(CGraphPacketHeader) - sizeof(CGraphMagikPacketStartToken)) + Header->PayloadLen);
         if (CRC != Footer->CRC32BZIP2)
         {
             return(false);

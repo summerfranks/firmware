@@ -40,7 +40,7 @@ using namespace std;
 #include "uart/BinaryUart.hpp"
 
 #include "cgraph/CGraphDMHardwareInterface.hpp"
-extern CGraphDMHardwareInterface* DM;
+extern CGraphDMHardwareInterface* volatile DM;
 extern CGraphDMRamInterface* dRAM;
 
 #include "CmdTableBinary.hpp"
