@@ -8,7 +8,7 @@
 
 
 #include "CGraphDMHardwareInterface.hpp"
-CGraphDMHardwareInterface* DM = (CGraphDMHardwareInterface*)0x50000000UL; // Address of first Amba bus
+CGraphDMHardwareInterface* volatile DM = (CGraphDMHardwareInterface*)0x50000000UL; // Address of first Amba bus
 CGraphDMRamInterface* dRAM = (CGraphDMRamInterface*)0x50001000UL; // Address of second Amba bus
 
 //EOF

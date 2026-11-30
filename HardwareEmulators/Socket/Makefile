@@ -25,16 +25,23 @@ BUILDNUM:= $(shell bquery ../UASAL)
 CFLAGS += -DGITVERSION="\"${GITVERSION}\"" -DBUILDNUM="\"${BUILDNUM}\"" -static-libstdc++ -std=gnu++11 # -fsanitize=address -fsanitize=undefined
 
 %.o: %.cpp
-	gcc $(CFLAGS) -g -I. -c $< -o $@
+	gcc $(CFLAGS) -g -O0 -I. -c $< -o $@
 
 %.o: %.c
-	gcc $(CFLAGS) -g -I. -c $< -o $@
+	gcc $(CFLAGS) -g -O0 -I. -c $< -o $@
 
-UASALHardwareEmulatorSocket: main.o ../CmdTableAscii.o ../CmdHandlersAsciiGeneral.o ../CmdHandlersAsciiFineSteeringMirror.o ../CmdHandlersAsciiDeformableMirror.o ../CmdHandlersAsciiFilterWheel.o ../CmdTableBinary.o ../CmdHandlersBinaryGeneral.o ../CmdHandlersBinaryFineSteeringMirror.o ../CmdHandlersBinaryDeformableMirror.o ../CmdHandlersBinaryFilterWheel.o $(INCLUDE_LOCAL)/uart/AsciiCmdUserInterfaceLinux.o $(INCLUDE_LOCAL)/uart/CmdSystem.o $(INCLUDE_LOCAL)/format/formatf_stdio.o  $(INCLUDE_LOCAL)/uart/Crc32Bzip2.o $(INCLUDE_LOCAL)/uart/BinaryUartRingBuffer.o $(INCLUDE_LOCAL)/eeprom/CircularFifoFlattened.o
-	btracer ../UASALHardwareEmulatorSocket
-	gcc main.o ../CmdTableAscii.o ../CmdHandlersAsciiGeneral.o ../CmdHandlersAsciiFineSteeringMirror.o ../CmdHandlersAsciiDeformableMirror.o ../CmdHandlersAsciiFilterWheel.o ../CmdTableBinary.o ../CmdHandlersBinaryGeneral.o ../CmdHandlersBinaryFineSteeringMirror.o ../CmdHandlersBinaryDeformableMirror.o ../CmdHandlersBinaryFilterWheel.o $(INCLUDE_LOCAL)/uart/AsciiCmdUserInterfaceLinux.o $(INCLUDE_LOCAL)/uart/CmdSystem.o $(INCLUDE_LOCAL)/format/formatf_stdio.o $(INCLUDE_LOCAL)/uart/Crc32Bzip2.o $(INCLUDE_LOCAL)/uart/BinaryUartRingBuffer.o $(INCLUDE_LOCAL)/eeprom/CircularFifoFlattened.o -g -o UASALHardwareEmulatorSocket $(CFLAGS) $(LDFLAGS) -g -L. -L/lib -L/usr/lib -L/usr/local/lib -lc -lstdc++ -lm -lpthread -lncurses
-	cp $@ ~/bin/
+#BinaryUartRingBuffer:
+#~ UASALHardwareEmulatorSocket: main.o ../CmdTableAscii.o ../CmdHandlersAsciiGeneral.o ../CmdHandlersAsciiFineSteeringMirror.o ../CmdHandlersAsciiDeformableMirror.o ../CmdHandlersAsciiFilterWheel.o ../CmdTableBinary.o ../CmdHandlersBinaryGeneral.o ../CmdHandlersBinaryFineSteeringMirror.o ../CmdHandlersBinaryDeformableMirror.o ../CmdHandlersBinaryFilterWheel.o $(INCLUDE_LOCAL)/uart/AsciiCmdUserInterfaceLinux.o $(INCLUDE_LOCAL)/uart/CmdSystem.o $(INCLUDE_LOCAL)/format/formatf_stdio.o  $(INCLUDE_LOCAL)/uart/Crc32Bzip2.o $(INCLUDE_LOCAL)/uart/BinaryUartRingBuffer.o $(INCLUDE_LOCAL)/eeprom/CircularFifoFlattened.o
+	#~ btracer ../UASALHardwareEmulatorSocket
+	#~ gcc  main.o ../CmdTableAscii.o ../CmdHandlersAsciiGeneral.o ../CmdHandlersAsciiFineSteeringMirror.o ../CmdHandlersAsciiDeformableMirror.o ../CmdHandlersAsciiFilterWheel.o ../CmdTableBinary.o ../CmdHandlersBinaryGeneral.o ../CmdHandlersBinaryFineSteeringMirror.o ../CmdHandlersBinaryDeformableMirror.o ../CmdHandlersBinaryFilterWheel.o $(INCLUDE_LOCAL)/uart/AsciiCmdUserInterfaceLinux.o $(INCLUDE_LOCAL)/uart/CmdSystem.o $(INCLUDE_LOCAL)/format/formatf_stdio.o $(INCLUDE_LOCAL)/uart/Crc32Bzip2.o $(INCLUDE_LOCAL)/uart/BinaryUartRingBuffer.o $(INCLUDE_LOCAL)/eeprom/CircularFifoFlattened.o -g -o UASALHardwareEmulatorSocket $(CFLAGS) $(LDFLAGS) -g -O0 -L. -L/lib -L/usr/lib -L/usr/local/lib -lc -lstdc++ -lm -lpthread -lncurses
+	#~ cp $@ ~/bin/
 	
+#BinaryUartOldSchool:
+UASALHardwareEmulatorSocket: main.o ../CmdTableAscii.o ../CmdHandlersAsciiGeneral.o ../CmdHandlersAsciiFineSteeringMirror.o ../CmdHandlersAsciiDeformableMirror.o ../CmdHandlersAsciiFilterWheel.o ../CmdTableBinary.o ../CmdHandlersBinaryGeneral.o ../CmdHandlersBinaryFineSteeringMirror.o ../CmdHandlersBinaryDeformableMirror.o ../CmdHandlersBinaryFilterWheel.o $(INCLUDE_LOCAL)/uart/AsciiCmdUserInterfaceLinux.o $(INCLUDE_LOCAL)/uart/CmdSystem.o $(INCLUDE_LOCAL)/format/formatf_stdio.o  $(INCLUDE_LOCAL)/uart/Crc32Bzip2.o $(INCLUDE_LOCAL)/uart/BinaryUart.o
+	btracer ../UASALHardwareEmulatorSocket
+	gcc  main.o ../CmdTableAscii.o ../CmdHandlersAsciiGeneral.o ../CmdHandlersAsciiFineSteeringMirror.o ../CmdHandlersAsciiDeformableMirror.o ../CmdHandlersAsciiFilterWheel.o ../CmdTableBinary.o ../CmdHandlersBinaryGeneral.o ../CmdHandlersBinaryFineSteeringMirror.o ../CmdHandlersBinaryDeformableMirror.o ../CmdHandlersBinaryFilterWheel.o $(INCLUDE_LOCAL)/uart/AsciiCmdUserInterfaceLinux.o $(INCLUDE_LOCAL)/uart/CmdSystem.o $(INCLUDE_LOCAL)/format/formatf_stdio.o $(INCLUDE_LOCAL)/uart/Crc32Bzip2.o $(INCLUDE_LOCAL)/uart/BinaryUart.o -g -o UASALHardwareEmulatorSocket $(CFLAGS) $(LDFLAGS) -g -O0 -L. -L/lib -L/usr/lib -L/usr/local/lib -lc -lstdc++ -lm -lpthread -lncurses
+	cp $@ ~/bin/
+
 all: UASALHardwareEmulatorSocket
 
 program:

@@ -78,17 +78,17 @@ BinaryUart UartParser(LocalPortPinout, BinaryProtocol, BinaryCmds, NumBinaryCmds
 
 #include "cgraph/CGraphFSMHardwareInterface.hpp"
 CGraphFSMHardwareInterface iFSM;
-CGraphFSMHardwareInterface* FSM = &iFSM;
+CGraphFSMHardwareInterface* volatile FSM = &iFSM;
 
 #include "cgraph/CGraphDMHardwareInterface.hpp"
 CGraphDMHardwareInterface iDM;
-CGraphDMHardwareInterface* DM = &iDM;
+CGraphDMHardwareInterface* volatile DM = &iDM;
 CGraphDMRamInterface idRAM;
 CGraphDMRamInterface* dRAM = &idRAM;
 
 #include "cgraph/CGraphFWHardwareInterface.hpp"
 CGraphFWHardwareInterface iFW;
-CGraphFWHardwareInterface* FW = &iFW;
+CGraphFWHardwareInterface* volatile FW = &iFW;
 
 bool Process()
 {
