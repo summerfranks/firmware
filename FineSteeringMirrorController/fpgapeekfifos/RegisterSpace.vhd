@@ -143,15 +143,15 @@ entity RegisterSpacePorts is
 		Uart0PacketCrc : in std_logic_vector(31 downto 0);
 		Uart0CalcCrc : in std_logic_vector(31 downto 0);
 		
-		HeaderFound : in std_logic;
-		FooterFound : in std_logic;
-		HeaderEndPos : in std_logic_vector(PeekRamDepth - 1 downto 0);
-		FooterEndPos : in std_logic_vector(PeekRamDepth - 1 downto 0);
-		PayloadType : in std_logic_vector(15 downto 0);
-		PayloadLen : in std_logic_vector(15 downto 0);
-		PacketCrc : in std_logic_vector(31 downto 0);
-		CalcCrc : in std_logic_vector(31 downto 0);
-		PacketFound : in std_logic;
+		--~ HeaderFound : in std_logic;
+		--~ FooterFound : in std_logic;
+		--~ HeaderEndPos : in std_logic_vector(PeekRamDepth - 1 downto 0);
+		--~ FooterEndPos : in std_logic_vector(PeekRamDepth - 1 downto 0);
+		--~ PayloadType : in std_logic_vector(15 downto 0);
+		--~ PayloadLen : in std_logic_vector(15 downto 0);
+		--~ PacketCrc : in std_logic_vector(31 downto 0);
+		--~ CalcCrc : in std_logic_vector(31 downto 0);
+		--~ PacketFound : in std_logic;
 		
 		Uart1FifoReset : out std_logic;
 		ReadUart1 : out std_logic;
@@ -912,48 +912,48 @@ begin
 								DataOut <= Uart0Crc;
 								
 							
-							when HeaderFoundAddr =>
+							--~ when HeaderFoundAddr =>
 						
-								DataOut(0) <= HeaderFound;
-								DataOut(31 downto 1) <= (others => '0');
+								--~ DataOut(0) <= HeaderFound;
+								--~ DataOut(31 downto 1) <= (others => '0');
 							
-							when FooterFoundAddr =>
+							--~ when FooterFoundAddr =>
 						
-								DataOut(0) <= FooterFound;
-								DataOut(31 downto 1) <= (others => '0');
+								--~ DataOut(0) <= FooterFound;
+								--~ DataOut(31 downto 1) <= (others => '0');
 							
-							when HeaderEndPosAddr =>
+							--~ when HeaderEndPosAddr =>
 						
-								DataOut(PeekRamDepth - 1 downto 0) <= HeaderEndPos;
-								DataOut(31 downto PeekRamDepth) <= (others => '0');
+								--~ DataOut(PeekRamDepth - 1 downto 0) <= HeaderEndPos;
+								--~ DataOut(31 downto PeekRamDepth) <= (others => '0');
 							
-							when FooterEndPosAddr =>
+							--~ when FooterEndPosAddr =>
 						
-								DataOut(PeekRamDepth - 1 downto 0) <= FooterEndPos;
-								DataOut(31 downto PeekRamDepth) <= (others => '0');
+								--~ DataOut(PeekRamDepth - 1 downto 0) <= FooterEndPos;
+								--~ DataOut(31 downto PeekRamDepth) <= (others => '0');
 							
-							when PayloadTypeAddr =>
+							--~ when PayloadTypeAddr =>
 						
-								DataOut(15 downto 0) <= PayloadType;
-								DataOut(31 downto 16) <= (others => '0');
+								--~ DataOut(15 downto 0) <= PayloadType;
+								--~ DataOut(31 downto 16) <= (others => '0');
 							
-							when PayloadLenAddr =>
+							--~ when PayloadLenAddr =>
 						
-								DataOut(15 downto 0) <= PayloadLen;
-								DataOut(31 downto 16) <= (others => '0');
+								--~ DataOut(15 downto 0) <= PayloadLen;
+								--~ DataOut(31 downto 16) <= (others => '0');
 							
-							when PacketCrcAddr =>
+							--~ when PacketCrcAddr =>
 						
-								DataOut <= PacketCrc;
+								--~ DataOut <= PacketCrc;
 							
-							when CalcCrcAddr =>
+							--~ when CalcCrcAddr =>
 						
-								DataOut <= CalcCrc;
+								--~ DataOut <= CalcCrc;
 								
-							when PacketFoundAddr =>
+							--~ when PacketFoundAddr =>
 						
-								DataOut(0) <= PacketFound;
-								DataOut(31 downto 1) <= (others => '0');
+								--~ DataOut(0) <= PacketFound;
+								--~ DataOut(31 downto 1) <= (others => '0');
 
 
 							when others =>

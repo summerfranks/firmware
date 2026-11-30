@@ -339,13 +339,13 @@ architecture PeekRingBufferImplemenatation of PeekRingBuffer is
 		CalcCrc => CalcCrcLatched--,
 	);
 
-	PopAccepted <= PopReq and not LastPopReq;
-	CrcClk <= not WriteAccepted;
+	--~ PopAccepted <= PopReq and not LastPopReq;
+	CrcClk <= not(WriteAccepted);
 	PopInvalidatesParser <= '1' when PopAccepted = '1' and (unsigned(PopAddress) - unsigned(DataStartAddress_i) > (unsigned(HeaderEndPos) - to_unsigned(3, PeekRamDepth)) - unsigned(DataStartAddress_i)) else '0';
 	Full_i <= '1' when unsigned(WriteAddress) + 1 = unsigned(DataStartAddress_i) else '0';
 	-- A full buffer can accept a write only if this pop actually frees space.
 	WriteAccepted <= WriteReq and not LastWriteReq when Full_i = '0' or (PopAccepted = '1' and PopAddress /= DataStartAddress_i) else '0'; -- peekringbuffer's rising edge write req
-	CrcRst <= HeaderFound and not LastHeaderFound and not HeaderValid; -- rising header found without current active header
+	--~ CrcRst <= HeaderFound and (not(LastHeaderFound)) and (not(HeaderValid)); -- rising header found without current active header
 	ValidatorRst <= rst or CrcRst or PopInvalidatesParser; -- rst, new header, or pop invalidates the current packet.
 
 	Dbg1 <= LatchCrc;
@@ -434,6 +434,13 @@ architecture PeekRingBufferImplemenatation of PeekRingBuffer is
 		LatchPayloadField14 <= '0';
 		LatchPayloadField15 <= '0';
 		LatchCrc <= '0';
+		
+
+		--PopAccepted <= PopReq and not LastPopReq;
+		if ( (PopReq = '1') and (LastPopReq = '0') ) then PopAccepted <= '1'; else PopAccepted <= '0'; end if;
+		
+		--CrcRst <= HeaderFound and (not(LastHeaderFound)) and (not(HeaderValid)); -- rising header found without current active header
+		if ( (HeaderFound = '1') and (LastHeaderFound = '0') and (HeaderValid = '0') ) then CrcRst <= '1'; else CrcRst <= '0'; end if;
 	  
 	    if PopAccepted = '1' then
 		

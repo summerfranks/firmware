@@ -91,18 +91,18 @@ SIZE="1186"
 ENDFILE
 VALUE "${CGRAPH_FIRMWARE}/FineSteeringMirrorController/fpgapeekfifos/Main.vhd,hdl"
 STATE="utd"
-TIME="1794602929"
-SIZE="100642"
+TIME="1796077267"
+SIZE="100962"
 ENDFILE
 VALUE "${CGRAPH_FIRMWARE}/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd,hdl"
 STATE="utd"
-TIME="1792428335"
-SIZE="14441"
+TIME="1796075060"
+SIZE="14452"
 ENDFILE
 VALUE "${CGRAPH_FIRMWARE}/FineSteeringMirrorController/fpgapeekfifos/RegisterSpace.vhd,hdl"
 STATE="utd"
-TIME="1792428335"
-SIZE="45361"
+TIME="1796077393"
+SIZE="45497"
 ENDFILE
 VALUE "${CGRAPH_FIRMWARE}/include/fpga/ads1258.vhd,hdl"
 STATE="utd"
@@ -301,8 +301,8 @@ SIZE="3203"
 ENDFILE
 VALUE "${CGRAPH_FIRMWARE}/include/fpga/PeekRingBuffer.vhd,hdl"
 STATE="utd"
-TIME="1794594950"
-SIZE="20124"
+TIME="1796076950"
+SIZE="20556"
 ENDFILE
 VALUE "${CGRAPH_FIRMWARE}/include/fpga/PhaseComparator.vhd,hdl"
 STATE="utd"
@@ -396,8 +396,8 @@ SIZE="4214"
 ENDFILE
 VALUE "${CGRAPH_FIRMWARE}/include/fpga/UartRxFifoExtClkPeek.vhd,hdl"
 STATE="utd"
-TIME="1791386443"
-SIZE="8148"
+TIME="1796075467"
+SIZE="8236"
 ENDFILE
 VALUE "${CGRAPH_FIRMWARE}/include/fpga/UartRxFifoParity.vhd,hdl"
 STATE="utd"
@@ -411,8 +411,8 @@ SIZE="3347"
 ENDFILE
 VALUE "${CGRAPH_FIRMWARE}/include/fpga/UartRxRaw.vhd,hdl"
 STATE="utd"
-TIME="1788992589"
-SIZE="6673"
+TIME="1796075564"
+SIZE="6666"
 ENDFILE
 VALUE "${CGRAPH_FIRMWARE}/include/fpga/UartTx.vhd,hdl"
 STATE="utd"
@@ -648,8 +648,8 @@ SIZE="4214"
 ENDFILE
 VALUE "<project>/../../include/fpga/UartRxFifoExtClkPeek.vhd,hdl"
 STATE="utd"
-TIME="1791386443"
-SIZE="8148"
+TIME="1796075467"
+SIZE="8236"
 ENDFILE
 VALUE "<project>/../../include/fpga/UartRxFifoParity.vhd,hdl"
 STATE="utd"
@@ -663,8 +663,8 @@ SIZE="3347"
 ENDFILE
 VALUE "<project>/../../include/fpga/UartRxRaw.vhd,hdl"
 STATE="utd"
-TIME="1788992589"
-SIZE="6673"
+TIME="1796075564"
+SIZE="6666"
 ENDFILE
 VALUE "<project>/../../include/fpga/UartTx.vhd,hdl"
 STATE="utd"
@@ -716,14 +716,14 @@ ENDFILE
 VALUE "<project>/../fpgapeekfifos/Main.vhd,hdl"
 LINKFILEROOT "<project>/../fpgapeekfifos"
 STATE="utd"
-TIME="1794602929"
-SIZE="100642"
+TIME="1796077267"
+SIZE="100962"
 ENDFILE
 VALUE "<project>/../fpgapeekfifos/RegisterSpace.vhd,hdl"
 LINKFILEROOT "<project>/../fpgapeekfifos"
 STATE="utd"
-TIME="1792428335"
-SIZE="45361"
+TIME="1796077393"
+SIZE="45497"
 ENDFILE
 VALUE "<project>/component/Actel/DirectCore/CoreAPB3/4.1.100/CoreAPB3.cxf,actgen_cxf"
 STATE="utd"
@@ -1283,18 +1283,23 @@ SIZE="252"
 ENDFILE
 VALUE "<project>/synthesis/FineSteeringMirror.so,so"
 STATE="utd"
-TIME="1794595650"
+TIME="1794601956"
 SIZE="287"
+ENDFILE
+VALUE "<project>/synthesis/FineSteeringMirror.vm,syn_vm"
+STATE="utd"
+TIME="1796077451"
+SIZE="2690939"
 ENDFILE
 VALUE "<project>/synthesis/FineSteeringMirror_syn.prj,prj"
 STATE="utd"
-TIME="1794595650"
-SIZE="8712"
+TIME="1794603010"
+SIZE="8069"
 ENDFILE
 VALUE "<project>/synthesis/FineSteeringMirror_vm.sdc,syn_sdc"
 STATE="utd"
-TIME="1794595650"
-SIZE="1109"
+TIME="1794601956"
+SIZE="1040"
 ENDFILE
 ENDLIST
 LIST UsedFile
@@ -1311,8 +1316,7 @@ VALUE "<project>/constraint/io/user.pdc,io_pdc"
 ENDLIST
 LIST ProjectState5.1
 LIST Impl1
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateFailure
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.edn,syn_edn)=StateFailure
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateSuccess
 LIST FlowOptions
 UsePhySynth=FALSE
 UseSynth=TRUE
@@ -1322,8 +1326,7 @@ Used_File_List
 ENDUsed_File_List
 ENDLIST
 LIST Impl2
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateFailure
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.edn,syn_edn)=StateFailure
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateSuccess
 LIST FlowOptions
 UsePhySynth=FALSE
 UseSynth=TRUE
@@ -1333,8 +1336,7 @@ Used_File_List
 ENDUsed_File_List
 ENDLIST
 LIST Impl3
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateFailure
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.edn,syn_edn)=StateFailure
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateSuccess
 LIST FlowOptions
 UsePhySynth=FALSE
 UseSynth=TRUE
@@ -1344,8 +1346,7 @@ Used_File_List
 ENDUsed_File_List
 ENDLIST
 LIST Impl4
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateFailure
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.edn,syn_edn)=StateFailure
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateSuccess
 LIST FlowOptions
 UsePhySynth=FALSE
 UseSynth=TRUE
@@ -1355,8 +1356,7 @@ Used_File_List
 ENDUsed_File_List
 ENDLIST
 LIST Impl5
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateFailure
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.edn,syn_edn)=StateFailure
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateSuccess
 LIST FlowOptions
 UsePhySynth=FALSE
 UseSynth=TRUE
@@ -1366,8 +1366,7 @@ Used_File_List
 ENDUsed_File_List
 ENDLIST
 LIST Impl6
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateFailure
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.edn,syn_edn)=StateFailure
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateSuccess
 LIST FlowOptions
 UsePhySynth=FALSE
 UseSynth=TRUE
@@ -1377,8 +1376,7 @@ Used_File_List
 ENDUsed_File_List
 ENDLIST
 LIST Impl7
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateFailure
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.edn,syn_edn)=StateFailure
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateSuccess
 LIST FlowOptions
 UsePhySynth=FALSE
 UseSynth=TRUE
@@ -1726,8 +1724,7 @@ ENDLIST
 LIST ProjectState5.1
 LIST "FineSteeringMirror::work"
 LIST Impl1
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateFailure
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.edn,syn_edn)=StateFailure
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateSuccess
 LIST FlowOptions
 UsePhySynth=FALSE
 UseSynth=TRUE
@@ -1737,8 +1734,7 @@ Used_File_List
 ENDUsed_File_List
 ENDLIST
 LIST Impl2
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateFailure
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.edn,syn_edn)=StateFailure
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateSuccess
 LIST FlowOptions
 UsePhySynth=FALSE
 UseSynth=TRUE
@@ -1748,8 +1744,7 @@ Used_File_List
 ENDUsed_File_List
 ENDLIST
 LIST Impl3
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateFailure
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.edn,syn_edn)=StateFailure
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateSuccess
 LIST FlowOptions
 UsePhySynth=FALSE
 UseSynth=TRUE
@@ -1759,8 +1754,7 @@ Used_File_List
 ENDUsed_File_List
 ENDLIST
 LIST Impl4
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateFailure
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.edn,syn_edn)=StateFailure
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateSuccess
 LIST FlowOptions
 UsePhySynth=FALSE
 UseSynth=TRUE
@@ -1770,8 +1764,7 @@ Used_File_List
 ENDUsed_File_List
 ENDLIST
 LIST Impl5
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateFailure
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.edn,syn_edn)=StateFailure
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateSuccess
 LIST FlowOptions
 UsePhySynth=FALSE
 UseSynth=TRUE
@@ -1781,8 +1774,7 @@ Used_File_List
 ENDUsed_File_List
 ENDLIST
 LIST Impl6
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateFailure
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.edn,syn_edn)=StateFailure
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateSuccess
 LIST FlowOptions
 UsePhySynth=FALSE
 UseSynth=TRUE
@@ -1792,8 +1784,7 @@ Used_File_List
 ENDUsed_File_List
 ENDLIST
 LIST Impl7
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateFailure
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.edn,syn_edn)=StateFailure
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateSuccess
 LIST FlowOptions
 UsePhySynth=FALSE
 UseSynth=TRUE
@@ -1961,7 +1952,7 @@ ENDLIST
 LIST OpenedFileList
 ORIENTATION;HORIZONTAL
 Reports;Reports;0
-ReportsCurrentItem;synthesis:run_options.txt
+ReportsCurrentItem;synthesis:synplify.log
 ACTIVEVIEW;Reports
 ENDLIST
 LIST ModuleSubBlockList

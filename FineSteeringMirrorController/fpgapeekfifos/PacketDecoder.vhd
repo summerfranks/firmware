@@ -243,7 +243,7 @@ architecture PacketDecoderImplemenatation of PacketDecoder is
 		Done => NotTransmitting--,
 	);
 
-	process (clk, rst, PacketFound, CurrentState)
+	process (clk, rst, PacketFound, CurrentState, U32_0Done)
 	  begin
 	  
 		Dbg1 <= U32_0Start;

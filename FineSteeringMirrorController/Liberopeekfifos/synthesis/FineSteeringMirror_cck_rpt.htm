@@ -1,5 +1,5 @@
 <html><body><samp><pre>
-<!@TC:1794601955>
+<!@TC:1796077408>
 
 Copyright (C) 1994-2022 Synopsys, Inc.
 This Synopsys software and all associated documentation are proprietary to Synopsys, Inc.
@@ -18,7 +18,7 @@ max stack size: 8388608 (bytes)
 
 Implementation : synthesis
 
-# Written on Fri Nov 13 13:32:35 2026
+# Written on Mon Nov 30 15:23:28 2026
 
 ##### DESIGN INFO #######################################################
 
@@ -37,24 +37,56 @@ Found 0 issues in 0 out of 0 constraints
 
 
 
-<a name=clockRelationships26></a>Clock Relationships</a>
+<a name=clockRelationships96></a>Clock Relationships</a>
 *******************
 
-Starting                                                                      Ending                                                                        |     rise to rise     |     fall to fall     |     rise to fall     |     fall to rise                     
------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-System                                                                        System                                                                        |     10.000           |     No paths         |     No paths         |     No paths                         
-System                                                                        FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock                       |     10.000           |     No paths         |     No paths         |     No paths                         
-FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock                       System                                                                        |     10.000           |     No paths         |     No paths         |     No paths                         
-FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock                       FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock                       |     10.000           |     No paths         |     No paths         |     No paths                         
-FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock                       FineSteeringMirror_sb_FABOSC_0_OSC|N_RCOSC_25_50MHZ_CLKOUT_inferred_clock     |     Diff grp         |     No paths         |     No paths         |     No paths                         
-FineSteeringMirror_sb_FABOSC_0_OSC|N_RCOSC_25_50MHZ_CLKOUT_inferred_clock     FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock                       |     Diff grp         |     No paths         |     No paths         |     No paths                         
-FineSteeringMirror_sb_FABOSC_0_OSC|N_RCOSC_25_50MHZ_CLKOUT_inferred_clock     FineSteeringMirror_sb_FABOSC_0_OSC|N_RCOSC_25_50MHZ_CLKOUT_inferred_clock     |     10.000           |     No paths         |     No paths         |     No paths                         
-=======================================================================================================================================================================================================================================================================
+Starting                                                                                  Ending                                                                                    |     rise to rise     |     fall to fall     |     rise to fall     |     fall to rise                     
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+System                                                                                    System                                                                                    |     10.000           |     No paths         |     No paths         |     No paths                         
+FCCC_C0_FCCC_C0_0_FCCC|GL1_net_inferred_clock                                             FCCC_C0_FCCC_C0_0_FCCC|GL1_net_inferred_clock                                             |     10.000           |     No paths         |     No paths         |     No paths                         
+FCCC_C0_FCCC_C0_0_FCCC|GL1_net_inferred_clock                                             ClockDividerPorts_work_main_architecture_main_0layer1_0|div_i_inferred_clock              |     Diff grp         |     No paths         |     No paths         |     No paths                         
+FCCC_C0_FCCC_C0_0_FCCC|GL1_net_inferred_clock                                             VariableClockDividerPorts_work_main_architecture_main_0layer1_0|clko_i_inferred_clock     |     Diff grp         |     No paths         |     No paths         |     No paths                         
+FCCC_C0_FCCC_C0_0_FCCC|GL1_net_inferred_clock                                             ClockDividerPorts_work_main_architecture_main_0layer1_1|div_i_inferred_clock              |     Diff grp         |     No paths         |     No paths         |     No paths                         
+FCCC_C0_FCCC_C0_0_FCCC|GL1_net_inferred_clock                                             VariableClockDividerPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     |     Diff grp         |     No paths         |     No paths         |     No paths                         
+FCCC_C0_FCCC_C0_0_FCCC|GL1_net_inferred_clock                                             ClockDividerPorts_work_main_architecture_main_0layer1_2|div_i_inferred_clock              |     Diff grp         |     No paths         |     No paths         |     No paths                         
+FCCC_C0_FCCC_C0_0_FCCC|GL1_net_inferred_clock                                             VariableClockDividerPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     |     Diff grp         |     No paths         |     No paths         |     No paths                         
+FCCC_C0_FCCC_C0_0_FCCC|GL1_net_inferred_clock                                             ClockDividerPorts_work_main_architecture_main_0layer1_3|div_i_inferred_clock              |     Diff grp         |     No paths         |     No paths         |     No paths                         
+FCCC_C0_FCCC_C0_0_FCCC|GL1_net_inferred_clock                                             PacketGenerator|WriteTxd_i_inferred_clock                                                 |     Diff grp         |     No paths         |     No paths         |     No paths                         
+FCCC_C0_FCCC_C0_0_FCCC|GL1_net_inferred_clock                                             VariableClockDividerPorts_work_main_architecture_main_0layer1_3|clko_i_inferred_clock     |     Diff grp         |     No paths         |     No paths         |     No paths                         
+FCCC_C0_FCCC_C0_0_FCCC|GL1_net_inferred_clock                                             FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock                                   |     Diff grp         |     No paths         |     No paths         |     No paths                         
+FCCC_C0_FCCC_C0_0_FCCC|GL1_net_inferred_clock                                             PeekRingBuffer|WriteAccepted_inferred_clock                                               |     No paths         |     No paths         |     Diff grp         |     No paths                         
+ClockDividerPorts_work_main_architecture_main_0layer1_0|div_i_inferred_clock              FCCC_C0_FCCC_C0_0_FCCC|GL1_net_inferred_clock                                             |     Diff grp         |     No paths         |     No paths         |     No paths                         
+ClockDividerPorts_work_main_architecture_main_0layer1_0|div_i_inferred_clock              ClockDividerPorts_work_main_architecture_main_0layer1_0|div_i_inferred_clock              |     10.000           |     No paths         |     No paths         |     No paths                         
+VariableClockDividerPorts_work_main_architecture_main_0layer1_0|clko_i_inferred_clock     FCCC_C0_FCCC_C0_0_FCCC|GL1_net_inferred_clock                                             |     Diff grp         |     No paths         |     No paths         |     No paths                         
+VariableClockDividerPorts_work_main_architecture_main_0layer1_0|clko_i_inferred_clock     VariableClockDividerPorts_work_main_architecture_main_0layer1_0|clko_i_inferred_clock     |     10.000           |     No paths         |     No paths         |     No paths                         
+ClockDividerPorts_work_main_architecture_main_0layer1_1|div_i_inferred_clock              FCCC_C0_FCCC_C0_0_FCCC|GL1_net_inferred_clock                                             |     Diff grp         |     No paths         |     No paths         |     No paths                         
+ClockDividerPorts_work_main_architecture_main_0layer1_1|div_i_inferred_clock              ClockDividerPorts_work_main_architecture_main_0layer1_1|div_i_inferred_clock              |     10.000           |     No paths         |     No paths         |     No paths                         
+VariableClockDividerPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     FCCC_C0_FCCC_C0_0_FCCC|GL1_net_inferred_clock                                             |     Diff grp         |     No paths         |     No paths         |     No paths                         
+VariableClockDividerPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     VariableClockDividerPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     |     10.000           |     No paths         |     No paths         |     No paths                         
+ClockDividerPorts_work_main_architecture_main_0layer1_2|div_i_inferred_clock              FCCC_C0_FCCC_C0_0_FCCC|GL1_net_inferred_clock                                             |     Diff grp         |     No paths         |     No paths         |     No paths                         
+ClockDividerPorts_work_main_architecture_main_0layer1_2|div_i_inferred_clock              ClockDividerPorts_work_main_architecture_main_0layer1_2|div_i_inferred_clock              |     10.000           |     No paths         |     No paths         |     No paths                         
+VariableClockDividerPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     FCCC_C0_FCCC_C0_0_FCCC|GL1_net_inferred_clock                                             |     Diff grp         |     No paths         |     No paths         |     No paths                         
+VariableClockDividerPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     VariableClockDividerPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     |     10.000           |     No paths         |     No paths         |     No paths                         
+ClockDividerPorts_work_main_architecture_main_0layer1_3|div_i_inferred_clock              FCCC_C0_FCCC_C0_0_FCCC|GL1_net_inferred_clock                                             |     Diff grp         |     No paths         |     No paths         |     No paths                         
+ClockDividerPorts_work_main_architecture_main_0layer1_3|div_i_inferred_clock              ClockDividerPorts_work_main_architecture_main_0layer1_3|div_i_inferred_clock              |     10.000           |     No paths         |     No paths         |     No paths                         
+PacketGenerator|WriteTxd_i_inferred_clock                                                 FCCC_C0_FCCC_C0_0_FCCC|GL1_net_inferred_clock                                             |     Diff grp         |     No paths         |     No paths         |     No paths                         
+PacketGenerator|WriteTxd_i_inferred_clock                                                 PacketGenerator|WriteTxd_i_inferred_clock                                                 |     10.000           |     No paths         |     No paths         |     No paths                         
+VariableClockDividerPorts_work_main_architecture_main_0layer1_3|clko_i_inferred_clock     FCCC_C0_FCCC_C0_0_FCCC|GL1_net_inferred_clock                                             |     Diff grp         |     No paths         |     No paths         |     No paths                         
+VariableClockDividerPorts_work_main_architecture_main_0layer1_3|clko_i_inferred_clock     VariableClockDividerPorts_work_main_architecture_main_0layer1_3|clko_i_inferred_clock     |     10.000           |     No paths         |     No paths         |     No paths                         
+VariableClockDividerPorts_work_main_architecture_main_0layer1_3|clko_i_inferred_clock     PeekRingBuffer|WriteAccepted_inferred_clock                                               |     No paths         |     No paths         |     Diff grp         |     No paths                         
+FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock                                   FCCC_C0_FCCC_C0_0_FCCC|GL1_net_inferred_clock                                             |     Diff grp         |     No paths         |     No paths         |     No paths                         
+FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock                                   FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock                                   |     10.000           |     No paths         |     No paths         |     No paths                         
+FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock                                   FineSteeringMirror_sb_FABOSC_0_OSC|N_RCOSC_25_50MHZ_CLKOUT_inferred_clock                 |     Diff grp         |     No paths         |     No paths         |     No paths                         
+FineSteeringMirror_sb_FABOSC_0_OSC|N_RCOSC_25_50MHZ_CLKOUT_inferred_clock                 FineSteeringMirror_sb_CCC_0_FCCC|GL0_net_inferred_clock                                   |     Diff grp         |     No paths         |     No paths         |     No paths                         
+FineSteeringMirror_sb_FABOSC_0_OSC|N_RCOSC_25_50MHZ_CLKOUT_inferred_clock                 FineSteeringMirror_sb_FABOSC_0_OSC|N_RCOSC_25_50MHZ_CLKOUT_inferred_clock                 |     10.000           |     No paths         |     No paths         |     No paths                         
+PeekRingBuffer|WriteAccepted_inferred_clock                                               FCCC_C0_FCCC_C0_0_FCCC|GL1_net_inferred_clock                                             |     No paths         |     No paths         |     No paths         |     Diff grp                         
+PeekRingBuffer|WriteAccepted_inferred_clock                                               PeekRingBuffer|WriteAccepted_inferred_clock                                               |     No paths         |     10.000           |     No paths         |     No paths                         
+===============================================================================================================================================================================================================================================================================================
  Note: 'No paths' indicates there are no paths in the design for that pair of clock edges.
        'Diff grp' indicates that paths exist but the starting clock and ending clock are in different clock groups.
 
 
-<a name=UnconstrainedStartEndPointsCCK27></a>Unconstrained Start/End Points</a>
+<a name=UnconstrainedStartEndPointsCCK97></a>Unconstrained Start/End Points</a>
 ******************************
 
 p:ChopAdcs
@@ -78,25 +110,16 @@ p:MisoAdcC
 p:MisoAdcD
 p:MisoMonAdc0
 p:MisoMonAdc1
-p:MosiMaxDacA (bidir end point)
-p:MosiMaxDacA (bidir start point)
-p:MosiMaxDacB (bidir end point)
-p:MosiMaxDacB (bidir start point)
-p:MosiMaxDacC (bidir end point)
-p:MosiMaxDacC (bidir start point)
-p:MosiMaxDacD (bidir end point)
-p:MosiMaxDacD (bidir start point)
+p:MosiMaxDacA
+p:MosiMaxDacB
+p:MosiMaxDacC
+p:MosiMaxDacD
 p:MosiMonAdcs
-p:MosiTiDacA (bidir end point)
-p:MosiTiDacA (bidir start point)
-p:MosiTiDacB (bidir end point)
-p:MosiTiDacB (bidir start point)
-p:MosiTiDacC (bidir end point)
-p:MosiTiDacC (bidir start point)
-p:MosiTiDacD (bidir end point)
-p:MosiTiDacD (bidir start point)
-p:MosiXO (bidir end point)
-p:MosiXO (bidir start point)
+p:MosiTiDacA
+p:MosiTiDacB
+p:MosiTiDacC
+p:MosiTiDacD
+p:MosiXO
 p:Oe0
 p:Oe1
 p:Oe2
@@ -113,11 +136,9 @@ p:Rx1
 p:Rx2
 p:Rx3
 p:SckAdcs
-p:SckMaxDacs (bidir end point)
-p:SckMaxDacs (bidir start point)
+p:SckMaxDacs
 p:SckMonAdcs
-p:SckTiDacs (bidir end point)
-p:SckTiDacs (bidir start point)
+p:SckTiDacs
 p:SckXO
 p:TP1
 p:TP2
@@ -137,11 +158,9 @@ p:Ux1SelJmp (bidir end point)
 p:Ux1SelJmp (bidir start point)
 p:XO1
 p:nCsAdcs
-p:nCsMaxDacs (bidir end point)
-p:nCsMaxDacs (bidir start point)
+p:nCsMaxDacs
 p:nCsMonAdcs
-p:nCsTiDacs (bidir end point)
-p:nCsTiDacs (bidir start point)
+p:nCsTiDacs
 p:nCsXO
 p:nDrdyAdcA
 p:nDrdyAdcB
@@ -154,30 +173,29 @@ p:nHVFaultA
 p:nHVFaultB
 p:nHVFaultC
 p:nHVFaultD
-p:nLoadMaxDacs (bidir end point)
-p:nLoadMaxDacs (bidir start point)
+p:nLoadMaxDacs
 p:nPowerCycClr
 
 
-<a name=InapplicableconstraintsCCK28></a>Inapplicable constraints</a>
+<a name=InapplicableconstraintsCCK98></a>Inapplicable constraints</a>
 ************************
 
 (none)
 
 
-<a name=ApplicableConstraintsWithIssuesCCK29></a>Applicable constraints with issues</a>
+<a name=ApplicableConstraintsWithIssuesCCK99></a>Applicable constraints with issues</a>
 **********************************
 
 (none)
 
 
-<a name=ConstraintsWithMatchingWildcardExpressionsCCK30></a>Constraints with matching wildcard expressions</a>
+<a name=ConstraintsWithMatchingWildcardExpressionsCCK100></a>Constraints with matching wildcard expressions</a>
 **********************************************
 
 (none)
 
 
-<a name=LibraryReportCCK31></a>Library Report</a>
+<a name=LibraryReportCCK101></a>Library Report</a>
 **************
 
 

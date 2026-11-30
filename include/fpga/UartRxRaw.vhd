@@ -48,7 +48,7 @@ end UartRxRaw;
 architecture Behaviour of UartRxRaw is
   
   signal RReg    : std_logic_vector(7 downto 0); -- receive register  
-  signal RxDPrev : std_logic := '1';
+  signal RxDPrev : std_logic;
   
 begin
   

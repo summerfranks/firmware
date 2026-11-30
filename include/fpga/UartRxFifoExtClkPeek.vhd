@@ -54,7 +54,7 @@ entity UartRxFifoExtClkPeek is
 		--Read from fifo:
 		ReadFifo	: in std_logic;
 		FifoReadAck : out std_logic;
-		FifoReadData : out std_logic_vector(7 downto 0);
+		FifoReadData : out std_logic_vector(7 downto 0); --note this normal fifo output is unconnected; data comes out PeekData instead for now.
 
 		--Packet decodes:
 		HeaderFound : out std_logic;

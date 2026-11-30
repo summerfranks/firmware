@@ -774,15 +774,15 @@ architecture architecture_Main of Main is
 							Uart0PayloadLen : in std_logic_vector(15 downto 0);
 							Uart0PacketCrc : in std_logic_vector(31 downto 0);
 							Uart0CalcCrc : in std_logic_vector(31 downto 0);
-							HeaderFound : in std_logic;
-							FooterFound : in std_logic;
-							HeaderEndPos : in std_logic_vector(PeekRamDepth - 1 downto 0);
-							FooterEndPos : in std_logic_vector(PeekRamDepth - 1 downto 0);
-							PayloadType : in std_logic_vector(15 downto 0);
-							PayloadLen : in std_logic_vector(15 downto 0);
-							PacketCrc : in std_logic_vector(31 downto 0);
-							CalcCrc : in std_logic_vector(31 downto 0);
-							PacketFound : in std_logic;
+							--~ HeaderFound : in std_logic;
+							--~ FooterFound : in std_logic;
+							--~ HeaderEndPos : in std_logic_vector(PeekRamDepth - 1 downto 0);
+							--~ FooterEndPos : in std_logic_vector(PeekRamDepth - 1 downto 0);
+							--~ PayloadType : in std_logic_vector(15 downto 0);
+							--~ PayloadLen : in std_logic_vector(15 downto 0);
+							--~ PacketCrc : in std_logic_vector(31 downto 0);
+							--~ CalcCrc : in std_logic_vector(31 downto 0);
+							--~ PacketFound : in std_logic;
 
 							Uart1FifoReset : out std_logic;
 							ReadUart1 : out std_logic;
@@ -1537,7 +1537,7 @@ begin
 		IBufCE : IBufP2Ports port map(clk => MasterClk, I => RamBusnCs, O => RamBusCE_i);
 		IBufWrnRd : IBufP2Ports port map(clk => MasterClk, I => RamBusWrnRd, O => RamBusWrnRd_i);
 
-		GenRamAddrBus: for i in 0 to 9 generate
+		GenRamAddrBus: for i in 0 to 10 generate
 		begin
 			IBUF_RamAddr_i : IBufP1Ports
 			port map (
@@ -1722,15 +1722,15 @@ begin
 		Uart0PacketCrc => Uart0PacketCrc,
 		Uart0CalcCrc => Uart0CalcCrc,
 		
-		HeaderFound => Uart0HeaderFound,
-		FooterFound => Uart0FooterFound,
-		HeaderEndPos => Uart0HeaderEndPos,
-		FooterEndPos => Uart0FooterEndPos,
-		PayloadType => Uart0PayloadType,
-		PayloadLen => Uart0PayloadLen,
-		PacketCrc => Uart0PacketCrc,
-		CalcCrc => Uart0CalcCrc,
-		PacketFound => Uart0PacketFound,
+		--~ HeaderFound => Uart0HeaderFound,
+		--~ FooterFound => Uart0FooterFound,
+		--~ HeaderEndPos => Uart0HeaderEndPos,
+		--~ FooterEndPos => Uart0FooterEndPos,
+		--~ PayloadType => Uart0PayloadType,
+		--~ PayloadLen => Uart0PayloadLen,
+		--~ PacketCrc => Uart0PacketCrc,
+		--~ CalcCrc => Uart0CalcCrc,
+		--~ PacketFound => Uart0PacketFound,
 		
 		Uart1FifoReset => Uart1FifoReset,
 		ReadUart1 => ReadUart1,
@@ -2105,7 +2105,8 @@ begin
 	SckMonAdcs <= SckMonitorAdc_i;
 	MosiMonAdcs <= MosiMonitorAdc_i;	
 	
-	TrigMonAdcs <= '1'; --high for autoscan (we might use this as clk input later if we want power of 2 data rates...)
+	--~ TrigMonAdcs <= '1'; --high for autoscan (we might use this as clk input later if we want power of 2 data rates...)
+	TrigMonAdcs <= '0'; --high for autoscan (we might use this as clk input later if we want power of 2 data rates...)
 	
 	MonitorAdcReset_i <= MasterReset or MonitorAdcReset;
 	
@@ -2121,10 +2122,14 @@ begin
 	
 	----------------------------- RS-422 ----------------------------------
 	
-	Oe0 <= '1';
-	Oe1 <= '1';
-	Oe2 <= '1';
-	Oe3 <= '1';
+	--~ Oe0 <= '1';
+	--~ Oe1 <= '1';
+	--~ Oe2 <= '1';
+	--~ Oe3 <= '1';
+	Oe0 <= '0';
+	Oe1 <= '0';
+	Oe2 <= '0';
+	Oe3 <= '0';
 	
 	--This is just to excercise the thing so it stays in the design...
 	--~ Ux1SelJmp <= '1' when ( (Rxd1 = '1') and (Rxd2 = '0') ) else '0' when ( (Rxd1 = '0') and (Rxd2 = '1') ) else 'Z';
@@ -2326,17 +2331,17 @@ begin
 		Dbg3 => open--,
 	);
 
-	TP1 <= Uart0DecoderWriteTxd;
-	TP7 <= Uart0DecoderTransmitting;
+	--~ TP1 <= Uart0DecoderWriteTxd;
+	--~ TP7 <= Uart0DecoderTransmitting;
 							 
 	--~ TP1 <= Uart0HeaderEndPos(0);
-	TP2 <= Uart0HeaderEndPos(1);
-	TP3 <= Uart0TxFifoEmpty;
-	TP4 <= Uart0TxFifoCount(1);
-	TP5 <= Uart0FooterEndPos(0);
-	TP6 <= Uart0FooterEndPos(1);
+	--~ TP2 <= Uart0HeaderEndPos(1);
+	--~ TP3 <= Uart0TxFifoEmpty;
+	--~ TP4 <= Uart0TxFifoCount(1);
+	--~ TP5 <= Uart0FooterEndPos(0);
+	--~ TP6 <= Uart0FooterEndPos(1);
 	--~ TP7 <= Uart0FooterEndPos(2);
-	TP8 <= Uart0FooterEndPos(3);	
+	--~ TP8 <= Uart0FooterEndPos(3);	
 	--~ LedG <= not(UartRx0Dbg);
 	--~ TP1 <= Uart0PacketFound;
 	--~ TP2 <= Uart0PacketDecoding;
@@ -2715,7 +2720,7 @@ begin
 
 	--DEBUG
 	
-	TP1 <= UartTxClk2;
+	--~ TP1 <= UartTxClk2;
 	--~ TP8 <= TxdLab_i;
 	
 	--~ LedR <= not(TxdLab_i);
@@ -2852,7 +2857,8 @@ begin
 	
 	----------------------------- Power Supplies ----------------------------------
 		
-	PowerSync <= '1';
+	--~ PowerSync <= '1';
+	PowerSync <= '0';
 	--~ PowerSyncClockDivider : ClockDividerPorts generic map(CLOCK_DIVIDER => 96, DIVOUT_RST_STATE => '0') port map(clk => MasterClk, rst => MasterReset, div => PowerSync);
 	
 	----------------------------- DEBUG IDEAS ----------------------------------
