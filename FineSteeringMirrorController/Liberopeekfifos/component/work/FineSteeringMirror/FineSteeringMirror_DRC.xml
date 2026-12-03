@@ -3,10 +3,17 @@
 <drcreport>
   <header>FineSteeringMirror</header>
   <drc>
-    <status>/home/summer/microchip/Libero_SoC_v2023.2/Libero/data/drcreport/error.png</status>
-    <StatusMessage>Error</StatusMessage>
-    <message>Undriven Pin</message>
-    <detail>Unconnected input pin Main_0:RamBusAddress[10:0]</detail>
-    <crossprobe>liberoaction://cross_probe/smartdesign/FineSteeringMirror/pins/Main_0:RamBusAddress</crossprobe>
+    <status>/home/summer/microchip/Libero_SoC_v2023.2/Libero/data/drcreport/warn.png</status>
+    <StatusMessage>Warning</StatusMessage>
+    <message>Floating Driver</message>
+    <detail>Floating output pin FineSteeringMirror:Fault3VA</detail>
+    <crossprobe>liberoaction://cross_probe/smartdesign/FineSteeringMirror/pins/FineSteeringMirror:Fault3VA</crossprobe>
+  </drc>
+  <drc>
+    <status>/home/summer/microchip/Libero_SoC_v2023.2/Libero/data/drcreport/warn.png</status>
+    <StatusMessage>Warning</StatusMessage>
+    <message>Floating Driver</message>
+    <detail>Floating output pin FineSteeringMirror:Fault3VD</detail>
+    <crossprobe>liberoaction://cross_probe/smartdesign/FineSteeringMirror/pins/FineSteeringMirror:Fault3VD</crossprobe>
   </drc>
 </drcreport>

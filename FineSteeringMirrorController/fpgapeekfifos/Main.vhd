@@ -119,8 +119,8 @@ port (
 	Fault1V : in std_logic;
 	Fault2VA : in std_logic;
 	Fault2VD : in std_logic;
-	Fault3VA : in std_logic;
-	Fault3VD : in std_logic;
+	--~ Fault3VA : in std_logic;
+	--~ Fault3VD : in std_logic;
 	Fault43V : in std_logic;
 	Fault5V : in std_logic;
 	FaultHV : in std_logic;
@@ -1617,8 +1617,8 @@ begin
 		Fault1V => Fault1V,
 		Fault2VA => Fault2VA,
 		Fault2VD => Fault2VD,
-		Fault3VA => Fault3VA,
-		Fault3VD => Fault3VD,
+		Fault3VA => '0',
+		Fault3VD => '0',
 		Fault43V => Fault43V,
 		Fault5V => Fault5V,
 		FaultHV => FaultHV,

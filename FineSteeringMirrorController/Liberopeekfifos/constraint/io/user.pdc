@@ -20,582 +20,694 @@
 # or by making changes in the I/O Attribute Editor
 # 
 
+#DDRIO
+set_iobank Bank0      \
+    -vcci 2.50        \
+    -fixed no         \
+    -updateiostd yes
+
+set_iobank Bank1      \
+    -vcci 2.50        \
+    -fixed no         \
+    -updateiostd yes
+
+set_iobank Bank2      \
+    -vcci 2.50        \
+    -fixed no         \
+    -updateiostd yes
+
+#jtag
+set_iobank Bank3      \
+    -vcci 2.50        \
+    -fixed no         \
+    -updateiostd yes
+
+set_iobank Bank4      \
+    -vcci 2.50        \
+    -fixed no         \
+    -updateiostd yes
+
+#misod
+set_iobank Bank5      \
+    -vcci 2.50        \
+    -fixed no         \
+    -updateiostd yes
+
+#misod
+set_iobank Bank6      \
+    -vcci 2.50        \
+    -fixed no         \
+    -updateiostd yes
+
+set_iobank Bank7      \
+    -vcci 2.50        \
+    -fixed no         \
+    -updateiostd yes
+
 
 # 
 # User Locked I/O settings
 # 
 
+# Clock
 
-#~ #DDRIO
-#~ set_iobank Bank0      \
-    #~ -vcci 2.50        \
-    #~ -fixed no         \
-    #~ -updateiostd yes
+	set_io XO1	\
+		-iostd LVCMOS25	\
+		-pinname 44	\
+		-fixed yes	\
+		-DIRECTION INPUT
 
-#~ set_iobank Bank1      \
-    #~ -vcci 2.50        \
-    #~ -fixed no         \
-    #~ -updateiostd yes
-
-#~ set_iobank Bank2      \
-    #~ -vcci 2.50        \
-    #~ -fixed no         \
-    #~ -updateiostd yes
-
-#~ #jtag
-#~ set_iobank Bank3      \
-    #~ -vcci 2.50        \
-    #~ -fixed no         \
-    #~ -updateiostd yes
-
-#~ set_iobank Bank4      \
-    #~ -vcci 2.50        \
-    #~ -fixed no         \
-    #~ -updateiostd yes
-
-#~ #misod
-#~ set_iobank Bank5      \
-    #~ -vcci 2.50        \
-    #~ -fixed no         \
-    #~ -updateiostd yes
-
-#~ #misod
-#~ set_iobank Bank6      \
-    #~ -vcci 2.50        \
-    #~ -fixed no         \
-    #~ -updateiostd yes
-
-#~ set_iobank Bank7      \
-    #~ -vcci 2.50        \
-    #~ -fixed no         \
-    #~ -updateiostd yes
-	
-## Clock
-
-set_io XO1            \
-    -pinname 44      \
-    -fixed yes        \
-    	-RES_PULL UP \
-    -DIRECTION INPUT
-	
-
-set_io nCsXO    \
-    	-pinname 46      \
-    -fixed yes        \
-	-DIRECTION OUTPUT
-	
-set_io SckXO    \
-	-pinname 47      \
-    -fixed yes        \
-	-DIRECTION OUTPUT
-	
-set_io MosiXO    \
-	-pinname 48      \
-    -fixed yes        \
-	-DIRECTION OUTPUT
+# (P72-79 are Jtag)
 
 
 
-
-## System
-
-#~ set_io DEVRST_N       \
-    #~ -pinname 72      \
-	#~ -DIRECTION INPUT
-
-	#~ #(Ux2Sel jumper)
-#~ set_io INIT_DONE       \
-    #~ -pinname 118      \
-	#~ #-iostd LVCMOS25   \
-	#~ #-out_drive 4		\
-	#~ -slew MEDIUM	\
-    #~ -DIRECTION OUTPUT
-
-
-## J-Dbg1
-
-#J-Dbg1_1_p1_L1 has weird drive issues
-
-#J-Dbg1_2_p3
-#~ set_io PosSenseBit0B    \
-	#~ #-iostd LVCMOS25   \
-    #~ -pinname 43      \
-    #~ -fixed yes        \
-	#~ -RES_PULL UP      \
-	#~ #-SCHMITT_TRIGGER On \
-	#~ -RES_PULL UP \
-    #~ -DIRECTION INPUT
-
-#~ #J-Dbg1_3_p5
-#~ set_io PosSenseHomeB    \
-	#~ #-iostd LVCMOS25   \
-    #~ -pinname 15      \
-    #~ -fixed yes        \
-	#~ -RES_PULL UP      \
-	#~ #-SCHMITT_TRIGGER On \
-	#~ -RES_PULL UP \
-    #~ -DIRECTION INPUT
-
-#~ #J-Dbg1_4_p7
-#~ set_io PosSenseBit2A    \
-	#~ #-iostd LVCMOS25   \
-    #~ -pinname 14      \
-    #~ -fixed yes        \
-	#~ -RES_PULL UP      \
-	#~ #-SCHMITT_TRIGGER On \
-	#~ -RES_PULL UP \
-    #~ -DIRECTION INPUT
-
-#~ #J-Dbg1_5_p9
-#~ set_io PosSenseBit1A    \
-	#~ #-iostd LVCMOS25   \
-    #~ -pinname 13      \
-    #~ -fixed yes        \
-	#~ -RES_PULL UP      \
-	#~ #-SCHMITT_TRIGGER On \
-	#~ -RES_PULL UP \
-    #~ -DIRECTION INPUT
-
-#~ #J-Dbg1_6_p11_J1 has weird drive issues due to being shared with buffer chip on J-SpiExt
-
-#~ #J-Dbg1_7_p13
-#~ set_io PosSenseBit0A    \
-	#~ #-iostd LVCMOS25   \
-    #~ -pinname 10      \
-    #~ -fixed yes        \
-	#~ -RES_PULL UP      \
-	#~ #-SCHMITT_TRIGGER On \
-	#~ -RES_PULL UP \
-    #~ -DIRECTION INPUT
-
-#~ #J-Dbg1_8_p15
-#~ set_io PosSenseHomeA    \
-	#~ #-iostd LVCMOS25   \
-    #~ -pinname 9      \
-    #~ -fixed yes        \
-	#~ -RES_PULL UP      \
-	#~ #-SCHMITT_TRIGGER On \
-	#~ -RES_PULL UP \
-    #~ -DIRECTION INPUT
+# 2.5V signals:
 
 
 
-#~ ##J-DM-DAC-A connects to J-SpiExt on FW board
-#~ # These are seriously out of order on the FWI/Fv1.0Sch
- 
-#~ #J-SPI-EXT_p1_MisoExt - "FWI/Fv1.0Sch:A+'"
-#~ set_io PosSenseBit1B    \
-	#~ #-iostd LVCMOS25   \
-    #~ -pinname 57      \
-    #~ -fixed yes        \
-	#~ -RES_PULL UP      \
-	#~ #-SCHMITT_TRIGGER On \
-	#~ -RES_PULL UP \
-    #~ -DIRECTION INPUT
+	# RS-422/485
 
-#~ #J-SPI-EXT_p3_MosiExt - "FWI/Fv1.0Sch:Sens1B"
-#~ set_io MotorDriveAMinus    \
-	#~ #-iostd LVCMOS25   \
-    #~ -pinname 63      \
-    #~ -fixed yes        \
-	#~ #-out_drive 4		\
-	#~ -DIRECTION OUTPUT
+	set_io Oe0   \
+		-iostd LVCMOS25   \
+		-pinname 122      \
+		-fixed yes        \
+		-out_drive 4		\
+		-DIRECTION OUTPUT
 
-#~ #J-SPI-EXT_p5_SckExt - "FWI/Fv1.0Sch:A-"
-#~ set_io MotorDriveAPlus    \
-	#~ #-iostd LVCMOS25   \
-    #~ -pinname 61      \
-    #~ -fixed yes        \
-	#~ #-out_drive 4		\
-	#~ -DIRECTION OUTPUT
+	set_io Oe1   \
+		-iostd LVCMOS25   \
+		-pinname 118      \
+		-fixed yes        \
+		-out_drive 4		\
+		-DIRECTION OUTPUT
 
-#~ #J-SPI-EXT_p7_nCsExt - "FWI/Fv1.0Sch:A+"
-#~ set_io MotorDriveAMinusPrime    \
-	#~ #-iostd LVCMOS25   \
-    #~ -pinname 60      \
-    #~ -fixed yes        \
-	#~ #-out_drive 4		\
-	#~ -DIRECTION OUTPUT
+	set_io Oe2   \
+		-iostd LVCMOS25   \
+		-pinname 117      \
+		-fixed yes        \
+		-out_drive 4		\
+		-DIRECTION OUTPUT
 
-#~ #J-SPI-EXT_p9_DOutExt - "FWI/Fv1.0Sch:A-'"
-#~ set_io MotorDriveAPlusPrime    \
-	#~ #-iostd LVCMOS25   \
-    #~ -pinname 58      \
-    #~ -fixed yes        \
-	#~ #-out_drive 4		\
-	#~ -DIRECTION OUTPUT
+	set_io Oe3   \
+		-iostd LVCMOS25   \
+		-pinname 116      \
+		-fixed yes        \
+		-out_drive 4		\
+		-DIRECTION OUTPUT
 
-#~ #J-SPI-EXT_p11_DInExt - "FWI/Fv1.0Sch:Sens2B"
-#~ set_io PosSenseBit2B    \
-	#~ #-iostd LVCMOS25   \
-    #~ -pinname 56      \
-    #~ -fixed yes        \
-	#~ -RES_PULL UP      \
-	#~ #-SCHMITT_TRIGGER On \
-	#~ -RES_PULL UP \
-    #~ -DIRECTION INPUT
-	
-	
+	set_io Tx0   \
+		-iostd LVCMOS25    \
+		-pinname 128	    \
+		-fixed yes		\
+		-DIRECTION OUTPUT	\
 
-##J-DM-DAC-F connects to J-Dbg2 on FW board
+	set_io Tx1   \
+		-iostd LVCMOS25    \
+		-pinname 125	    \
+		-fixed yes		\
+		-DIRECTION OUTPUT	\
 
-#J-DM-DAC-F_p6 - MosiDacsF
-#~ set_io PosLEDEnA    \
-	#~ #-iostd LVCMOS25   \
-    #~ -pinname 1      \
-    #~ -fixed yes        \
-	#~ #-out_drive 4		\
-	#~ -DIRECTION OUTPUT
+	set_io Tx2   \
+		-iostd LVCMOS25    \
+		-pinname 124	    \
+		-fixed yes		\
+		-DIRECTION OUTPUT	\
 
-#~ #J-DM-DAC-F_p7 - SckDacsF
-#~ set_io PosLEDEnB    \
-	#~ #-iostd LVCMOS25   \
-    #~ -pinname 2      \
-    #~ -fixed yes        \
-	#~ #-out_drive 4		\
-	#~ -DIRECTION OUTPUT
+	set_io Tx3   \
+		-iostd LVCMOS25    \
+		-pinname 123	    \
+		-fixed yes		\
+		-DIRECTION OUTPUT	\
 
-#~ #J-DM-DAC-F_p8 - nCsDacs4F
-#~ set_io MotorDriveBPlusPrime    \
-	#~ #-iostd LVCMOS25   \
-    #~ -pinname 3      \
-    #~ -fixed yes        \
-	#~ #-out_drive 4		\
-	#~ -DIRECTION OUTPUT
+	set_io Rx0	\
+		-iostd LVCMOS25 \
+		 -pinname 115	\
+		 -fixed yes		\
+		-SCHMITT_TRIGGER On	\
+		-RES_PULL UP	\
+		 -DIRECTION INPUT
 
-#~ #J-DM-DAC-F_p9 - nCsDacs3F
-#~ set_io MotorDriveBMinusPrime    \
-    #~ #-iostd LVCMOS25   \
-	#~ -pinname 4      \
-    #~ -fixed yes        \
-	#~ #-out_drive 4		\
-	#~ -DIRECTION OUTPUT
+	set_io Rx1	\
+		-iostd LVCMOS25 \
+		 -pinname 112	\
+		 -fixed yes		\
+		-SCHMITT_TRIGGER On	\
+		-RES_PULL UP	\
+		 -DIRECTION INPUT
 
-#~ #J-DM-DAC-F_p10 - nCsDacs2F
-#~ set_io MotorDriveBMinus    \
-    #~ #-iostd LVCMOS25   \
-	#~ -pinname 7      \
-    #~ -fixed yes        \
-	#~ #-out_drive 4		\
-	#~ -DIRECTION OUTPUT
-	
-#~ #J-DM-DAC-F_p11 - nCsDacs1F
-#~ set_io MotorDriveBPlus    \
-    #~ #-iostd LVCMOS25   \
-	#~ -pinname 8      \
-    #~ -fixed yes        \
-	#~ #-out_drive 4		\
-	#~ -DIRECTION OUTPUT
-	
+	set_io Rx2	\
+		-iostd LVCMOS25 \
+		 -pinname 111	\
+		 -fixed yes		\
+		-SCHMITT_TRIGGER On	\
+		-RES_PULL UP	\
+		 -DIRECTION INPUT
+
+	set_io Rx3	\
+		-iostd LVCMOS25 \
+		 -pinname 110	\
+		 -fixed yes		\
+		-SCHMITT_TRIGGER On	\
+		-RES_PULL UP	\
+		 -DIRECTION INPUT
 
 
-#RS-485 
-
-#Tx0
-set_io Tx0    \
-	-pinname 87      \
-    -fixed yes        \
-	-DIRECTION OUTPUT
-
-#Oe0
-set_io Oe0    \
-	-pinname 91      \
-    -fixed yes        \
-	-DIRECTION OUTPUT
-	
-#Rx0
-set_io Rx0    \
-    -pinname 100      \
-    -fixed yes        \
-	-RES_PULL UP \
-    -DIRECTION INPUT
-
-#Tx1
-set_io Tx1    \
-	-pinname 88      \
-    -fixed yes        \
-	-DIRECTION OUTPUT
-
-#Oe1
-	set_io Oe1    \
-	-pinname 92      \
-    -fixed yes        \
-	-DIRECTION OUTPUT
-	
-#Rx1
-set_io Rx1    \
-	-pinname 101      \
-    -fixed yes        \
-	-RES_PULL UP \
-    -DIRECTION INPUT
-
-#Tx2
-set_io Tx2    \
-	-pinname 89      \
-    -fixed yes        \
-	-DIRECTION OUTPUT
-
-#Oe2
-	set_io Oe2    \
-	-pinname 93      \
-    -fixed yes        \
-	-DIRECTION OUTPUT
-	
-#Rx2
-set_io Rx2    \
-	-pinname 102      \
-    -fixed yes        \
-	-RES_PULL UP \
-    -DIRECTION INPUT
-
-#Tx3
-set_io Tx3    \
-	-pinname 90      \
-    -fixed yes        \
-	-DIRECTION OUTPUT
-
-#Oe3
-	set_io Oe3    \
-	-pinname 94      \
-    -fixed yes        \
-	-DIRECTION OUTPUT
-	
-#Rx3
-	set_io Rx3    \
-	-pinname 103      \
-    -fixed yes        \
-	-RES_PULL UP \
-    -DIRECTION INPUT
 
 
-#RxUsb
-	set_io RxUsb    \
-	-pinname 53      \
-    -fixed yes        \
-	-DIRECTION OUTPUT
-	
-#TxUsb
-	set_io TxUsb    \
-	-pinname 52      \
-    -fixed yes        \
-	-DIRECTION INPUT
-	
-#~ #CtsUsb
-#~ set_io CtsUsb    \
-    #~ #-iostd LVCMOS25   \
-	#~ -pinname 55      \
-    #~ -fixed yes        \
-	#~ #-out_drive 4		\
-	#~ -DIRECTION OUTPUT
+	# Clock Tuning
 
-#~ #RxGps
-#~ set_io RxGps    \
-    #~ #-iostd LVCMOS25   \
-	#~ -pinname 64      \
-    #~ -fixed yes        \
-	#~ #-SCHMITT_TRIGGER On \
-	#~ -RES_PULL UP \
-    #~ -DIRECTION INPUT
+	set_io MosiXO	\
+		-iostd LVCMOS25	\
+		-pinname 36	\
+		-fixed yes	\
+		-DIRECTION INPUT
 
-#PPS
-set_io PPS    \
-	-pinname 49      \
-    -fixed yes        \
-	-RES_PULL UP \
-    -DIRECTION INPUT
+	set_io SckXO	\
+		-iostd LVCMOS25	\
+		-pinname 37	\
+		-fixed yes	\
+		-DIRECTION INPUT
 
-#~ #TxGps
-#~ set_io TxGps    \
-    #~ #-iostd LVCMOS25   \
-	#~ -pinname 66      \
-    #~ -fixed yes        \
-	#~ -out_drive 20		\
-	#~ -DIRECTION OUTPUT
+	set_io nCsXO	\
+		-iostd LVCMOS25	\
+		-pinname 38	\
+		-fixed yes	\
+		-DIRECTION INPUT
 
-#Ux1SelJmp
-	set_io Ux1SelJmp    \
-	-pinname 117      \
-    -fixed yes        \
-	-DIRECTION OUTPUT
 
-#Monitor A/D
-	
-	set_io nCsMonAdcs    \
-	-pinname 21      \
-    -fixed yes        \
-	-DIRECTION OUTPUT
-	
-	set_io SckMonAdcs    \
-	-pinname 16      \
-    -fixed yes        \
-	-DIRECTION OUTPUT
-	
-	set_io MosiMonAdcs    \
-	-pinname 19      \
-    -fixed yes        \
-	-DIRECTION OUTPUT
-	
-	set_io MisoMonAdc0    \
-	-pinname 22      \
-    -fixed yes        \
-	-RES_PULL UP \
-    -DIRECTION INPUT
-	
-	set_io nDrdyMonAdc0    \
-	-pinname 20      \
-    -fixed yes        \
-    -DIRECTION INPUT
-	
-#Testpoints
 
-	set_io TP1    \
-	-pinname 38      \
-    -fixed yes        \
-	-DIRECTION OUTPUT
-	
-	set_io TP2    \
-	-pinname 37      \
-    -fixed yes        \
-	-DIRECTION OUTPUT
-	
-	set_io TP3    \
-	-pinname 36      \
-    -fixed yes        \
-	-DIRECTION OUTPUT
-	
-	set_io TP4    \
-	-pinname 33      \
-    -fixed yes        \
-	-DIRECTION OUTPUT
-	
-	set_io TP5    \
-	-pinname 32      \
-    -fixed yes        \
-	-DIRECTION OUTPUT
-	
-	set_io TP6    \
-	-pinname 30      \
-    -fixed yes        \
-	-DIRECTION OUTPUT
-	
-	set_io TP7    \
-	-pinname 29      \
-    -fixed yes        \
-	-DIRECTION OUTPUT
-	
-	set_io TP8    \
-	-pinname 28      \
-    -fixed yes        \
-	-DIRECTION OUTPUT
-	
-#RGB Led
-	
-	#~ set_io LedR    \
-    #~ #-iostd LVCMOS25   \
-	#~ -pinname 27      \
-    #~ -fixed yes        \
-	#~ #-out_drive 4		\
-	#~ -DIRECTION OUTPUT
-	
-	#~ set_io LedG    \
-    #~ #-iostd LVCMOS25   \
-	#~ -pinname 24      \
-    #~ -fixed yes        \
-	#~ #-out_drive 4		\
-	#~ -DIRECTION OUTPUT
-	
-	#~ set_io LedB    \
-    #~ #-iostd LVCMOS25   \
-	#~ -pinname 23      \
-    #~ -fixed yes        \
-	#~ #-out_drive 4		\
-	#~ -DIRECTION OUTPUT
-	
-#Faults & Control
+	# Debug Port
 
-	#~ set_io PowernEn5V    \
-    #~ #-iostd LVCMOS25   \
-	#~ -pinname 116      \
-    #~ -fixed yes        \
-	#~ #-out_drive 4		\
-	#~ -slew MEDIUM	\
-    #~ -DIRECTION OUTPUT
-	
-	#~ set_io nFaultClr5V    \
-    #~ #-iostd LVCMOS25   \
-	#~ -pinname 115      \
-    #~ -fixed yes        \
-	#~ #-out_drive 4		\
-	#~ -slew MEDIUM	\
-    #~ -DIRECTION OUTPUT
-	
-	#~ set_io nFaultClr3V    \
-    #~ #-iostd LVCMOS25   \
-	#~ -pinname 111      \
-    #~ -fixed yes        \
-	#~ #-out_drive 4		\
-	#~ -slew MEDIUM	\
-    #~ -DIRECTION OUTPUT
-	
-	#~ set_io nFaultClr1V    \
-    #~ #-iostd LVCMOS25   \
-	#~ -pinname 110      \
-    #~ -fixed yes        \
-	#~ #-out_drive 4		\
-	#~ -slew MEDIUM	\
-    #~ -DIRECTION OUTPUT
-	
-	set_io nPowerCycClr    \
-	-pinname 112      \
-    -fixed yes        \
-	-DIRECTION OUTPUT
-	
-	set_io Fault1V    \
-	-pinname 67      \
-    -fixed yes        \
-    -DIRECTION INPUT
-	
-	#~ set_io Fault3V    \
-    #~ #-iostd LVCMOS25   \
-	#~ -pinname 83      \
-    #~ -fixed yes        \
-	#~ #-SCHMITT_TRIGGER On \
-	#~ -RES_PULL UP \
-    #~ -DIRECTION INPUT
-	
-	set_io Fault5V    \
-	-pinname 81      \
-    -fixed yes        \
-	-RES_PULL UP \
-    -DIRECTION INPUT
-	
-	set_io PowerCycd    \
-	-pinname 85      \
-    -fixed yes        \
-	-RES_PULL UP \
-    -DIRECTION INPUT
-	
-	set_io PowerSync    \
-	-pinname 82      \
-    -fixed yes        \
-	-DIRECTION OUTPUT
-	
+	set_io TP1	\
+		-iostd LVCMOS25	\
+		-pinname 33	\
+		-fixed yes	\
+		-DIRECTION OUTPUT
+
+	set_io TP2	\
+		-iostd LVCMOS25	\
+		-pinname 32	\
+		-fixed yes	\
+		-DIRECTION OUTPUT
+
+	set_io TP3	\
+		-iostd LVCMOS25	\
+		-pinname 30	\
+		-fixed yes	\
+		-DIRECTION OUTPUT
+
+	set_io TP4	\
+		-iostd LVCMOS25	\
+		-pinname 29	\
+		-fixed yes	\
+		-DIRECTION OUTPUT
+
+	set_io TP5	\
+		-iostd LVCMOS25	\
+		-pinname 28	\
+		-fixed yes	\
+		-DIRECTION OUTPUT
+
+	set_io TP6	\
+		-iostd LVCMOS25	\
+		-pinname 27	\
+		-fixed yes	\
+		-DIRECTION OUTPUT
+
+	set_io TP7	\
+		-iostd LVCMOS25	\
+		-pinname 24	\
+		-fixed yes	\
+		-DIRECTION OUTPUT
+
+		# (also FpgaDone for flight/debug)
+	set_io TP8	\
+		-iostd LVCMOS25	\
+		-pinname 23	\
+		-fixed yes	\
+		-DIRECTION OUTPUT
+
+
+	#Ancillary
+
+	set_io PPS	\
+		-iostd LVCMOS25	\
+		-pinname 129	\
+		-fixed yes	\
+		-SCHMITT_TRIGGER On	\
+		-RES_PULL UP	\
+		-DIRECTION INPUT
+
+	set_io Ux1SelJmp	\
+		-iostd LVCMOS25	\
+		-pinname 91	\
+		-fixed yes	\
+		-DIRECTION INPUT
+
+
+
+	#HV and Neg power
+
+	set_io nHVFaultD	\
+		-iostd LVCMOS25	\
+		-pinname 144	\
+		-fixed yes	\
+		-SCHMITT_TRIGGER On \
+		-RES_PULL UP \
+		-DIRECTION INPUT
+
+	set_io nHVFaultC	\
+		-iostd LVCMOS25	\
+		-pinname 143	\
+		-fixed yes	\
+		-SCHMITT_TRIGGER On	\
+		-RES_PULL UP	\
+		-DIRECTION INPUT
+
+	set_io nHVFaultB	\
+		-iostd LVCMOS25	\
+		-pinname 142	\
+		-fixed yes	\
+		-SCHMITT_TRIGGER On	\
+		-RES_PULL UP	\
+		-DIRECTION INPUT
+
+	set_io nHVFaultA	\
+		-iostd LVCMOS25	\
+		-pinname 141	\
+		-fixed yes	\
+		-SCHMITT_TRIGGER On	\
+		-RES_PULL UP	\
+		-DIRECTION INPUT
+
+	set_io PowernEnHV	\
+		-iostd LVCMOS25	\
+		-pinname 136	\
+		-fixed yes	\
+		-out_drive 4	\
+		-slew MEDIUM	\
+		-DIRECTION OUTPUT
+
+	set_io nPowerCycClr	\
+		-iostd LVCMOS25	\
+		-pinname 130	\
+		-fixed yes	\
+		-out_drive 4	\
+		-slew MEDIUM	\
+		-DIRECTION OUTPUT
+
+	set_io FaultHV	\
+		-iostd LVCMOS25	\
+		-pinname 135	\
+		-fixed yes	\
+		-SCHMITT_TRIGGER On	\
+		-RES_PULL UP	\
+		-DIRECTION INPUT
+
+	set_io FaultNegV	\
+		-iostd LVCMOS25	\
+		-pinname 134	\
+		-fixed yes	\
+		-SCHMITT_TRIGGER On	\
+		-DIRECTION INPUT
+
+	set_io PowerCycd	\
+		-iostd LVCMOS25	\
+		-pinname 131	\
+		-fixed yes	\
+		-SCHMITT_TRIGGER On	\
+		-RES_PULL UP	\
+		-DIRECTION INPUT
+
+
+
+
+# 3.3V
+
+
+
+
+	# Strain A/D's
+
+	set_io ChopRef	\
+		-iostd LVCMOS25	\
+		-pinname 57	\
+		-fixed yes	\
+		-DIRECTION OUTPUT
+
+	set_io ChopAdcs	\
+		-iostd LVCMOS25	\
+		-pinname 58	\
+		-fixed yes \
+		-RES_PULL UP	\
+		-DIRECTION OUTPUT
+
+	set_io SckAdcs	\
+		-iostd LVCMOS25	\
+		-pinname 61	\
+		-fixed yes	\
+		-DIRECTION OUTPUT
+
+	set_io nCsAdcs	\
+		-iostd LVCMOS25	\
+		-pinname 63	\
+		-fixed yes	\
+		-DIRECTION OUTPUT
+		
+	set_io TrigAdcs	\
+		-iostd LVCMOS25	\
+		-pinname 67	\
+		-fixed yes	\
+		-out_drive 4	\
+		-DIRECTION OUTPUT
+
+	set_io MisoAdcA	\
+		-iostd LVCMOS25	\
+		-pinname 60	\
+		-fixed yes	\
+		-SCHMITT_TRIGGER	On\
+		-DIRECTION INPUT	
+		
+	set_io MisoAdcB	\
+		-iostd LVCMOS25	\
+		-pinname 66	\
+		-fixed yes	\
+		-SCHMITT_TRIGGER	On\
+		-DIRECTION INPUT	
+
+	set_io MisoAdcC	\
+		-iostd LVCMOS25	\
+		-pinname 82	\
+		-fixed yes	\
+		-SCHMITT_TRIGGER	On\
+		-DIRECTION INPUT	
+
+	set_io MisoAdcD	\
+		-iostd LVCMOS25	\
+		-pinname 85	\
+		-fixed yes	\
+		-SCHMITT_TRIGGER On	\
+		-RES_PULL UP	\
+		-DIRECTION INPUT
+
+	set_io nDrdyAdcA	\
+		-iostd LVCMOS25	\
+		-pinname 64	\
+		-fixed yes	\
+		-SCHMITT_TRIGGER On	\
+		-DIRECTION INPUT
+
+	set_io nDrdyAdcB	\
+		-iostd LVCMOS25	\
+		-pinname 81	\
+		-fixed yes	\
+		-SCHMITT_TRIGGER On	\
+		-DIRECTION INPUT
+
+	set_io nDrdyAdcC	\
+		-iostd LVCMOS25	\
+		-pinname 83	\
+		-fixed yes	\
+		-SCHMITT_TRIGGER On	\
+		-DIRECTION INPUT
+
+	set_io nDrdyAdcD	\
+		-iostd LVCMOS25	\
+		-pinname 87	\
+		-fixed yes	\
+		-SCHMITT_TRIGGER On	\
+		-DIRECTION INPUT
+
 	
 
-# 
-# Dedicated Peripheral I/O Settings
-# 
 
 
-# 
-# Unlocked I/O settings
-# The I/Os in this section are unplaced or placed but are not locked
-# the other listed attributes have been applied
-# 
+
+	# D/A's
+
+	
+	set_io PowerEnTi	\
+		-iostd LVCMOS25	\
+		-pinname 4	\
+		-fixed yes	\
+		-out_drive 4	\
+		-DIRECTION OUTPUT
+
+	set_io SckTiDacs	\
+		-iostd LVCMOS25	\
+		-pinname 15	\
+		-fixed yes	\
+		-DIRECTION OUTPUT 
+
+	set_io nCsTiDacs	\
+		-iostd LVCMOS25	\
+		-pinname 10	\
+		-fixed yes	\
+		-out_drive 4	\
+		-DIRECTION OUTPUT	
+
+	set_io MosiTiDacA	\
+		-iostd LVCMOS25	\
+		-pinname 7	\
+		-fixed yes	\
+		-out_drive 4	\
+		-DIRECTION OUTPUT
+
+	set_io MosiTiDacB	\
+		-iostd LVCMOS25	\
+		-pinname 13 \
+		-fixed yes	\
+		-out_drive 4	\
+		-DIRECTION OUTPUT	
+
+	set_io MosiTiDacC	\
+		-iostd LVCMOS25	\
+		-pinname 14	\
+		-fixed yes	\
+		-out_drive 4	\
+		-DIRECTION OUTPUT
+
+	set_io MosiTiDacD	\
+		-iostd LVCMOS25	\
+		-pinname 19	\
+		-fixed yes	\
+			-out_drive 4	\
+		-DIRECTION OUTPUT
 
 
-#
-#Ports using Dedicated Pins
 
-#
+	set_io PowerEnMax	\
+		-iostd LVCMOS25	\
+		-pinname 3	\
+		-fixed yes	\
+		-out_drive 4	\
+		-DIRECTION OUTPUT
+		#-slew MEDIUM	\
 
+	set_io SckMaxDacs	\
+		-iostd LVCMOS25	\
+		-pinname 9	\
+		-fixed yes	\
+		   -out_drive 4	\
+		-DIRECTION OUTPUT
+
+	set_io nCsMaxDacs	\
+		-iostd LVCMOS25	\
+		-pinname 20	\
+		-fixed yes	\
+		-DIRECTION OUTPUT	\
+
+	set_io nLoadMaxDacs	\
+		-iostd LVCMOS25	\
+		-pinname 16	\
+		-fixed yes	\
+		-DIRECTION OUTPUT
+
+	set_io MosiMaxDacA	\
+		-iostd LVCMOS25	\
+		-pinname 1	\
+		-fixed yes	\
+			-out_drive 4	\
+		-DIRECTION OUTPUT
+
+	set_io MosiMaxDacB	\
+		-iostd LVCMOS25	\
+		-pinname 2	\
+		-fixed yes	\
+		-out_drive 4	\
+		-DIRECTION OUTPUT
+
+	set_io MosiMaxDacC	\
+		-iostd LVCMOS25	\
+		-pinname 8	\
+		-fixed yes	\
+		-DIRECTION OUTPUT	\
+
+	set_io MosiMaxDacD	\
+		-iostd LVCMOS25	\
+		-pinname 21	\
+		-fixed yes	\
+		-out_drive 4	\
+		-DIRECTION OUTPUT
+
+
+
+	#Monitor A/D's
+
+	set_io SckMonAdcs	\
+		-iostd LVCMOS25	\
+		-pinname 46	\
+		-fixed yes	\
+		-out_drive 4		\
+		-DIRECTION OUTPUT
+
+	set_io nCsMonAdcs	\
+		-iostd LVCMOS25	\
+		-pinname 53	\
+		-fixed yes	\
+		-out_drive 4	\
+		-DIRECTION OUTPUT
+
+	set_io MosiMonAdcs	\
+		-iostd LVCMOS25	\
+		-pinname 56	\
+		-fixed yes	\
+		-out_drive 4 	\
+		-DIRECTION OUTPUT
+
+	set_io TrigMonAdcs	\
+		-iostd LVCMOS25	\
+		-pinname 48	\
+		-fixed yes	\
+		-DIRECTION OUTPUT
+
+	set_io MisoMonAdc0	\
+		-iostd LVCMOS25	\
+		-pinname 49	\
+		-fixed yes	\
+		-SCHMITT_TRIGGER	On\
+		-RES_PULL UP	\
+		-DIRECTION INPUT
+
+	set_io MisoMonAdc1	\
+		-iostd LVCMOS25	\
+		-pinname 55	\
+		-fixed yes	\
+		-SCHMITT_TRIGGER On \
+		-RES_PULL UP \
+		-DIRECTION INPUT	
+	
+	set_io nDrdyMonAdc0	\
+		-iostd LVCMOS25	\
+		-pinname 52	\
+		-fixed yes	\
+		-SCHMITT_TRIGGER On	\
+		-DIRECTION INPUT	
+
+	set_io nDrdyMonAdc1	\
+		-iostd LVCMOS25	\
+		-pinname 47	\
+		-fixed yes	\
+		-SCHMITT_TRIGGER ON	\
+		-DIRECTION INPUT	
+
+
+
+
+
+
+	# Power & Faults
+
+	set_io PowernEn	\
+		-iostd LVCMOS25	\
+		-pinname 100	\
+		-fixed yes	\
+		-out_drive 4	\
+		-DIRECTION OUTPUT
+
+	set_io PowerSync	\
+		-iostd LVCMOS25	\
+		-pinname 101	\
+		-fixed yes	\
+		-out_drive 4	\
+		-DIRECTION OUTPUT
+
+	set_io HVEn1	\
+		-iostd LVCMOS25	\
+		-pinname 22	\
+		-fixed yes	\
+		-DIRECTION OUTPUT
+
+	set_io HVEn2	\
+		-iostd LVCMOS25	\
+		-pinname 43	\
+		-fixed yes	\
+		-DIRECTION OUTPUT
+
+	set_io 	GlobalFaultInhibit	\
+		-iostd LVCMOS25	\
+		-pinname 102	\
+		-fixed yes	\
+		-DIRECTION OUTPUT
+
+	set_io nFaultsClr	\
+		-iostd LVCMOS25	\
+		-pinname 103	\
+		-fixed yes	\
+		-out_drive 4	\
+		-DIRECTION OUTPUT
+	
+	set_io Fault1V	\
+		-iostd LVCMOS25	\
+		-pinname 94	\
+		-fixed yes	\
+		-SCHMITT_TRIGGER On	\
+		-DIRECTION INPUT	
+
+	set_io Fault2VA	\
+		-iostd LVCMOS25	\
+		-pinname 89	\
+		-fixed yes	\
+		-SCHMITT_TRIGGER On	\
+		-DIRECTION INPUT
+
+	set_io Fault2VD	\
+		-iostd LVCMOS25	\
+		-pinname 92	\
+		-fixed yes	\
+		-SCHMITT_TRIGGER On	\
+		-DIRECTION INPUT
+
+	#~ set_io Fault3VA	\
+		#~ -iostd LVCMOS25	\
+		#~ -pinname 90	\
+		#~ -fixed yes	\
+		#~ -SCHMITT_TRIGGER On\
+		#~ -RES_PULL UP	\
+		#~ -DIRECTION INPUT	
+
+	#~ set_io Fault3VD	\
+		#~ -iostd LVCMOS25	\
+		#~ -pinname 91	\
+		#~ -fixed yes	\
+		#~ -SCHMITT_TRIGGER On \
+		#~ -RES_PULL UP \
+		#~ -DIRECTION INPUT
+
+	set_io Fault43V \
+		-iostd LVCMOS25	\
+		-pinname 88	\
+		-fixed yes	\
+		-SCHMITT_TRIGGER On	\
+		-RES_PULL UP	\
+		-DIRECTION INPUT
+
+	set_io Fault5V \
+		-iostd LVCMOS25	\
+		-pinname 93	\
+		-fixed yes	\
+		-SCHMITT_TRIGGER On	\
+		-RES_PULL UP	\
+		-DIRECTION INPUT
+
+#EOF
