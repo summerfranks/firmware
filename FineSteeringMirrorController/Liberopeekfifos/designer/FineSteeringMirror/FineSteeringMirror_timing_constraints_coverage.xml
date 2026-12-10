@@ -1,0 +1,848 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<?xml-stylesheet href="rptstyle.xsl" type="text/xsl" ?>
+<doc>
+<text>SmartTime Version 2023.2.0.10</text>
+<text>Microsemi Corporation - Microchip Libero Software Release v2023.2 SP1 (Version 2023.2.0.10)
+Date: Thu Dec 10 15:38:28 2026 </text>
+<table>
+<header>
+</header>
+<row>
+ <cell>Design</cell>
+ <cell>FineSteeringMirror</cell>
+</row>
+<row>
+ <cell>Family</cell>
+ <cell>SmartFusion2</cell>
+</row>
+<row>
+ <cell>Die</cell>
+ <cell>M2S010</cell>
+</row>
+<row>
+ <cell>Package</cell>
+ <cell>144 TQ</cell>
+</row>
+<row>
+ <cell>Temperature Range</cell>
+ <cell>-40 - 100 C</cell>
+</row>
+<row>
+ <cell>Voltage Range</cell>
+ <cell>1.14 - 1.26 V</cell>
+</row>
+<row>
+ <cell>Speed Grade</cell>
+ <cell>STD</cell>
+</row>
+</table>
+<text></text>
+<text></text>
+<section>
+<name>Coverage Summary</name>
+<text></text>
+<table>
+<header>
+ <cell>Type of check</cell>
+ <cell>Constrained</cell>
+ <cell>UnConstrained</cell>
+ <cell>Total</cell>
+</header>
+<row>
+ <cell>Setup</cell>
+ <cell>         7110</cell>
+ <cell>            0</cell>
+ <cell>         7110</cell>
+</row>
+<row>
+ <cell>Recovery</cell>
+ <cell>         3364</cell>
+ <cell>            0</cell>
+ <cell>         3364</cell>
+</row>
+<row>
+ <cell>Output Setup</cell>
+ <cell>           47</cell>
+ <cell>           10</cell>
+ <cell>           57</cell>
+</row>
+<row>
+ <cell>Total Setup</cell>
+ <cell>        10521</cell>
+ <cell>           10</cell>
+ <cell>        10531</cell>
+</row>
+<separator/>
+<row>
+ <cell>Hold</cell>
+ <cell>         7110</cell>
+ <cell>            0</cell>
+ <cell>         7110</cell>
+</row>
+<row>
+ <cell>Removal</cell>
+ <cell>         3364</cell>
+ <cell>            0</cell>
+ <cell>         3364</cell>
+</row>
+<row>
+ <cell>Output Hold</cell>
+ <cell>           25</cell>
+ <cell>           32</cell>
+ <cell>           57</cell>
+</row>
+<row>
+ <cell>Total Hold</cell>
+ <cell>        10499</cell>
+ <cell>           32</cell>
+ <cell>        10531</cell>
+</row>
+</table>
+<section>
+<name>Clock domain: </name>
+<text>FineSteeringMirror_sb_0/CCC_0/GL0</text>
+<text></text>
+<table>
+<header>
+ <cell>Type of check</cell>
+ <cell>Constrained</cell>
+ <cell>UnConstrained</cell>
+ <cell>Total</cell>
+</header>
+<row>
+ <cell>Setup</cell>
+ <cell>         6874</cell>
+ <cell>            0</cell>
+ <cell>         6874</cell>
+</row>
+<row>
+ <cell>Recovery</cell>
+ <cell>         3216</cell>
+ <cell>            0</cell>
+ <cell>         3216</cell>
+</row>
+<row>
+ <cell>Output Setup</cell>
+ <cell>           42</cell>
+ <cell>            0</cell>
+ <cell>           42</cell>
+</row>
+<row>
+ <cell>Total Setup</cell>
+ <cell>        10132</cell>
+ <cell>            0</cell>
+ <cell>        10132</cell>
+</row>
+<separator/>
+<row>
+ <cell>Hold</cell>
+ <cell>         6874</cell>
+ <cell>            0</cell>
+ <cell>         6874</cell>
+</row>
+<row>
+ <cell>Removal</cell>
+ <cell>         3216</cell>
+ <cell>            0</cell>
+ <cell>         3216</cell>
+</row>
+<row>
+ <cell>Output Hold</cell>
+ <cell>           20</cell>
+ <cell>           22</cell>
+ <cell>           42</cell>
+</row>
+<row>
+ <cell>Total Hold</cell>
+ <cell>        10110</cell>
+ <cell>           22</cell>
+ <cell>        10132</cell>
+</row>
+</table>
+<section>
+<name>Enhancement Suggestions</name>
+<text></text>
+<text></text>
+<text> - Min output delay constraint missing on ports:</text>
+<text>   </text>
+<list>
+ <item>MosiMaxDacA</item>
+ <item>MosiMaxDacB</item>
+ <item>MosiMaxDacC</item>
+ <item>MosiMaxDacD</item>
+ <item>MosiMonAdcs</item>
+ <item>MosiTiDacA</item>
+ <item>MosiTiDacB</item>
+ <item>MosiTiDacC</item>
+ <item>MosiTiDacD</item>
+ <item>MosiXO</item>
+ <item>SckAdcs</item>
+ <item>SckMaxDacs</item>
+ <item>SckMonAdcs</item>
+ <item>SckTiDacs</item>
+ <item>SckXO</item>
+ <item>TrigAdcs</item>
+ <item>nCsAdcs</item>
+ <item>nCsMaxDacs</item>
+ <item>nCsMonAdcs</item>
+ <item>nCsTiDacs</item>
+ <item>nCsXO</item>
+ <item>nLoadMaxDacs</item>
+</list>
+<text></text>
+<text></text>
+</section>
+</section>
+<section>
+<name>Clock domain: </name>
+<text>FineSteeringMirror_sb_0/FABOSC_0/I_XTLOSC/CLKOUT</text>
+<text></text>
+<table>
+<header>
+ <cell>Type of check</cell>
+ <cell>Constrained</cell>
+ <cell>UnConstrained</cell>
+ <cell>Total</cell>
+</header>
+<row>
+ <cell>Setup</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+</row>
+<row>
+ <cell>Recovery</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+</row>
+<row>
+ <cell>Output Setup</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+</row>
+<row>
+ <cell>Total Setup</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+</row>
+<separator/>
+<row>
+ <cell>Hold</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+</row>
+<row>
+ <cell>Removal</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+</row>
+<row>
+ <cell>Output Hold</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+</row>
+<row>
+ <cell>Total Hold</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+</row>
+</table>
+</section>
+<section>
+<name>Clock domain: </name>
+<text>Uart0Clk</text>
+<text></text>
+<table>
+<header>
+ <cell>Type of check</cell>
+ <cell>Constrained</cell>
+ <cell>UnConstrained</cell>
+ <cell>Total</cell>
+</header>
+<row>
+ <cell>Setup</cell>
+ <cell>           49</cell>
+ <cell>            0</cell>
+ <cell>           49</cell>
+</row>
+<row>
+ <cell>Recovery</cell>
+ <cell>           30</cell>
+ <cell>            0</cell>
+ <cell>           30</cell>
+</row>
+<row>
+ <cell>Output Setup</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+</row>
+<row>
+ <cell>Total Setup</cell>
+ <cell>           79</cell>
+ <cell>            0</cell>
+ <cell>           79</cell>
+</row>
+<separator/>
+<row>
+ <cell>Hold</cell>
+ <cell>           49</cell>
+ <cell>            0</cell>
+ <cell>           49</cell>
+</row>
+<row>
+ <cell>Removal</cell>
+ <cell>           30</cell>
+ <cell>            0</cell>
+ <cell>           30</cell>
+</row>
+<row>
+ <cell>Output Hold</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+</row>
+<row>
+ <cell>Total Hold</cell>
+ <cell>           79</cell>
+ <cell>            0</cell>
+ <cell>           79</cell>
+</row>
+</table>
+</section>
+<section>
+<name>Clock domain: </name>
+<text>Uart0TxClk</text>
+<text></text>
+<table>
+<header>
+ <cell>Type of check</cell>
+ <cell>Constrained</cell>
+ <cell>UnConstrained</cell>
+ <cell>Total</cell>
+</header>
+<row>
+ <cell>Setup</cell>
+ <cell>           10</cell>
+ <cell>            0</cell>
+ <cell>           10</cell>
+</row>
+<row>
+ <cell>Recovery</cell>
+ <cell>            7</cell>
+ <cell>            0</cell>
+ <cell>            7</cell>
+</row>
+<row>
+ <cell>Output Setup</cell>
+ <cell>            1</cell>
+ <cell>            0</cell>
+ <cell>            1</cell>
+</row>
+<row>
+ <cell>Total Setup</cell>
+ <cell>           18</cell>
+ <cell>            0</cell>
+ <cell>           18</cell>
+</row>
+<separator/>
+<row>
+ <cell>Hold</cell>
+ <cell>           10</cell>
+ <cell>            0</cell>
+ <cell>           10</cell>
+</row>
+<row>
+ <cell>Removal</cell>
+ <cell>            7</cell>
+ <cell>            0</cell>
+ <cell>            7</cell>
+</row>
+<row>
+ <cell>Output Hold</cell>
+ <cell>            1</cell>
+ <cell>            0</cell>
+ <cell>            1</cell>
+</row>
+<row>
+ <cell>Total Hold</cell>
+ <cell>           18</cell>
+ <cell>            0</cell>
+ <cell>           18</cell>
+</row>
+</table>
+</section>
+<section>
+<name>Clock domain: </name>
+<text>Uart1Clk</text>
+<text></text>
+<table>
+<header>
+ <cell>Type of check</cell>
+ <cell>Constrained</cell>
+ <cell>UnConstrained</cell>
+ <cell>Total</cell>
+</header>
+<row>
+ <cell>Setup</cell>
+ <cell>           49</cell>
+ <cell>            0</cell>
+ <cell>           49</cell>
+</row>
+<row>
+ <cell>Recovery</cell>
+ <cell>           30</cell>
+ <cell>            0</cell>
+ <cell>           30</cell>
+</row>
+<row>
+ <cell>Output Setup</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+</row>
+<row>
+ <cell>Total Setup</cell>
+ <cell>           79</cell>
+ <cell>            0</cell>
+ <cell>           79</cell>
+</row>
+<separator/>
+<row>
+ <cell>Hold</cell>
+ <cell>           49</cell>
+ <cell>            0</cell>
+ <cell>           49</cell>
+</row>
+<row>
+ <cell>Removal</cell>
+ <cell>           30</cell>
+ <cell>            0</cell>
+ <cell>           30</cell>
+</row>
+<row>
+ <cell>Output Hold</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+</row>
+<row>
+ <cell>Total Hold</cell>
+ <cell>           79</cell>
+ <cell>            0</cell>
+ <cell>           79</cell>
+</row>
+</table>
+</section>
+<section>
+<name>Clock domain: </name>
+<text>Uart1TxClk</text>
+<text></text>
+<table>
+<header>
+ <cell>Type of check</cell>
+ <cell>Constrained</cell>
+ <cell>UnConstrained</cell>
+ <cell>Total</cell>
+</header>
+<row>
+ <cell>Setup</cell>
+ <cell>           10</cell>
+ <cell>            0</cell>
+ <cell>           10</cell>
+</row>
+<row>
+ <cell>Recovery</cell>
+ <cell>            7</cell>
+ <cell>            0</cell>
+ <cell>            7</cell>
+</row>
+<row>
+ <cell>Output Setup</cell>
+ <cell>            2</cell>
+ <cell>            0</cell>
+ <cell>            2</cell>
+</row>
+<row>
+ <cell>Total Setup</cell>
+ <cell>           19</cell>
+ <cell>            0</cell>
+ <cell>           19</cell>
+</row>
+<separator/>
+<row>
+ <cell>Hold</cell>
+ <cell>           10</cell>
+ <cell>            0</cell>
+ <cell>           10</cell>
+</row>
+<row>
+ <cell>Removal</cell>
+ <cell>            7</cell>
+ <cell>            0</cell>
+ <cell>            7</cell>
+</row>
+<row>
+ <cell>Output Hold</cell>
+ <cell>            2</cell>
+ <cell>            0</cell>
+ <cell>            2</cell>
+</row>
+<row>
+ <cell>Total Hold</cell>
+ <cell>           19</cell>
+ <cell>            0</cell>
+ <cell>           19</cell>
+</row>
+</table>
+</section>
+<section>
+<name>Clock domain: </name>
+<text>Uart2Clk</text>
+<text></text>
+<table>
+<header>
+ <cell>Type of check</cell>
+ <cell>Constrained</cell>
+ <cell>UnConstrained</cell>
+ <cell>Total</cell>
+</header>
+<row>
+ <cell>Setup</cell>
+ <cell>           49</cell>
+ <cell>            0</cell>
+ <cell>           49</cell>
+</row>
+<row>
+ <cell>Recovery</cell>
+ <cell>           30</cell>
+ <cell>            0</cell>
+ <cell>           30</cell>
+</row>
+<row>
+ <cell>Output Setup</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+</row>
+<row>
+ <cell>Total Setup</cell>
+ <cell>           79</cell>
+ <cell>            0</cell>
+ <cell>           79</cell>
+</row>
+<separator/>
+<row>
+ <cell>Hold</cell>
+ <cell>           49</cell>
+ <cell>            0</cell>
+ <cell>           49</cell>
+</row>
+<row>
+ <cell>Removal</cell>
+ <cell>           30</cell>
+ <cell>            0</cell>
+ <cell>           30</cell>
+</row>
+<row>
+ <cell>Output Hold</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+</row>
+<row>
+ <cell>Total Hold</cell>
+ <cell>           79</cell>
+ <cell>            0</cell>
+ <cell>           79</cell>
+</row>
+</table>
+</section>
+<section>
+<name>Clock domain: </name>
+<text>Uart2TxClk</text>
+<text></text>
+<table>
+<header>
+ <cell>Type of check</cell>
+ <cell>Constrained</cell>
+ <cell>UnConstrained</cell>
+ <cell>Total</cell>
+</header>
+<row>
+ <cell>Setup</cell>
+ <cell>           10</cell>
+ <cell>            0</cell>
+ <cell>           10</cell>
+</row>
+<row>
+ <cell>Recovery</cell>
+ <cell>            7</cell>
+ <cell>            0</cell>
+ <cell>            7</cell>
+</row>
+<row>
+ <cell>Output Setup</cell>
+ <cell>            1</cell>
+ <cell>            0</cell>
+ <cell>            1</cell>
+</row>
+<row>
+ <cell>Total Setup</cell>
+ <cell>           18</cell>
+ <cell>            0</cell>
+ <cell>           18</cell>
+</row>
+<separator/>
+<row>
+ <cell>Hold</cell>
+ <cell>           10</cell>
+ <cell>            0</cell>
+ <cell>           10</cell>
+</row>
+<row>
+ <cell>Removal</cell>
+ <cell>            7</cell>
+ <cell>            0</cell>
+ <cell>            7</cell>
+</row>
+<row>
+ <cell>Output Hold</cell>
+ <cell>            1</cell>
+ <cell>            0</cell>
+ <cell>            1</cell>
+</row>
+<row>
+ <cell>Total Hold</cell>
+ <cell>           18</cell>
+ <cell>            0</cell>
+ <cell>           18</cell>
+</row>
+</table>
+</section>
+<section>
+<name>Clock domain: </name>
+<text>Uart3Clk</text>
+<text></text>
+<table>
+<header>
+ <cell>Type of check</cell>
+ <cell>Constrained</cell>
+ <cell>UnConstrained</cell>
+ <cell>Total</cell>
+</header>
+<row>
+ <cell>Setup</cell>
+ <cell>           49</cell>
+ <cell>            0</cell>
+ <cell>           49</cell>
+</row>
+<row>
+ <cell>Recovery</cell>
+ <cell>           30</cell>
+ <cell>            0</cell>
+ <cell>           30</cell>
+</row>
+<row>
+ <cell>Output Setup</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+</row>
+<row>
+ <cell>Total Setup</cell>
+ <cell>           79</cell>
+ <cell>            0</cell>
+ <cell>           79</cell>
+</row>
+<separator/>
+<row>
+ <cell>Hold</cell>
+ <cell>           49</cell>
+ <cell>            0</cell>
+ <cell>           49</cell>
+</row>
+<row>
+ <cell>Removal</cell>
+ <cell>           30</cell>
+ <cell>            0</cell>
+ <cell>           30</cell>
+</row>
+<row>
+ <cell>Output Hold</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+</row>
+<row>
+ <cell>Total Hold</cell>
+ <cell>           79</cell>
+ <cell>            0</cell>
+ <cell>           79</cell>
+</row>
+</table>
+</section>
+<section>
+<name>Clock domain: </name>
+<text>Uart3TxClk</text>
+<text></text>
+<table>
+<header>
+ <cell>Type of check</cell>
+ <cell>Constrained</cell>
+ <cell>UnConstrained</cell>
+ <cell>Total</cell>
+</header>
+<row>
+ <cell>Setup</cell>
+ <cell>           10</cell>
+ <cell>            0</cell>
+ <cell>           10</cell>
+</row>
+<row>
+ <cell>Recovery</cell>
+ <cell>            7</cell>
+ <cell>            0</cell>
+ <cell>            7</cell>
+</row>
+<row>
+ <cell>Output Setup</cell>
+ <cell>            1</cell>
+ <cell>            0</cell>
+ <cell>            1</cell>
+</row>
+<row>
+ <cell>Total Setup</cell>
+ <cell>           18</cell>
+ <cell>            0</cell>
+ <cell>           18</cell>
+</row>
+<separator/>
+<row>
+ <cell>Hold</cell>
+ <cell>           10</cell>
+ <cell>            0</cell>
+ <cell>           10</cell>
+</row>
+<row>
+ <cell>Removal</cell>
+ <cell>            7</cell>
+ <cell>            0</cell>
+ <cell>            7</cell>
+</row>
+<row>
+ <cell>Output Hold</cell>
+ <cell>            1</cell>
+ <cell>            0</cell>
+ <cell>            1</cell>
+</row>
+<row>
+ <cell>Total Hold</cell>
+ <cell>           18</cell>
+ <cell>            0</cell>
+ <cell>           18</cell>
+</row>
+</table>
+</section>
+<section>
+<name>Clock domain: </name>
+<text>gated-clocks</text>
+<text></text>
+<table>
+<header>
+ <cell>Type of check</cell>
+ <cell>Constrained</cell>
+ <cell>UnConstrained</cell>
+ <cell>Total</cell>
+</header>
+<row>
+ <cell>Setup</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+</row>
+<row>
+ <cell>Recovery</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+</row>
+<row>
+ <cell>Output Setup</cell>
+ <cell>            0</cell>
+ <cell>           10</cell>
+ <cell>           10</cell>
+</row>
+<row>
+ <cell>Total Setup</cell>
+ <cell>            0</cell>
+ <cell>           10</cell>
+ <cell>           10</cell>
+</row>
+<separator/>
+<row>
+ <cell>Hold</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+</row>
+<row>
+ <cell>Removal</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+</row>
+<row>
+ <cell>Output Hold</cell>
+ <cell>            0</cell>
+ <cell>           10</cell>
+ <cell>           10</cell>
+</row>
+<row>
+ <cell>Total Hold</cell>
+ <cell>            0</cell>
+ <cell>           10</cell>
+ <cell>           10</cell>
+</row>
+</table>
+<section>
+<name>Enhancement Suggestions</name>
+<text></text>
+<text> - Clock constraint is missing </text>
+<text></text>
+<text></text>
+</section>
+</section>
+<section>
+<name>Input to Output</name>
+<table>
+<header>
+ <cell>Type of check</cell>
+ <cell>Constrained</cell>
+ <cell>UnConstrained</cell>
+ <cell>Total</cell>
+</header>
+<row>
+ <cell>Output Setup</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+</row>
+<separator/>
+<row>
+ <cell>Output Hold</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+ <cell>            0</cell>
+</row>
+</table>
+</section>
+</section>
+</doc>

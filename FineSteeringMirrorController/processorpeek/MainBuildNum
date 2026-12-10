@@ -1,0 +1,11 @@
+//
+// MainBuildNum
+//  current build number:
+//
+
+#pragma once
+static const unsigned int BuildNum = 77;
+static const time_t BuildTimeT = 1796932567;
+static const char BuildTimeStr[] = "Thu Dec 10 19:56:07 2026";
+
+//EOF
