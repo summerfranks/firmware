@@ -87,11 +87,19 @@ architecture sim of UartRxFifoExtClkPeek_tb is
         in_pass_window := false;
 
         while skew_offset <= max_skew_magnitude loop
-            reset_dut(reset_clk_i, rst_o);
+            -- Hold reset for several FIFO clocks, as the hardware does (RegisterSpace holds UartNFifoReset for
+            -- the whole register write). A reset shorter than the ClkSyncWrite IBufP2 synchroniser leaves the
+            -- previous byte's RxComplete in it, which the FIFO then takes as a write of a stale 00 byte.
+            rst_o <= '1';
+            cycle_clock(fifo_clk_i, 4);
+            rst_o <= '0';
             rxd_o <= '1';
             cycle_clock(sample_clk_i, 2);
 
             uart_rx_byte_timed(sample_clk_i, rxd_o, pattern, bit_period_i, phase_offset, skew_offset);
+            -- With negative skew the sent frame ends up to ~1.7 bit periods before the receiver samples its
+            -- stop bit, so allow 2 bit periods for the byte to reach the FIFO before checking.
+            wait for 2 * bit_period_i;
             cycle_clock(fifo_clk_i, 4);
             peek_addr_o <= read_addr_i;
             wait until falling_edge(fifo_clk_i);

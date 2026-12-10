@@ -1,5 +1,5 @@
 //////////////////////////////////////////////////////////////////////
-// Created by SmartDesign Thu May 23 17:02:49 2024
+// Created by SmartDesign Wed Dec  9 11:21:46 2026
 // Version: 2023.2 2023.2.0.10
 //////////////////////////////////////////////////////////////////////
 
@@ -11,10 +11,10 @@ module FineSteeringMirror_sb(
     AMBA_SLAVE_0_PRDATAS0,
     AMBA_SLAVE_0_PREADYS0,
     AMBA_SLAVE_0_PSLVERRS0,
-    CLK0,
     DEVRST_N,
     FAB_RESET_N,
     MMUART_0_RXD_F2M,
+    XTL,
     // Outputs
     AMBA_SLAVE_0_PADDRS,
     AMBA_SLAVE_0_PENABLES,
@@ -35,10 +35,10 @@ module FineSteeringMirror_sb(
 input  [31:0] AMBA_SLAVE_0_PRDATAS0;
 input         AMBA_SLAVE_0_PREADYS0;
 input         AMBA_SLAVE_0_PSLVERRS0;
-input         CLK0;
 input         DEVRST_N;
 input         FAB_RESET_N;
 input         MMUART_0_RXD_F2M;
+input         XTL;
 //--------------------------------------------------------------------
 // Output
 //--------------------------------------------------------------------
@@ -64,11 +64,11 @@ wire          AMBA_SLAVE_0_PSELx;
 wire          AMBA_SLAVE_0_PSLVERRS0;
 wire   [31:0] AMBA_SLAVE_0_PWDATA;
 wire          AMBA_SLAVE_0_PWRITE;
-wire          CLK0;
 wire          CORERESETP_0_RESET_N_F2M;
 wire          DEVRST_N;
 wire          FAB_RESET_N;
 wire          FABOSC_0_RCOSC_25_50MHZ_O2F;
+wire          FABOSC_0_XTLOSC_CCC_OUT_XTLOSC_CCC;
 wire          FIC_0_CLK_net_0;
 wire          FIC_0_LOCK_net_0;
 wire   [31:0] FineSteeringMirror_sb_MSS_TMP_0_FIC_0_APB_MASTER_PADDR;
@@ -86,6 +86,7 @@ wire          MMUART_0_RXD_F2M;
 wire          MMUART_0_TXD_M2F_net_0;
 wire          MSS_READY_net_0;
 wire          POWER_ON_RESET_N_net_0;
+wire          XTL;
 wire          POWER_ON_RESET_N_net_1;
 wire          INIT_DONE_net_1;
 wire   [31:0] AMBA_SLAVE_0_PADDR_net_0;
@@ -186,10 +187,10 @@ assign MMUART_0_TXD_M2F           = MMUART_0_TXD_M2F_net_1;
 //--------FineSteeringMirror_sb_CCC_0_FCCC   -   Actel:SgCore:FCCC:2.0.201
 FineSteeringMirror_sb_CCC_0_FCCC CCC_0(
         // Inputs
-        .CLK0 ( CLK0 ),
+        .XTLOSC ( FABOSC_0_XTLOSC_CCC_OUT_XTLOSC_CCC ),
         // Outputs
-        .GL0  ( FIC_0_CLK_net_0 ),
-        .LOCK ( FIC_0_LOCK_net_0 ) 
+        .GL0    ( FIC_0_CLK_net_0 ),
+        .LOCK   ( FIC_0_LOCK_net_0 ) 
         );
 
 //--------CoreAPB3   -   Actel:DirectCore:CoreAPB3:4.1.100
@@ -417,13 +418,13 @@ CORERESETP_0(
 //--------FineSteeringMirror_sb_FABOSC_0_OSC   -   Actel:SgCore:OSC:2.0.101
 FineSteeringMirror_sb_FABOSC_0_OSC FABOSC_0(
         // Inputs
-        .XTL                ( GND_net ), // tied to 1'b0 from definition
+        .XTL                ( XTL ),
         // Outputs
         .RCOSC_25_50MHZ_CCC (  ),
         .RCOSC_25_50MHZ_O2F ( FABOSC_0_RCOSC_25_50MHZ_O2F ),
         .RCOSC_1MHZ_CCC     (  ),
         .RCOSC_1MHZ_O2F     (  ),
-        .XTLOSC_CCC         (  ),
+        .XTLOSC_CCC         ( FABOSC_0_XTLOSC_CCC_OUT_XTLOSC_CCC ),
         .XTLOSC_O2F         (  ) 
         );
 

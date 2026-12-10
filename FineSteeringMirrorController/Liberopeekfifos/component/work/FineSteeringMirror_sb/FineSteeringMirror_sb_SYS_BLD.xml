@@ -2159,11 +2159,11 @@
 </row>
 <row>
  <cell>SYSCLK_FREQUENCY</cell>
- <cell>102</cell>
+ <cell>8.5</cell>
 </row>
 <row>
  <cell>SYSCLK_SOURCE</cell>
- <cell>CORE</cell>
+ <cell>OSC_XTAL_CRYSTAL</cell>
 </row>
 <row>
  <cell>XTLOSC_DRIVES_CCC</cell>
@@ -2175,11 +2175,11 @@
 </row>
 <row>
  <cell>XTLOSC_FREQ</cell>
- <cell>0.0</cell>
+ <cell>8.5</cell>
 </row>
 <row>
  <cell>XTLOSC_IS_USED</cell>
- <cell>0</cell>
+ <cell>1</cell>
 </row>
 <row>
  <cell>XTLOSC_SRC</cell>
@@ -3197,6 +3197,11 @@
  <cell>-</cell>
 </row>
 <row>
+ <cell>XTL</cell>
+ <cell>IN</cell>
+ <cell>-</cell>
+</row>
+<row>
  <cell>AMBA_SLAVE_0</cell>
  <cell>MIRROREDSLAVE</cell>
  <cell>Slave bus interface pin on  FIC0_Master_Subsystem</cell>
@@ -3218,11 +3223,6 @@
 </row>
 <row>
  <cell>DEVRST_N</cell>
- <cell>IN</cell>
- <cell>-</cell>
-</row>
-<row>
- <cell>CLK0</cell>
  <cell>IN</cell>
  <cell>-</cell>
 </row>

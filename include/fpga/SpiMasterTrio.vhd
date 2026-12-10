@@ -110,12 +110,15 @@ begin
 			DataToMosiB_i <= std_logic_vector(to_unsigned(0, BYTE_WIDTH * 8));
 			DataToMosiC_i <= std_logic_vector(to_unsigned(0, BYTE_WIDTH * 8));
 			DataToMosiLatched <= '0';
-			DataFromMisoA((BYTE_WIDTH * 8) - 1) <= MisoA; --grab the first bit asap
-			DataFromMisoA((BYTE_WIDTH * 8) - 2 downto 0) <= std_logic_vector(to_unsigned(0, (BYTE_WIDTH * 8) - 1));
-			DataFromMisoB((BYTE_WIDTH * 8) - 1) <= MisoB; --grab the first bit asap
-			DataFromMisoB((BYTE_WIDTH * 8) - 2 downto 0) <= std_logic_vector(to_unsigned(0, (BYTE_WIDTH * 8) - 1));
-			DataFromMisoC((BYTE_WIDTH * 8) - 1) <= MisoC; --grab the first bit asap
-			DataFromMisoC((BYTE_WIDTH * 8) - 2 downto 0) <= std_logic_vector(to_unsigned(0, (BYTE_WIDTH * 8) - 1));
+			--~ DataFromMisoA((BYTE_WIDTH * 8) - 1) <= MisoA; --grab the first bit asap
+			--~ DataFromMisoA((BYTE_WIDTH * 8) - 2 downto 0) <= std_logic_vector(to_unsigned(0, (BYTE_WIDTH * 8) - 1));
+			--~ DataFromMisoB((BYTE_WIDTH * 8) - 1) <= MisoB; --grab the first bit asap
+			--~ DataFromMisoB((BYTE_WIDTH * 8) - 2 downto 0) <= std_logic_vector(to_unsigned(0, (BYTE_WIDTH * 8) - 1));
+			--~ DataFromMisoC((BYTE_WIDTH * 8) - 1) <= MisoC; --grab the first bit asap
+			--~ DataFromMisoC((BYTE_WIDTH * 8) - 2 downto 0) <= std_logic_vector(to_unsigned(0, (BYTE_WIDTH * 8) - 1));
+			DataFromMisoA((BYTE_WIDTH * 8) - 1 downto 0) <= (others => '0'); --grab the first bit asap
+			DataFromMisoB((BYTE_WIDTH * 8) - 1 downto 0) <= (others => '0'); --grab the first bit asap
+			DataFromMisoC((BYTE_WIDTH * 8) - 1 downto 0) <= (others => '0'); --grab the first bit asap
 			XferComplete_i <= '0';
 			SpiBitPos <= (BYTE_WIDTH * 8);	--MSB first transfers; for LSB first, load "000" instead.
 			ClkDiv <= 0;

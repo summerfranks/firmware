@@ -8,7 +8,7 @@
 </header>
 <row>
  <cell>Date:</cell>
- <cell>Thu Jul 18 09:27:49 2024</cell>
+ <cell>Wed Dec  9 10:43:26 2026</cell>
 </row>
 <separator/>
 <row>
@@ -55,16 +55,6 @@
  <cell>--</cell>
 </row>
 <separator/>
-<row>
- <cell>GL1</cell>
- <cell>primary clock</cell>
- <cell>PLL (0)</cell>
- <cell>102 MHz</cell>
- <cell>102 MHz</cell>
- <cell>102 MHz</cell>
- <cell>--</cell>
-</row>
-<separator/>
 </table>
 </section>
 <section>
@@ -74,11 +64,11 @@
 </header>
 <row>
  <cell>Reference clock frequency</cell>
- <cell>51 MHz</cell>
+ <cell>8.5 MHz</cell>
 </row>
 <row>
  <cell>Reference clock source</cell>
- <cell>Dedicated Input Pad 0</cell>
+ <cell>External Main Crystal Oscillator</cell>
 </row>
 <row>
  <cell>Output frequency</cell>
@@ -95,7 +85,7 @@
 </row>
 <row>
  <cell>CCC reference clock divider</cell>
- <cell>2</cell>
+ <cell>1</cell>
 </row>
 <separator/>
 <row>
@@ -108,7 +98,7 @@
 </row>
 <row>
  <cell>CCC feedback divider</cell>
- <cell>4</cell>
+ <cell>12</cell>
 </row>
 <row>
  <cell>External feedback divider</cell>
@@ -165,13 +155,13 @@
 <row>
  <cell>FCCC_RFMUX_CR</cell>
  <cell>0x01</cell>
- <cell>0x00</cell>
+ <cell>0x09</cell>
  <cell>RFMUX configuration register</cell>
 </row>
 <row>
  <cell>FCCC_RFDIV_CR</cell>
  <cell>0x02</cell>
- <cell>0x01</cell>
+ <cell>0x00</cell>
  <cell>RFDIV configuration register</cell>
 </row>
 <row>
@@ -183,7 +173,7 @@
 <row>
  <cell>FCCC_FBDIV_CR0</cell>
  <cell>0x04</cell>
- <cell>0x03</cell>
+ <cell>0x0b</cell>
  <cell>FBDIV configuration register 0</cell>
 </row>
 <row>
@@ -207,7 +197,7 @@
 <row>
  <cell>FCCC_NGMUX1_CR0</cell>
  <cell>0x08</cell>
- <cell>0x07</cell>
+ <cell>0x18</cell>
  <cell>NGMUX1 configuration register 0</cell>
 </row>
 <row>
@@ -357,7 +347,7 @@
 <row>
  <cell>FCCC_PLL_CR10</cell>
  <cell>0x21</cell>
- <cell>0x07</cell>
+ <cell>0x05</cell>
  <cell>PLL loop filter range configuration register</cell>
 </row>
 <row>

@@ -1,5 +1,5 @@
 //////////////////////////////////////////////////////////////////////
-// Created by SmartDesign Thu Jul 18 09:27:50 2024
+// Created by SmartDesign Wed Dec  9 10:43:26 2026
 // Version: 2023.2 2023.2.0.10
 //////////////////////////////////////////////////////////////////////
 
@@ -16,7 +16,7 @@
 create_and_configure_core -core_vlnv {Actel:SgCore:FCCC:2.0.201} -component_name {FCCC_C0} -params {\
 "ADVANCED_TAB_CHANGED:false"  \
 "CLK0_IS_USED:false"  \
-"CLK0_PAD_IS_USED:true"  \
+"CLK0_PAD_IS_USED:false"  \
 "CLK1_IS_USED:false"  \
 "CLK1_PAD_IS_USED:false"  \
 "CLK2_IS_USED:false"  \
@@ -28,7 +28,7 @@ create_and_configure_core -core_vlnv {Actel:SgCore:FCCC:2.0.201} -component_name
 "GL0_BP_IN_0_SRC:IO_HARDWIRED_0"  \
 "GL0_BP_IN_1_FREQ:100"  \
 "GL0_BP_IN_1_SRC:IO_HARDWIRED_0"  \
-"GL0_FREQUENCY_LOCKED:false"  \
+"GL0_FREQUENCY_LOCKED:true"  \
 "GL0_IN_0_SRC:PLL"  \
 "GL0_IN_1_SRC:UNUSED"  \
 "GL0_IS_INVERTED:false"  \
@@ -46,8 +46,8 @@ create_and_configure_core -core_vlnv {Actel:SgCore:FCCC:2.0.201} -component_name
 "GL1_IN_0_SRC:PLL"  \
 "GL1_IN_1_SRC:UNUSED"  \
 "GL1_IS_INVERTED:false"  \
-"GL1_IS_USED:true"  \
-"GL1_OUT_0_FREQ:102"  \
+"GL1_IS_USED:false"  \
+"GL1_OUT_0_FREQ:100"  \
 "GL1_OUT_1_FREQ:50"  \
 "GL1_OUT_IS_GATED:false"  \
 "GL1_PLL_IN_0_PHASE:0"  \
@@ -94,7 +94,7 @@ create_and_configure_core -core_vlnv {Actel:SgCore:FCCC:2.0.201} -component_name
 "GPD3_SYNC_STYLE:G3STYLE_AND_NO_LOCK_RSTSYNC"  \
 "GPD_EXPOSE_RESETS:false"  \
 "GPD_SYNC_STYLE:G3STYLE_AND_LOCK_RSTSYNC"  \
-"INIT:0000007FB8000044D74000318C6307C1F18C61C00404040400301"  \
+"INIT:0000007FA8000044D74000318C6318C1F18C61E40404040400B00"  \
 "IO_HARDWIRED_0_IS_DIFF:false"  \
 "IO_HARDWIRED_1_IS_DIFF:false"  \
 "IO_HARDWIRED_2_IS_DIFF:false"  \
@@ -114,8 +114,8 @@ create_and_configure_core -core_vlnv {Actel:SgCore:FCCC:2.0.201} -component_name
 "PLL_EXPOSE_RESETS:false"  \
 "PLL_EXT_FB_GL:EXT_FB_GL0"  \
 "PLL_FB_SRC:CCC_INTERNAL"  \
-"PLL_IN_FREQ:51"  \
-"PLL_IN_SRC:IO_HARDWIRED_0"  \
+"PLL_IN_FREQ:8.5"  \
+"PLL_IN_SRC:OSC_XTAL"  \
 "PLL_IS_USED:true"  \
 "PLL_LOCK_IND:1024"  \
 "PLL_LOCK_WND:32000"  \
@@ -127,7 +127,7 @@ create_and_configure_core -core_vlnv {Actel:SgCore:FCCC:2.0.201} -component_name
 "RCOSC_1MHZ_IS_USED:false"  \
 "RCOSC_25_50MHZ_IS_USED:false"  \
 "VCOFREQUENCY:816.000"  \
-"XTLOSC_IS_USED:false"  \
+"XTLOSC_IS_USED:true"  \
 "Y0_IS_USED:false"  \
 "Y1_IS_USED:false"  \
 "Y2_IS_USED:false"  \
@@ -138,32 +138,28 @@ create_and_configure_core -core_vlnv {Actel:SgCore:FCCC:2.0.201} -component_name
 // FCCC_C0
 module FCCC_C0(
     // Inputs
-    CLK0_PAD,
+    XTLOSC,
     // Outputs
     GL0,
-    GL1,
     LOCK
 );
 
 //--------------------------------------------------------------------
 // Input
 //--------------------------------------------------------------------
-input  CLK0_PAD;
+input  XTLOSC;
 //--------------------------------------------------------------------
 // Output
 //--------------------------------------------------------------------
 output GL0;
-output GL1;
 output LOCK;
 //--------------------------------------------------------------------
 // Nets
 //--------------------------------------------------------------------
-wire   CLK0_PAD;
 wire   GL0_net_0;
-wire   GL1_net_0;
 wire   LOCK_net_0;
+wire   XTLOSC;
 wire   GL0_net_1;
-wire   GL1_net_1;
 wire   LOCK_net_1;
 //--------------------------------------------------------------------
 // TiedOff Nets
@@ -182,8 +178,6 @@ assign PWDATA_const_net_0 = 8'h00;
 //--------------------------------------------------------------------
 assign GL0_net_1  = GL0_net_0;
 assign GL0        = GL0_net_1;
-assign GL1_net_1  = GL1_net_0;
-assign GL1        = GL1_net_1;
 assign LOCK_net_1 = LOCK_net_0;
 assign LOCK       = LOCK_net_1;
 //--------------------------------------------------------------------
@@ -192,11 +186,10 @@ assign LOCK       = LOCK_net_1;
 //--------FCCC_C0_FCCC_C0_0_FCCC   -   Actel:SgCore:FCCC:2.0.201
 FCCC_C0_FCCC_C0_0_FCCC FCCC_C0_0(
         // Inputs
-        .CLK0_PAD ( CLK0_PAD ),
+        .XTLOSC ( XTLOSC ),
         // Outputs
-        .GL0      ( GL0_net_0 ),
-        .GL1      ( GL1_net_0 ),
-        .LOCK     ( LOCK_net_0 ) 
+        .GL0    ( GL0_net_0 ),
+        .LOCK   ( LOCK_net_0 ) 
         );
 
 

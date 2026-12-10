@@ -13,5 +13,5 @@ set_def {VCCI_2.5_VOLTR} {COM}
 set_def {VCCI_3.3_VOLTR} {COM}
 set_def USE_CONSTRAINTS_FLOW 1
 set_name FineSteeringMirror
-set_workdir {/home/summer/projects/CGraph/firmware/FineSteeringMirrorTq144/Libero/designer/FineSteeringMirror}
+set_workdir {/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/designer/FineSteeringMirror}
 set_design_state post_layout

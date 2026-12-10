@@ -47,13 +47,11 @@ set_iobank Bank4      \
     -fixed no         \
     -updateiostd yes
 
-#misod
 set_iobank Bank5      \
     -vcci 2.50        \
     -fixed no         \
     -updateiostd yes
 
-#misod
 set_iobank Bank6      \
     -vcci 2.50        \
     -fixed no         \
@@ -69,13 +67,16 @@ set_iobank Bank7      \
 # User Locked I/O settings
 # 
 
-# Clock
+#~ # Clock
 
-	set_io XO1	\
-		-iostd LVCMOS25	\
-		-pinname 44	\
-		-fixed yes	\
-		-DIRECTION INPUT
+	#~ set_io XO1	\
+		#~ -iostd LVCMOS25	\
+		#~ -pinname 44	\
+		#~ -fixed yes	\
+		#~ -DIRECTION INPUT
+
+	#~ set_io XTL	\
+		#~ -pinname 70	\
 
 # (P72-79 are Jtag)
 
@@ -402,13 +403,13 @@ set_iobank Bank7      \
 		-SCHMITT_TRIGGER	On\
 		-DIRECTION INPUT	
 
-	set_io MisoAdcD	\
-		-iostd LVCMOS25	\
-		-pinname 85	\
-		-fixed yes	\
-		-SCHMITT_TRIGGER On	\
-		-RES_PULL UP	\
-		-DIRECTION INPUT
+	#~ set_io MisoAdcD	\
+		#~ -iostd LVCMOS25	\
+		#~ -pinname 85	\
+		#~ -fixed yes	\
+		#~ -SCHMITT_TRIGGER On	\
+		#~ -RES_PULL UP	\
+		#~ -DIRECTION INPUT
 
 	set_io nDrdyAdcA	\
 		-iostd LVCMOS25	\
@@ -431,12 +432,12 @@ set_iobank Bank7      \
 		-SCHMITT_TRIGGER On	\
 		-DIRECTION INPUT
 
-	set_io nDrdyAdcD	\
-		-iostd LVCMOS25	\
-		-pinname 87	\
-		-fixed yes	\
-		-SCHMITT_TRIGGER On	\
-		-DIRECTION INPUT
+	#~ set_io nDrdyAdcD	\
+		#~ -iostd LVCMOS25	\
+		#~ -pinname 87	\
+		#~ -fixed yes	\
+		#~ -SCHMITT_TRIGGER On	\
+		#~ -DIRECTION INPUT
 
 	
 

@@ -1,8 +1,7 @@
 --! \brief Testbench for PeekRingBuffer.vhd
 --! Exercises basic write/peek/pop interactions, including boundary conditions at empty/full and wrap.
---! Also checks header/footer detection and payload length tracking.
---! No CRC structure yet, TBD when added.
---! No-write-when-disabled and reset-after-write behavior included.
+--! Also checks full-packet parsing: header/footer positions, PayloadType/PayloadLen/payload field latching,
+--! and CRC validation (PacketFound only for a packet whose CRC-32/BZIP2 over PayloadType..payload matches).
     
 library ieee;
 use ieee.std_logic_1164.all;
@@ -20,9 +19,9 @@ architecture sim of PeekRingBuffer_tb is
     constant CLK_PERIOD : time    := 10 ns;
     constant DEPTH      : natural := 2 ** PeekRamDepth;
 
-    -- Header / footer values from PeekRingBuffer, must change if PatternFinder changes
-    constant HDR : std_logic_vector(0 to 31) := x"1BADBABE";
-    constant FTR : std_logic_vector(0 to 31) := x"0A0FADED";
+    -- Header / footer byte sequences (in transmit order) from PeekRingBuffer's HeaderFinder / FooterFinder
+    constant HDR : std_logic_vector(0 to 31) := x"BEBAAD1B";
+    constant FTR : std_logic_vector(0 to 31) := x"EDAD0F0A";
 
     signal clk                         : std_logic;
     signal rst                         : std_logic;
@@ -30,10 +29,18 @@ architecture sim of PeekRingBuffer_tb is
     signal DataEndAddress              : std_logic_vector(PeekRamDepth - 1 downto 0);
     signal PeekAddress                 : std_logic_vector(PeekRamDepth - 1 downto 0) := (others => '0');
     signal PopAddress                  : std_logic_vector(PeekRamDepth - 1 downto 0) := (others => '0');
-    signal LastHeaderEnd               : std_logic_vector(PeekRamDepth - 1 downto 0);
-    signal LastFooterEnd               : std_logic_vector(PeekRamDepth - 1 downto 0);
-    signal PayloadLen                  : std_logic_vector(31 downto 0);
-    signal HeaderFooterPayloadLenMatches : std_logic;
+    signal HeaderFound                 : std_logic;
+    signal FooterFound                 : std_logic;
+    signal HeaderEndPos                : std_logic_vector(PeekRamDepth - 1 downto 0);
+    signal FooterEndPos                : std_logic_vector(PeekRamDepth - 1 downto 0);
+    signal PayloadType                 : std_logic_vector(15 downto 0);
+    signal PayloadLen                  : std_logic_vector(15 downto 0);
+    signal PayloadField0               : std_logic_vector(7 downto 0);
+    signal PayloadField1               : std_logic_vector(7 downto 0);
+    signal PayloadField2               : std_logic_vector(7 downto 0);
+    signal PacketCrc                   : std_logic_vector(31 downto 0);
+    signal CalcCrc                     : std_logic_vector(31 downto 0);
+    signal PacketFound                 : std_logic;
     signal ByteIn                      : std_logic_vector(7 downto 0) := (others => '0');
     signal ByteOut                     : std_logic_vector(7 downto 0);
     signal WriteReq                    : std_logic;
@@ -74,6 +81,48 @@ architecture sim of PeekRingBuffer_tb is
         pop_req_out <= '0';
     end procedure;
 
+    type byte_array is array (natural range <>) of std_logic_vector(7 downto 0);
+
+    -- CRC-32/BZIP2 (poly 04C11DB7, init FFFFFFFF, MSB first, final XOR FFFFFFFF), as CGraphPacket.hpp uses.
+    function crc32_bzip2(constant bytes : byte_array) return std_logic_vector is
+        variable c  : std_logic_vector(31 downto 0) := x"FFFFFFFF";
+        variable fb : std_logic;
+    begin
+        for b in bytes'range loop
+            for i in 7 downto 0 loop
+                fb := c(31) xor bytes(b)(i);
+                c := c(30 downto 0) & '0';
+                if fb = '1' then c := c xor x"04C11DB7"; end if;
+            end loop;
+        end loop;
+        return c xor x"FFFFFFFF";
+    end function;
+
+    -- Header, PayloadType (LE), PayloadLen (LE), payload, CRC (LE), footer: the CGraph packet layout.
+    procedure send_packet(
+        signal byte_in_out   : out std_logic_vector(7 downto 0);
+        signal write_req_out : out std_logic;
+        constant ptype       : std_logic_vector(15 downto 0);
+        constant payload     : byte_array;
+        constant crc_flip    : std_logic_vector(31 downto 0) := x"00000000"  -- non-zero corrupts the CRC
+    ) is
+        constant PL : natural := payload'length;
+        variable crcdata : byte_array(0 to 3 + PL);
+        variable crc : std_logic_vector(31 downto 0);
+    begin
+        crcdata(0) := ptype(7 downto 0);
+        crcdata(1) := ptype(15 downto 8);
+        crcdata(2) := std_logic_vector(to_unsigned(PL mod 256, 8));
+        crcdata(3) := std_logic_vector(to_unsigned(PL / 256, 8));
+        for i in 0 to PL - 1 loop crcdata(4 + i) := payload(payload'low + i); end loop;
+        crc := crc32_bzip2(crcdata) xor crc_flip;
+        for i in 0 to 3 loop write_strobe(byte_in_out, write_req_out, HDR(i * 8 to i * 8 + 7)); end loop;
+        for i in crcdata'range loop write_strobe(byte_in_out, write_req_out, crcdata(i)); end loop;
+        for i in 0 to 3 loop write_strobe(byte_in_out, write_req_out, crc(i * 8 + 7 downto i * 8)); end loop;
+        for i in 0 to 3 loop write_strobe(byte_in_out, write_req_out, FTR(i * 8 to i * 8 + 7)); end loop;
+        for i in 1 to 4 loop wait until falling_edge(clk); end loop;  -- let the validator finish
+    end procedure;
+
 begin
 
     clk_process : process
@@ -97,9 +146,9 @@ begin
         assert_equal(Empty, '1', "Empty when start and end both 0");
         assert_equal(DataStartAddress, std_logic_vector(to_unsigned(0, PeekRamDepth)), "DataStart 0 after reset");
         assert_equal(DataEndAddress, std_logic_vector(to_unsigned(0, PeekRamDepth)), "DataEnd 0 after reset");
-        assert_equal(LastHeaderEnd, std_logic_vector(to_unsigned(0, PeekRamDepth)), "LastHeaderEnd 0 after reset");
-        assert_equal(LastFooterEnd, std_logic_vector(to_unsigned(0, PeekRamDepth)), "LastFooterEnd 0 after reset");
-        assert_equal(PayloadLen, x"00000000", "PayloadLen 0 after reset");
+        assert_equal(HeaderEndPos, std_logic_vector(to_unsigned(0, PeekRamDepth)), "HeaderEndPos 0 after reset");
+        assert_equal(FooterEndPos, std_logic_vector(to_unsigned(0, PeekRamDepth)), "FooterEndPos 0 after reset");
+        assert_equal(PacketFound, '0', "PacketFound 0 after reset");
 
 
         set_test_name(test_name_display, "Write one byte, peek addr 0");
@@ -149,56 +198,50 @@ begin
         assert_equal(Count, std_logic_vector(to_unsigned(1, PeekRamDepth)), "Count is 1 when WriteAddress wraps at depth");
 
 
-        set_test_name(test_name_display, "WriteAddress wraps at depth");
+        set_test_name(test_name_display, "Write into a full buffer is dropped");
         reset_dut(clk, rst);
-        for i in 0 to DEPTH - 1 loop
+        for i in 0 to DEPTH - 1 loop -- one more than fits: the last write must not overwrite the oldest byte
             write_strobe(ByteIn, WriteReq, x"00");
         end loop;
-        -- wait until falling_edge(clk);
-        -- wait until falling_edge(clk);
-        -- wait until falling_edge(clk);
-        assert_equal(DataEndAddress, std_logic_vector(to_unsigned(0, PeekRamDepth)), "After DEPTH writes from 0, pointer wraps to 0");
-        assert_equal(Full, '0', "Not full when WriteAddress wraps at depth");
-        assert_equal(Empty, '1', "Empty when WriteAddress wraps at depth");
-        assert_equal(Count, std_logic_vector(to_unsigned(0, PeekRamDepth)), "Count is 0 when WriteAddress wraps at depth");
+        assert_equal(DataEndAddress, std_logic_vector(to_unsigned(DEPTH - 1, PeekRamDepth)), "Write pointer stays at DEPTH - 1 when full");
+        assert_equal(Full, '1', "Still full after a write into a full buffer");
+        assert_equal(Empty, '0', "Not empty after a write into a full buffer");
+        assert_equal(Count, std_logic_vector(to_unsigned(DEPTH - 1, PeekRamDepth)), "Count stays DEPTH - 1 when full");
 
 
-        set_test_name(test_name_display, "Header magic updates LastHeaderEnd");
+        set_test_name(test_name_display, "Valid packet: fields latched, CRC matches");
         reset_dut(clk, rst);
-        for i in 0 to 3 loop -- Write header x1BADBABE
-            PeekAddress <= std_logic_vector(to_unsigned(i, PeekRamDepth));
-            write_strobe(ByteIn, WriteReq, HDR(i * 8 to i * 8 + 7));
-            assert_equal(ByteOut, HDR(i * 8 to i * 8 + 7), "Peek sees written header byte at address " & to_string(i) & " as " & to_hstring(ByteOut) );
-        end loop;
-        assert_equal(LastHeaderEnd, std_logic_vector(to_unsigned(3, PeekRamDepth)), "Header end index is last header byte address (0..3)");
+        -- addresses: header 0..3, type 4..5, len 6..7, payload 8..10, CRC 11..14, footer 15..18
+        send_packet(ByteIn, WriteReq, x"1234", (x"A1", x"B2", x"C3"));
+        assert_equal(HeaderEndPos, std_logic_vector(to_unsigned(3, PeekRamDepth)), "HeaderEndPos is the last header byte (3)");
+        assert_equal(FooterEndPos, std_logic_vector(to_unsigned(18, PeekRamDepth)), "FooterEndPos is the last footer byte (18)");
+        assert_equal(PayloadType, x"1234", "PayloadType latched (little-endian)");
+        assert_equal(PayloadLen, x"0003", "PayloadLen latched (little-endian)");
+        assert_equal(PayloadField0, x"A1", "PayloadField0 latched");
+        assert_equal(PayloadField1, x"B2", "PayloadField1 latched");
+        assert_equal(PayloadField2, x"C3", "PayloadField2 latched");
+        assert_equal(CalcCrc, PacketCrc, "calculated CRC equals the received CRC");
+        assert_equal(PacketCrc, crc32_bzip2((x"34", x"12", x"03", x"00", x"A1", x"B2", x"C3")), "received CRC is CRC-32/BZIP2 of type..payload");
+        assert_equal(PacketFound, '1', "PacketFound for a valid packet");
 
 
-        set_test_name(test_name_display, "Footer magic updates LastFooterEnd");
-        -- reset_dut(clk, rst);
-        for i in 0 to 3 loop
-            PeekAddress <= std_logic_vector(to_unsigned(i + 4, PeekRamDepth));
-            write_strobe(ByteIn, WriteReq, FTR(i * 8 to i * 8 + 7));
-            assert_equal(ByteOut, FTR(i * 8 to i * 8 + 7), "Peek sees written footer byte at address " & to_string(i) & " as " & to_hstring(ByteOut) );
-        end loop;
-        wait until falling_edge(clk);
-        assert_equal(LastFooterEnd, std_logic_vector(to_unsigned(7, PeekRamDepth)), "Footer end index is last footer byte address (0..3)");
+        set_test_name(test_name_display, "Second valid packet, no reset, empty payload");
+        -- addresses: header 19..22, type 23..24, len 25..26, CRC 27..30, footer 31..34
+        send_packet(ByteIn, WriteReq, x"BEEF", (0 to -1 => x"00"));
+        assert_equal(HeaderEndPos, std_logic_vector(to_unsigned(22, PeekRamDepth)), "HeaderEndPos of second packet (22)");
+        assert_equal(FooterEndPos, std_logic_vector(to_unsigned(34, PeekRamDepth)), "FooterEndPos of second packet (34)");
+        assert_equal(PayloadType, x"BEEF", "PayloadType of second packet");
+        assert_equal(PayloadLen, x"0000", "PayloadLen of second packet");
+        assert_equal(CalcCrc, PacketCrc, "second packet: calculated CRC equals the received CRC");
+        assert_equal(PacketFound, '1', "PacketFound for the second valid packet");
 
 
-        -- set_test_name(test_name_display, "PayloadLen: 2-byte length after header");
-        -- reset_dut(clk, rst);
-        -- for i in 0 to 3 loop
-        --     write_strobe(ByteIn, WriteReq, HDR(i * 8 to i * 8 + 7));
-        -- end loop;
-        -- write_strobe(ByteIn, WriteReq, x"01");
-        -- write_strobe(ByteIn, WriteReq, x"02");
-        -- wait until falling_edge(clk);
-        -- assert_equal(LastHeaderEnd, std_logic_vector(to_unsigned(3, PeekRamDepth)), "Header end index is last header byte address (0..3)");
-        -- assert_equal(PayloadLen, x"BABE0102", "FieldLatcher after 2 length bytes (01 02)");
+        set_test_name(test_name_display, "Corrupt CRC: packet rejected");
+        reset_dut(clk, rst);
+        send_packet(ByteIn, WriteReq, x"0042", (x"01", x"02"), x"00010000");
+        assert_equal(PayloadType, x"0042", "PayloadType still latched for a corrupt packet");
+        assert_equal(PacketFound, '0', "no PacketFound when the CRC does not match");
 
-
-        -- -----
-        -- No CRC structure yet, TBD when added
-        -- -----
 
         finish;
     end process;
@@ -211,10 +254,18 @@ begin
             DataEndAddress              => DataEndAddress,
             PeekAddress                 => PeekAddress,
             PopAddress                  => PopAddress,
-            LastHeaderEnd               => LastHeaderEnd,
-            LastFooterEnd               => LastFooterEnd,
+            HeaderFound                 => HeaderFound,
+            FooterFound                 => FooterFound,
+            HeaderEndPos                => HeaderEndPos,
+            FooterEndPos                => FooterEndPos,
+            PayloadType                 => PayloadType,
             PayloadLen                  => PayloadLen,
-            HeaderFooterPayloadLenMatches => HeaderFooterPayloadLenMatches,
+            PayloadField0               => PayloadField0,
+            PayloadField1               => PayloadField1,
+            PayloadField2               => PayloadField2,
+            PacketCrc                   => PacketCrc,
+            CalcCrc                     => CalcCrc,
+            PacketFound                 => PacketFound,
             ByteIn                      => ByteIn,
             ByteOut                     => ByteOut,
             WriteReq                    => WriteReq,

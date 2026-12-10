@@ -8,7 +8,7 @@
 
 # Family: SmartFusion2 , Die: M2S010 , Package: 144 TQ , Speed grade: STD 
 
-# Date generated: Thu Dec  3 10:16:22 2026 
+# Date generated: Thu Dec 10 14:46:36 2026 
 
 
 #
@@ -30,6 +30,7 @@
 # I/O constraints
 #
 
+set_io XTL -DIRECTION INPUT -pinname 70
 
 #
 # Core cell constraints

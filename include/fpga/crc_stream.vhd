@@ -47,6 +47,7 @@ entity CrcStream is
 		--Globals
 		clk : in std_logic;
 		rst : in std_logic;
+		en : in std_logic := '1'; --absorb data on this clk edge; default keeps old behaviour
 		
 		data : in std_logic_vector(7 downto 0);
 		crc : out std_logic_vector(31 downto 0)
@@ -89,7 +90,9 @@ begin
 			
 			if ( (clk'event) and (clk = '1') ) then
 
-				CrcIn <= Crc_i;
+				if (en = '1') then
+					CrcIn <= Crc_i;
+				end if;
 			
 			end if;	
 			

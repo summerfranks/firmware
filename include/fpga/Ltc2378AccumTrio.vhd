@@ -30,6 +30,7 @@
 --------------------------------------------------------------------------------
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
+--~ use IEEE.STD_LOGIC_UNSIGNED.ALL;
 use IEEE.NUMERIC_STD.all;
 
 --Considering this as a 24-bit output A/D for rough compatibility with AD7760, we have 8 bits left for PPS timestamp.
@@ -58,17 +59,18 @@ entity Ltc2378AccumTrioPorts is
 		OverRangeA : out std_logic; --is the A/D saturated?
 		OverRangeB : out std_logic; --is the A/D saturated?
 		OverRangeC : out std_logic; --is the A/D saturated?
-	
+		
 		--Control signals
 		AdcPowerDown : in std_logic; --self-explanatory...
 		AdcClkDivider : in std_logic_vector(15 downto 0); --This knob controls the acquisition speed of the A/D.
 		SamplesToAverage : in std_logic_vector(15 downto 0); --Only supported on LTC2380-24 hardware! This also controls the acquisition speed of the A/D; each 4x averaging gives an extra bit of SNR or 6dB.
+		MaxAccums : in std_logic_vector(15 downto 0); --This alows us to determine if the final bit width fits in a 32b integer or a 40b integer 
 		ChopperEnable : in std_logic; --turns chopper on/off to reduce 1/f noise and offset!
-		ChopperMuxPos : out std_logic; --switches inputs when chopper on to reduce 1/f noise and offset!
-		ChopperMuxNeg : out std_logic; --switches inputs when chopper on to reduce 1/f noise and offset!
+		ChopperMuxRef : out std_logic; --switches inputs when chopper on to reduce 1/f noise and offset!
+		ChopperMuxAdc : out std_logic; --switches inputs when chopper on to reduce 1/f noise and offset!
 	
 		--Bus interface
-		ReadAdcSample : in std_logic;  --"inversion results in read on falling edge so next sample is always in register before we start reading. When fifo is emptied, the first sample will probably always be crap, we'll fix that when this works...	"
+		ReadAdcSample : in std_logic;		
 		AdcSampleToReadA : out std_logic_vector(47 downto 0);		
 		AdcSampleToReadB : out std_logic_vector(47 downto 0);		
 		AdcSampleToReadC : out std_logic_vector(47 downto 0);	
@@ -160,9 +162,18 @@ architecture Ltc2378AccumTrio of Ltc2378AccumTrioPorts is
 	--~ signal DataFromMisoA : signed(23 downto 0);
 	--~ signal DataFromMisoB : signed(23 downto 0);
 	--~ signal DataFromMisoC : signed(23 downto 0);
-	signal DataFromMisoA : std_logic_vector(23 downto 0);
-	signal DataFromMisoB : std_logic_vector(23 downto 0);
-	signal DataFromMisoC : std_logic_vector(23 downto 0);
+	signal DataFromMisoAQ0 : std_logic_vector(23 downto 0);
+	signal DataFromMisoBQ0 : std_logic_vector(23 downto 0);
+	signal DataFromMisoCQ0 : std_logic_vector(23 downto 0);
+	signal DataFromMisoAQ1 : std_logic_vector(23 downto 0);
+	signal DataFromMisoBQ1 : std_logic_vector(23 downto 0);
+	signal DataFromMisoCQ1 : std_logic_vector(23 downto 0);
+	signal DataFromMisoAQ2 : std_logic_vector(23 downto 0);
+	signal DataFromMisoBQ2 : std_logic_vector(23 downto 0);
+	signal DataFromMisoCQ2 : std_logic_vector(23 downto 0);
+	signal DataFromMisoAQ3 : std_logic_vector(23 downto 0);
+	signal DataFromMisoBQ3 : std_logic_vector(23 downto 0);
+	signal DataFromMisoCQ3 : std_logic_vector(23 downto 0);
 	signal SpiRst : std_logic; --kicks off / inhibits transfer of a sample out of the A/D
 	signal SpiRst_i : std_logic; --delayed version to give a/d time to drive miso
 	signal SpiXferComplete : std_logic;
@@ -177,22 +188,26 @@ architecture Ltc2378AccumTrio of Ltc2378AccumTrioPorts is
 	--~ signal TrigNextState : TrigStates;
 	--~ signal TrigCurrentState : TrigStates;
 	
-	signal AdcSampleA : std_logic_vector(23 downto 0);
-	signal AdcSampleB : std_logic_vector(23 downto 0);
-	signal AdcSampleC : std_logic_vector(23 downto 0);
+	signal AdcSampleA : signed(47 downto 0);
+	signal AdcSampleB : signed(47 downto 0);
+	signal AdcSampleC : signed(47 downto 0);
 	signal SampleLatched : std_logic;
 	
 	signal SamplesAveraged : std_logic_vector(15 downto 0);
 	signal SamplesThisSecond : std_logic_vector(31 downto 0);
 	
 	signal LastReadRequest : std_logic;
+	--~ signal LastSpiRst : std_logic;
 
-	signal ChopperPolarity : std_logic := '0';
+	signal ChopperTriorant : unsigned(1 downto 0);
+	
+	signal AdcSampleNumAccums_i : unsigned(15 downto 0);	
+	signal AccumsNotSaturated : std_logic;
 	
 begin
 
 	TP1 <= SpiRst;
-	TP2 <= Sck_i;
+	TP2 <= SpiXferComplete;
 	TP3 <= SampleLatched;
 	TP4 <= TriggeredSampleClk;
 
@@ -220,7 +235,7 @@ begin
 	OverRangeA <= '1' when ( (AdcSampleA(23 downto 0) = "011111111111111111111111") or (AdcSampleA(23 downto 0) = "100000000000000000000000") ) else '0'; --This is either +/- VRef...
 	OverRangeB <= '1' when ( (AdcSampleB(23 downto 0) = "011111111111111111111111") or (AdcSampleB(23 downto 0) = "100000000000000000000000") ) else '0'; --This is either +/- VRef...
 	OverRangeC <= '1' when ( (AdcSampleC(23 downto 0) = "011111111111111111111111") or (AdcSampleC(23 downto 0) = "100000000000000000000000") ) else '0'; --This is either +/- VRef...
-
+	
 	Sck <= Sck_i;
 	
 	--ltc23xx miso transitions on falling edge of sck. First rising edge is msb; if falling edge before, falling ignored (sck idles low).
@@ -228,9 +243,10 @@ begin
 	generic map (
 		--~ CLOCK_DIVIDER => 0, --supposed to work at 100MHz; ...datasheet suggests >64...
 		--~ CLOCK_DIVIDER => 1, --supposed to work at 100MHz; ...datasheet suggests >64...
-		CLOCK_DIVIDER => 32, --1.5MHz
+		--~ CLOCK_DIVIDER => 256, --200kHz
+		--~ CLOCK_DIVIDER => 32, --1.5MHz
 		--~ CLOCK_DIVIDER => 10, --10MHz
-		--~ CLOCK_DIVIDER => 4, --36MHz
+		CLOCK_DIVIDER => 8, --12MHz
 		--~ CLOCK_DIVIDER => MASTER_CLOCK_FREQHZ / 10000,
 		BYTE_WIDTH => 3, --Ltc2378AccumTrio samples are 18 bits wide; will be left-just to 24bit.
 		CPOL => '0'--,
@@ -249,24 +265,28 @@ begin
 		DataToMosiA => x"000000",
 		DataToMosiB => x"000000",
 		DataToMosiC => x"000000",
-		DataFromMisoA => DataFromMisoA,
-		DataFromMisoB => DataFromMisoB,
-		DataFromMisoC => DataFromMisoC,
+		DataFromMisoA => DataFromMisoAQ3,
+		DataFromMisoB => DataFromMisoBQ3,
+		DataFromMisoC => DataFromMisoCQ3,
 		XferComplete => SpiXferComplete--,
 	);
 	
-	SpiEnableDelayOneShot : OneShotPorts
-	generic map (
-		CLOCK_FREQHZ => 100000000,
-		DELAY_SECONDS => 0.00000003,
-		SHOT_RST_STATE => '1',
-		SHOT_PRETRIGGER_STATE => '1'
-	)
-	port map (		
-		clk => clk,
-		rst => SpiRst,
-		shot => SpiRst_i--,
-	);
+	--Bus enable time is 16nsec from datasheet (LTC2380-24)
+	--However, at 102MHz/8 = 12MHz, sck period is 78nsec, so this is super likely to be superfluous, and is shown to cause serious instability (race condition) in the reset/xfer complete logic...
+	--~ SpiEnableDelayOneShot : OneShotPorts
+	--~ generic map (
+		--~ CLOCK_FREQHZ => 100000000,
+		--~ DELAY_SECONDS => 0.00000003,
+		--~ SHOT_RST_STATE => '1',
+		--~ SHOT_PRETRIGGER_STATE => '1'
+	--~ )
+	--~ port map (		
+		--~ clk => clk,
+		--~ rst => SpiRst,
+		--~ shot => SpiRst_i--,
+	--~ );
+	
+	SpiRst_i <= SpiRst;
 	
 	nCsA <= SpiRst; --these concepts are synchronous in this design
 	nCsB <= SpiRst; --these concepts are synchronous in this design
@@ -286,35 +306,56 @@ begin
 			LastSpiXferComplete <= '0';
 			SamplesAveraged <= x"0000";
 			SamplesThisSecond <= x"00000000";
-			ChopperPolarity <= '0';
-			ChopperMuxPos <= '0';
-			ChopperMuxNeg <= '0';		
+			ChopperMuxRef <= '0';
+			ChopperMuxAdc <= '0';		
+			ChopperTriorant <= "00";
 			LastReadRequest <= '0';			
+			AdcSampleNumAccums <= (others => '0');
+			AdcSampleNumAccums_i <= x"0000";
+			DataFromMisoAQ0 <= (others => '0');
+			DataFromMisoBQ0 <= (others => '0');
+			DataFromMisoCQ0 <= (others => '0');
+			DataFromMisoAQ1 <= (others => '0');
+			DataFromMisoBQ1 <= (others => '0');
+			DataFromMisoCQ1 <= (others => '0');
+			DataFromMisoAQ2 <= (others => '0');
+			DataFromMisoBQ2 <= (others => '0');
+			DataFromMisoCQ2 <= (others => '0');
+			AdcSampleA <= to_signed(0, 48);
+			AdcSampleB <= to_signed(0, 48);
+			AdcSampleC <= to_signed(0, 48);
+			AdcSampleToReadA <= std_logic_vector(to_signed(0, 48));
+			AdcSampleToReadB <= std_logic_vector(to_signed(0, 48));
+			AdcSampleToReadC <= std_logic_vector(to_signed(0, 48));
+			AccumsNotSaturated <= '0';
 			
 		else
 			
 			if ( (clk'event) and (clk = '1') ) then
 			
-				--Follow Drdy
-				--~ if (nDrdy /= LastnDrdy) then
-					--~ LastnDrdy <= nDrdy;
-					--~ if (nDrdy = DataReady) then
-					
+				--Make this single clock and non-contingent so propigation delays don't completely trash our accumulate logic
+				if (AdcSampleNumAccums_i < unsigned(MaxAccums)) then AccumsNotSaturated <= '1'; else AccumsNotSaturated <= '0'; end if;
+			
+				---New sample @ A/D?	
 				if ((nDrdyA = DataReady) and (nDrdyB = DataReady) and (nDrdyC = DataReady) and (LastnDrdy = NoDataReady)) then
 				
 					LastnDrdy <= DataReady;
 					
-					--Here we go...
-					
 					--Switch the mux right at start of acquisition (aka right after a conversion is finished) to maximize settling time:
 					if (ChopperEnable = '1') then
 
-						ChopperMuxPos <= ChopperPolarity;
-						ChopperMuxNeg <= ChopperPolarity;
+						ChopperMuxRef <= ChopperTriorant(0);
+						ChopperMuxAdc <= ChopperTriorant(1);
+						
+					else
+					
+						ChopperMuxRef <= '0';
+						ChopperMuxAdc <= '0';
 						
 					end if;
 					
-					--~ if (SamplesAveraged >= SamplesToAverage) then
+					--LTC2380 Only! SamplesToAverage should be 1 otherwise...
+					--Have we averaged enough samples to read the A/D yet?
 					--~ if ( (SamplesAveraged >= SamplesToAverage) or ((PPSTrigger = '1') and (PPSCount > std_logic_vector(to_unsigned(100663196, 32)))) ) then
 					if (unsigned(SamplesAveraged) >= unsigned(SamplesToAverage)) then
 					
@@ -332,7 +373,7 @@ begin
 						
 					else
 					
-						SamplesAveraged <= std_logic_vector(unsigned(SamplesAveraged) + x"0001");
+						SamplesAveraged <= std_logic_vector(unsigned(SamplesAveraged) + to_unsigned(1, 16));
 					
 					end if;
 					
@@ -351,46 +392,66 @@ begin
 
 							if (SpiXferComplete = '1') then
 						
-								if (ChopperEnable = '0') then
-								
-									--grab sample
-									AdcSampleA(23 downto 0) <= DataFromMisoA;
-									AdcSampleB(23 downto 0) <= DataFromMisoB;
-									AdcSampleC(23 downto 0) <= DataFromMisoC;
-									--~ AdcSampleA <= std_logic_vector(to_signed(0, 48) + signed(DataFromMisoA));
-									--~ AdcSampleB <= std_logic_vector(to_signed(0, 48) + signed(DataFromMisoB));
-									--~ AdcSampleC <= std_logic_vector(to_signed(0, 48) + signed(DataFromMisoC));
-									
-									
-									SampleLatched <= '1';
-									
-								else
-								
-									ChopperPolarity <= not(ChopperPolarity);
-									
-									if (ChopperPolarity = '0') then
-									
-										--just grab sample
-										AdcSampleA(23 downto 0) <= DataFromMisoA;
-										AdcSampleB(23 downto 0) <= DataFromMisoB;
-										AdcSampleC(23 downto 0) <= DataFromMisoC;
-										
-									else
-									
-										--do the difference!
-										AdcSampleA(23 downto 0) <= std_logic_vector(signed(AdcSampleA(23 downto 0)) - signed(DataFromMisoA));								
-										AdcSampleB(23 downto 0) <= std_logic_vector(signed(AdcSampleB(23 downto 0)) - signed(DataFromMisoB));								
-										AdcSampleC(23 downto 0) <= std_logic_vector(signed(AdcSampleC(23 downto 0)) - signed(DataFromMisoC));								
-										SampleLatched <= '1';
-										
-									end if;
-									
-								end if;
-								
+								SampleLatched <= '1';
+																
 								SamplesThisSecond <= std_logic_vector(unsigned(SamplesThisSecond) + x"00000001");
 								
 								--turn off spi master bus
 								SpiRst <= '1';
+								
+								if (ChopperEnable = '0') then
+								
+									--~ if (AdcSampleNumAccums_i < unsigned(MaxAccums)) then
+									if (AccumsNotSaturated = '1') then
+									
+										AdcSampleNumAccums_i <= AdcSampleNumAccums_i + x"0001";
+									
+										AdcSampleA <= AdcSampleA + signed(DataFromMisoAQ3);
+										AdcSampleB <= AdcSampleB + signed(DataFromMisoBQ3);
+										AdcSampleC <= AdcSampleC + signed(DataFromMisoCQ3);
+								
+									end if;
+									
+								else
+								
+									ChopperTriorant <= ChopperTriorant + "01";
+									
+									case ChopperTriorant is
+
+										when "00" =>	
+
+											DataFromMisoAQ0 <= DataFromMisoAQ3;
+											DataFromMisoBQ0 <= DataFromMisoBQ3;
+											DataFromMisoCQ0 <= DataFromMisoCQ3;
+											
+										when "01" =>	
+
+											DataFromMisoAQ1 <= DataFromMisoAQ3;
+											DataFromMisoBQ1 <= DataFromMisoBQ3;
+											DataFromMisoCQ1 <= DataFromMisoCQ3;
+											
+										when "10" =>	
+
+											DataFromMisoAQ2 <= DataFromMisoAQ3;
+											DataFromMisoBQ2 <= DataFromMisoBQ3;
+											DataFromMisoCQ2 <= DataFromMisoCQ3;
+											
+										when "11" =>	
+										
+											--~ if (AdcSampleNumAccums_i < unsigned(MaxAccums)) then
+											if (AccumsNotSaturated = '1') then
+									
+												AdcSampleNumAccums_i <= AdcSampleNumAccums_i + x"0004";
+										
+												AdcSampleA <= AdcSampleA + signed(DataFromMisoAQ0) - signed(DataFromMisoAQ1) - signed(DataFromMisoAQ2) + signed(DataFromMisoAQ3);
+												AdcSampleB <= AdcSampleB + signed(DataFromMisoBQ0) - signed(DataFromMisoBQ1) - signed(DataFromMisoBQ2) + signed(DataFromMisoBQ3);
+												AdcSampleC <= AdcSampleC + signed(DataFromMisoCQ0) - signed(DataFromMisoCQ1) - signed(DataFromMisoCQ2) + signed(DataFromMisoCQ3);
+												
+											end if;
+								
+									end case;
+									
+								end if;
 								
 							end if;
 							
@@ -402,16 +463,26 @@ begin
 								
 								if (ReadAdcSample = '1') then
 								
-									--We're not actually accumulating just yet...
-									AdcSampleToReadA <= std_logic_vector(to_signed(0, 48) + signed(AdcSampleA));
-									AdcSampleToReadB <= std_logic_vector(to_signed(0, 48) + signed(AdcSampleB));
-									AdcSampleToReadC <= std_logic_vector(to_signed(0, 48) + signed(AdcSampleC));
-									AdcSampleNumAccums <= x"0001";
-
+									--Latch the old data for the next read...we can't do this regularly when we get samples, cause the damn uC reads it a byte at a time and it's very non-atomic that way and conssitently corrupted...
+									AdcSampleNumAccums <= std_logic_vector(AdcSampleNumAccums_i);
+									AdcSampleToReadA <= std_logic_vector(AdcSampleA);
+									AdcSampleToReadB <= std_logic_vector(AdcSampleB);
+									AdcSampleToReadC <= std_logic_vector(AdcSampleC);
+									
+								end if;
+								
+								if (ReadAdcSample = '0') then
+								
+									AccumsNotSaturated <= '1'; --so a sample landing right after a read isn't dropped
+									AdcSampleNumAccums_i <= x"0000";									
+									AdcSampleA <= to_signed(0, 48);
+									AdcSampleB <= to_signed(0, 48);
+									AdcSampleC <= to_signed(0, 48);
+								
 								end if;					
 
 							end if;
-						
+
 						end if;		
 						
 					end if;

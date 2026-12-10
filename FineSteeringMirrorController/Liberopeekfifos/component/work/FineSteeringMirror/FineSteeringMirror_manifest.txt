@@ -1,6 +1,6 @@
 Microchip Technology Inc. - Microchip Libero Software Release v2023.2 SP1 (Version 2023.2.0.10)
 
-Date      :  Thu Dec  3 10:08:44 2026
+Date      :  Wed Dec  9 11:22:06 2026
 Project   :  /home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos
 Component :  FineSteeringMirror
 Family    :  SmartFusion2
@@ -8,4 +8,7 @@ Family    :  SmartFusion2
 
 HDL source files for all Synthesis and Simulation tools:
     /home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/work/FineSteeringMirror/FineSteeringMirror.v
+
+Stimulus files for all Simulation tools:
+    /home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/work/FineSteeringMirror/subsystem.bfm
 

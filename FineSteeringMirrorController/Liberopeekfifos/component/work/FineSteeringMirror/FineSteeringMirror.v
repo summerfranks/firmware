@@ -1,5 +1,5 @@
 //////////////////////////////////////////////////////////////////////
-// Created by SmartDesign Thu Dec  3 10:08:43 2026
+// Created by SmartDesign Wed Dec  9 11:22:06 2026
 // Version: 2023.2 2023.2.0.10
 //////////////////////////////////////////////////////////////////////
 
@@ -12,8 +12,6 @@ module FineSteeringMirror(
     Fault1V,
     Fault2VA,
     Fault2VD,
-    Fault3VA,
-    Fault3VD,
     Fault43V,
     Fault5V,
     FaultHV,
@@ -30,7 +28,7 @@ module FineSteeringMirror(
     Rx1,
     Rx2,
     Rx3,
-    XO1,
+    XTL,
     nDrdyAdcA,
     nDrdyAdcB,
     nDrdyAdcC,
@@ -104,8 +102,6 @@ input  DEVRST_N;
 input  Fault1V;
 input  Fault2VA;
 input  Fault2VD;
-input  Fault3VA;
-input  Fault3VD;
 input  Fault43V;
 input  Fault5V;
 input  FaultHV;
@@ -122,7 +118,7 @@ input  Rx0;
 input  Rx1;
 input  Rx2;
 input  Rx3;
-input  XO1;
+input  XTL;
 input  nDrdyAdcA;
 input  nDrdyAdcB;
 input  nDrdyAdcC;
@@ -200,19 +196,17 @@ wire          DEVRST_N;
 wire          Fault1V;
 wire          Fault2VA;
 wire          Fault2VD;
-wire          Fault3VA;
-wire          Fault3VD;
 wire          Fault5V;
 wire          Fault43V;
 wire          FaultHV;
 wire          FaultNegV;
-wire          FCCC_C0_0_GL0;
-wire          FCCC_C0_0_GL1;
 wire   [10:0] FineSteeringMirror_sb_0_AMBA_SLAVE_0_PADDRS10to0;
 wire          FineSteeringMirror_sb_0_AMBA_SLAVE_0_PENABLES;
 wire          FineSteeringMirror_sb_0_AMBA_SLAVE_0_PSELS0;
 wire   [31:0] FineSteeringMirror_sb_0_AMBA_SLAVE_0_PWDATAS;
 wire          FineSteeringMirror_sb_0_AMBA_SLAVE_0_PWRITES;
+wire          FineSteeringMirror_sb_0_FIC_0_CLK;
+wire          FineSteeringMirror_sb_0_FIC_0_LOCK;
 wire          GlobalFaultInhibit_net_0;
 wire          HVEn1_net_0;
 wire          HVEn2_net_0;
@@ -287,7 +281,7 @@ wire          Tx1_net_0;
 wire          Tx2_net_0;
 wire          Tx3_net_0;
 wire          Ux1SelJmp;
-wire          XO1;
+wire          XTL;
 wire          Oe0_net_1;
 wire          Oe1_net_1;
 wire          Oe2_net_1;
@@ -420,44 +414,35 @@ assign FineSteeringMirror_sb_0_AMBA_SLAVE_0_PADDRS10to0 = AMBA_SLAVE_0_PADDRS_ne
 //--------------------------------------------------------------------
 // Component instances
 //--------------------------------------------------------------------
-//--------FCCC_C0
-FCCC_C0 FCCC_C0_0(
-        // Inputs
-        .CLK0_PAD ( XO1 ),
-        // Outputs
-        .GL0      ( FCCC_C0_0_GL0 ),
-        .GL1      ( FCCC_C0_0_GL1 ),
-        .LOCK     (  ) 
-        );
-
 //--------FineSteeringMirror_sb
 FineSteeringMirror_sb FineSteeringMirror_sb_0(
         // Inputs
         .FAB_RESET_N            ( VCC_net ),
+        .XTL                    ( XTL ),
+        .AMBA_SLAVE_0_PRDATAS0  ( Main_0_RamBusDataOut ),
         .AMBA_SLAVE_0_PREADYS0  ( Main_0_RamBusAck ),
         .AMBA_SLAVE_0_PSLVERRS0 ( GND_net ),
         .DEVRST_N               ( DEVRST_N ),
-        .CLK0                   ( FCCC_C0_0_GL0 ),
         .MMUART_0_RXD_F2M       ( VCC_net ),
-        .AMBA_SLAVE_0_PRDATAS0  ( Main_0_RamBusDataOut ),
         // Outputs
         .POWER_ON_RESET_N       (  ),
         .INIT_DONE              (  ),
+        .AMBA_SLAVE_0_PADDRS    ( AMBA_SLAVE_0_PADDRS_net_0 ),
         .AMBA_SLAVE_0_PSELS0    ( FineSteeringMirror_sb_0_AMBA_SLAVE_0_PSELS0 ),
         .AMBA_SLAVE_0_PENABLES  ( FineSteeringMirror_sb_0_AMBA_SLAVE_0_PENABLES ),
         .AMBA_SLAVE_0_PWRITES   ( FineSteeringMirror_sb_0_AMBA_SLAVE_0_PWRITES ),
-        .FIC_0_CLK              (  ),
-        .FIC_0_LOCK             (  ),
+        .AMBA_SLAVE_0_PWDATAS   ( FineSteeringMirror_sb_0_AMBA_SLAVE_0_PWDATAS ),
+        .FIC_0_CLK              ( FineSteeringMirror_sb_0_FIC_0_CLK ),
+        .FIC_0_LOCK             ( FineSteeringMirror_sb_0_FIC_0_LOCK ),
         .MSS_READY              (  ),
-        .MMUART_0_TXD_M2F       (  ),
-        .AMBA_SLAVE_0_PADDRS    ( AMBA_SLAVE_0_PADDRS_net_0 ),
-        .AMBA_SLAVE_0_PWDATAS   ( FineSteeringMirror_sb_0_AMBA_SLAVE_0_PWDATAS ) 
+        .MMUART_0_TXD_M2F       (  ) 
         );
 
 //--------Main
 Main Main_0(
         // Inputs
-        .clk                ( FCCC_C0_0_GL1 ),
+        .clk                ( FineSteeringMirror_sb_0_FIC_0_CLK ),
+        .ext_rst            ( FineSteeringMirror_sb_0_FIC_0_LOCK ),
         .nHVFaultA          ( nHVFaultA ),
         .nHVFaultB          ( nHVFaultB ),
         .nHVFaultC          ( nHVFaultC ),

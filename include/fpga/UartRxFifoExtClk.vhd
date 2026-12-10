@@ -50,6 +50,7 @@ entity UartRxFifoExtClk is
 		
 		--debug
 		RxComplete : out std_logic;
+		RxByte : out std_logic_vector(7 downto 0);
 		
 		--Read from fifo:
 		ReadFifo	: in std_logic;
@@ -125,6 +126,8 @@ begin
 	
 	--~ Dbg1 <= RxComplete_i;
 	Dbg1 <= WriteFifo_i;	
+	
+	RxByte <= RxData;
 	
 	ReadFifo_i <= ReadFifo;
 	

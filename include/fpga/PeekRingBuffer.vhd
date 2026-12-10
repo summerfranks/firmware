@@ -137,6 +137,7 @@ architecture PeekRingBufferImplemenatation of PeekRingBuffer is
 		--Globals
 		clk : in std_logic;
 		rst : in std_logic;
+		en : in std_logic := '1'; --absorb data on this clk edge; default keeps old behaviour
 		
 		data : in std_logic_vector(7 downto 0);
 		crc : out std_logic_vector(31 downto 0)
@@ -198,7 +199,6 @@ architecture PeekRingBufferImplemenatation of PeekRingBuffer is
 	signal LatchPayloadField15 : std_logic;
 	signal LatchCrc : std_logic;	
 	signal CrcRst : std_logic;
-	signal CrcClk : std_logic;
 	signal ValidatorRst : std_logic;
 	
   begin
@@ -318,8 +318,9 @@ architecture PeekRingBufferImplemenatation of PeekRingBuffer is
 	Crcer : CrcStream
 	port map
 	(
-		clk => CrcClk,
+		clk => clk,
 		rst => CrcRst,
+		en => WriteAccepted, --sampled only on clk edges, so compare glitches in WriteAccepted cannot clock the CRC
 		data => ByteIn,
 		crc => CalcCrc_i--,
 	);
@@ -340,7 +341,6 @@ architecture PeekRingBufferImplemenatation of PeekRingBuffer is
 	);
 
 	--~ PopAccepted <= PopReq and not LastPopReq;
-	CrcClk <= not(WriteAccepted);
 	PopInvalidatesParser <= '1' when PopAccepted = '1' and (unsigned(PopAddress) - unsigned(DataStartAddress_i) > (unsigned(HeaderEndPos) - to_unsigned(3, PeekRamDepth)) - unsigned(DataStartAddress_i)) else '0';
 	Full_i <= '1' when unsigned(WriteAddress) + 1 = unsigned(DataStartAddress_i) else '0';
 	-- A full buffer can accept a write only if this pop actually frees space.

@@ -71,6 +71,7 @@ architecture implementation of CrcFifo is
 		--Globals
 		clk : in std_logic;
 		rst : in std_logic;
+		en : in std_logic := '1'; --absorb data on this clk edge; default keeps old behaviour
 		
 		data : in std_logic_vector(7 downto 0);
 		crc : out std_logic_vector(31 downto 0)
@@ -110,7 +111,7 @@ begin
 		
 			LastStartCrc <= '0';
 			CrcComplete_i <= '1';
-			FifoPeekAddr_i <= FifoStartAddr;
+			FifoPeekAddr_i <= (others => '0'); --constant reset value; reloaded from FifoStartAddr on every StartCrc rising edge
 			Crc <= (others => '0');
 					
 		else

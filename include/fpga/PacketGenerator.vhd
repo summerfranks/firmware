@@ -75,6 +75,7 @@ architecture PacketGeneratorImplemenatation of PacketGenerator is
 	signal WriteTxd_i : std_logic;	
 	signal TxdByte_i : std_logic_vector(7 downto 0);
 	signal CrcRst : std_logic;	
+	signal CrcEn : std_logic;
 	signal CalcCrc_i : std_logic_vector(31 downto 0);
 	signal CalcCrc : std_logic_vector(31 downto 0);
 	
@@ -84,6 +85,7 @@ architecture PacketGeneratorImplemenatation of PacketGenerator is
 		--Globals
 		clk : in std_logic;
 		rst : in std_logic;
+		en : in std_logic := '1'; --absorb data on this clk edge; default keeps old behaviour
 		
 		data : in std_logic_vector(7 downto 0);
 		crc : out std_logic_vector(31 downto 0)
@@ -92,11 +94,18 @@ architecture PacketGeneratorImplemenatation of PacketGenerator is
 
   begin
   
+	-- WriteTxd_i rises on exactly the clk edges where Done = '0' and WriteTxd_i = '0'; on those edges absorb
+	-- the byte currently on TxdByte_i (the one being replaced). Edges where this fires while CrcRst holds the
+	-- CRC in reset (before BytePos 5, after the CRC byte) are ignored. Net span: PayloadType..end of payload,
+	-- matching CRC32BZIP2 in CGraphPacket.hpp. (Previously clocked by WriteTxd_i, which raced TxdByte_i.)
+	CrcEn <= '1' when ( (Done = '0') and (WriteTxd_i = '0') ) else '0';
+
 	Crcer : CrcStream
 	port map
 	(
-		clk => WriteTxd_i,
+		clk => clk,
 		rst => CrcRst,
+		en => CrcEn,
 		data => TxdByte_i,
 		crc => CalcCrc_i--,
 	);

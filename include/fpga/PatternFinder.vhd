@@ -87,6 +87,10 @@ architecture PatternFinderImplemenatation of PatternFinder is
 				
 					if (ByteIn = Byte3) then Found <= '1'; else Found <= '0'; end if; BytePos <= "00";
 
+				when others => --only reachable in simulation (U, X, ...); synthesis sees all four 0/1 cases above
+
+					BytePos <= "00"; Found <= '0';
+
 			end case;
 			
 		end if;

@@ -15,6 +15,7 @@ entity Main is
 port (
 
     clk : in  std_logic;
+	ext_rst : in  std_logic;
 	
 	--ClkDac
 	
@@ -209,7 +210,35 @@ architecture architecture_Main of Main is
 						);
 						end component;
 						
+						component ClockDivider2XPorts is
+						generic (
+							CLOCK_DIVIDER : natural := 10;
+							DIVOUT_RST_STATE : std_logic := '0'--;
+						);
+						port (
+						
+							clk : in std_logic;
+							rst : in std_logic;
+							div : out std_logic
+						);
+						end component;
+						
 						component VariableClockDividerPorts is
+						generic (
+							WIDTH_BITS : natural := 8;
+							DIVOUT_RST_STATE : std_logic := '0'--;
+						);
+						port 
+						(						
+							clki : in std_logic;
+							rst : in std_logic;
+							rst_count : in std_logic_vector(WIDTH_BITS - 1 downto 0);
+							terminal_count : in std_logic_vector(WIDTH_BITS - 1 downto 0);
+							clko : out std_logic
+						);
+						end component;
+						
+						component VariableClockDivider2XPorts is
 						generic (
 							WIDTH_BITS : natural := 8;
 							DIVOUT_RST_STATE : std_logic := '0'--;
@@ -409,6 +438,7 @@ architecture architecture_Main of Main is
 							Rxd : in std_logic; 
 							Dbg1 : out std_logic; 
 							RxComplete : out std_logic;
+							RxByte : out std_logic_vector(7 downto 0);
 							--Read from fifo:
 							ReadFifo	: in std_logic;
 							FifoReadAck : out std_logic;
@@ -951,7 +981,7 @@ architecture architecture_Main of Main is
 						);
 						end component;
 						
-						component Ltc2378AccumQuadPorts is
+						component Ltc2378AccumTrioPorts is
 						port (
 						
 							--Globals
@@ -963,21 +993,17 @@ architecture architecture_Main of Main is
 							nDrdyA : in std_logic; --Falling edge indicates a new sample is ready, should be approx 1usec after trigger goes high (1MHz)
 							nDrdyB : in std_logic; --Falling edge indicates a new sample is ready, should be approx 1usec after trigger goes high (1MHz)
 							nDrdyC : in std_logic; --Falling edge indicates a new sample is ready, should be approx 1usec after trigger goes high (1MHz)
-							nDrdyD : in std_logic; --Falling edge indicates a new sample is ready, should be approx 1usec after trigger goes high (1MHz)
 							nCsA : out std_logic; -- 18th bit (msb) of data valid on falling edge.
 							nCsB : out std_logic; -- 18th bit (msb) of data valid on falling edge.
 							nCsC : out std_logic; -- 18th bit (msb) of data valid on falling edge.
-							nCsD : out std_logic; -- 18th bit (msb) of data valid on falling edge.
 							Sck : out std_logic; --can run up to ~100MHz (">40MHz??); idle in low state
 							MisoA : in  std_logic; --valid 16nsec after nCs low; shifts on rising edge of sck, sample when sck low.		
 							MisoB : in  std_logic; --valid 16nsec after nCs low; shifts on rising edge of sck, sample when sck low.		
 							MisoC : in  std_logic; --valid 16nsec after nCs low; shifts on rising edge of sck, sample when sck low.		
-							MisoD : in  std_logic; --valid 16nsec after nCs low; shifts on rising edge of sck, sample when sck low.		
 							OverRangeA : out std_logic; --is the A/D saturated?
 							OverRangeB : out std_logic; --is the A/D saturated?
 							OverRangeC : out std_logic; --is the A/D saturated?
-							OverRangeD : out std_logic; --is the A/D saturated?
-						
+							
 							--Control signals
 							AdcPowerDown : in std_logic; --self-explanatory...
 							AdcClkDivider : in std_logic_vector(15 downto 0); --This knob controls the acquisition speed of the A/D.
@@ -992,7 +1018,6 @@ architecture architecture_Main of Main is
 							AdcSampleToReadA : out std_logic_vector(47 downto 0);		
 							AdcSampleToReadB : out std_logic_vector(47 downto 0);		
 							AdcSampleToReadC : out std_logic_vector(47 downto 0);	
-							AdcSampleToReadD : out std_logic_vector(47 downto 0);	
 							AdcSampleNumAccums : out std_logic_vector(15 downto 0);
 							
 							--Debug
@@ -1433,6 +1458,9 @@ architecture architecture_Main of Main is
 			signal Rxd1_i : std_logic;
 			signal UartRx1Dbg : std_logic;	
 			
+			signal WriteUart1_i : std_logic;	
+			signal Uart1TxFifoData_i : std_logic_vector(7 downto 0);
+			
 			signal Uart2FifoReset : std_logic;
 			signal Uart2FifoReset_i : std_logic;
 			signal ReadUart2 : std_logic;
@@ -1491,9 +1519,22 @@ architecture architecture_Main of Main is
 			signal MisoXO_i : std_logic;
 			
 		--GPIOs
-		
-		signal Ux1SelJmp_i : std_logic;
-		
+
+			signal FaultNegV_i : std_logic;
+			signal Fault1V_i : std_logic;
+			signal Fault2VA_i : std_logic;
+			signal Fault2VD_i : std_logic;
+			signal Fault43V_i : std_logic;
+			signal Fault5V_i : std_logic;
+			signal FaultHV_i : std_logic;
+			signal nHVFaultA_i : std_logic;
+			signal nHVFaultB_i : std_logic;
+			signal nHVFaultC_i : std_logic;
+			signal nHVFaultD_i : std_logic;
+			signal PowerCycd_i : std_logic;
+			
+			signal Ux1SelJmp_i : std_logic;
+			
 		constant nCsEnabled : std_logic := '0';
 		constant nCsNotEnabled : std_logic := '1';
 		
@@ -1527,6 +1568,7 @@ begin
 	port map 
 	(	
 		clk => MasterClk,
+		--~ rst => not(ext_rst),   -- FIC_0_LOCK is '1' when locked; hold reset until then
 		rst => '0',
 		shot => MasterReset
 	);
@@ -1578,11 +1620,19 @@ begin
 	
 	------------------------------------------ RegisterSpace ---------------------------------------------------
 
-
-
-
-        
-
+	IBufFaultNegV : IBufP2Ports port map(clk => MasterClk, I => FaultNegV, O => FaultNegV_i);
+	IBufFault1V : IBufP2Ports port map(clk => MasterClk, I => Fault1V, O => Fault1V_i);
+	IBufFault2VA : IBufP2Ports port map(clk => MasterClk, I => Fault2VA, O => Fault2VA_i);
+	IBufFault2VD : IBufP2Ports port map(clk => MasterClk, I => Fault2VD, O => Fault2VD_i);
+	IBufFault43V : IBufP2Ports port map(clk => MasterClk, I => Fault43V, O => Fault43V_i);
+	IBufFault5V : IBufP2Ports port map(clk => MasterClk, I => Fault5V, O => Fault5V_i);
+	IBufFaultHV : IBufP2Ports port map(clk => MasterClk, I => FaultHV, O => FaultHV_i);
+	IBufnHVFaultA : IBufP2Ports port map(clk => MasterClk, I => nHVFaultA, O => nHVFaultA_i);
+	IBufnHVFaultB : IBufP2Ports port map(clk => MasterClk, I => nHVFaultB, O => nHVFaultB_i);
+	IBufnHVFaultC : IBufP2Ports port map(clk => MasterClk, I => nHVFaultC, O => nHVFaultC_i);
+	IBufnHVFaultD : IBufP2Ports port map(clk => MasterClk, I => nHVFaultD, O => nHVFaultD_i);
+	IBufPowerCycd : IBufP2Ports port map(clk => MasterClk, I => PowerCycd, O => PowerCycd_i);
+	
 	--Mapping between bus transactions and specific registers - see RegisterSpace.vhd for adresses
 	RegisterSpace : RegisterSpacePorts
 	generic map 
@@ -1613,23 +1663,23 @@ begin
 		HVEn2 => HVEn2,
 		PowernEnHV => PowernEnHV,
 		DacSelectMaxti => DacSelectMaxti,
-		FaultNegV => FaultNegV,
-		Fault1V => Fault1V,
-		Fault2VA => Fault2VA,
-		Fault2VD => Fault2VD,
+		FaultNegV => FaultNegV_i,
+		Fault1V => Fault1V_i,
+		Fault2VA => Fault2VA_i,
+		Fault2VD => Fault2VD_i,
 		Fault3VA => '0',
 		Fault3VD => '0',
-		Fault43V => Fault43V,
-		Fault5V => Fault5V,
-		FaultHV => FaultHV,
-		nHVFaultA => nHVFaultA,
-		nHVFaultB => nHVFaultB,
-		nHVFaultC => nHVFaultC,
-		nHVFaultD => nHVFaultD,
+		Fault43V => Fault43V_i,
+		Fault5V => Fault5V_i,
+		FaultHV => FaultHV_i,
+		nHVFaultA => nHVFaultA_i,
+		nHVFaultB => nHVFaultB_i,
+		nHVFaultC => nHVFaultC_i,
+		nHVFaultD => nHVFaultD_i,
 		GlobalFaultInhibit => GlobalFaultInhibit,
 		nFaultsClr => nFaultsClr,
 		PowernEn => PowernEn,
-		PowerCycd => PowerCycd,
+		PowerCycd => PowerCycd_i,
 		nPowerCycClr => nPowerCycClr,
 		ChopEn => ChopEn,
 		ChopRefState => ChopRefState,
@@ -1947,14 +1997,14 @@ begin
 		IBufSarAdcnDrdyA : IBufP2Ports port map(clk => MasterClk, I => nDrdyAdcA, O => nDrdyAdcA_i);
 		IBufSarAdcnDrdyB : IBufP2Ports port map(clk => MasterClk, I => nDrdyAdcB, O => nDrdyAdcB_i);
 		IBufSarAdcnDrdyC : IBufP2Ports port map(clk => MasterClk, I => nDrdyAdcC, O => nDrdyAdcC_i);
-		IBufSarAdcnDrdyD : IBufP2Ports port map(clk => MasterClk, I => nDrdyAdcD, O => nDrdyAdcD_i);
+		--~ IBufSarAdcnDrdyD : IBufP2Ports port map(clk => MasterClk, I => nDrdyAdcD, O => nDrdyAdcD_i);
 
 		IBufSarAdcMisoA : IBufP2Ports port map(clk => MasterClk, I => MisoAdcA, O => MisoAdcA_i);
 		IBufSarAdcMisoB : IBufP2Ports port map(clk => MasterClk, I => MisoAdcB, O => MisoAdcB_i);
 		IBufSarAdcMisoC : IBufP2Ports port map(clk => MasterClk, I => MisoAdcC, O => MisoAdcC_i);
-		IBufSarAdcMisoD : IBufP2Ports port map(clk => MasterClk, I => MisoAdcD, O => MisoAdcD_i);
+		--~ IBufSarAdcMisoD : IBufP2Ports port map(clk => MasterClk, I => MisoAdcD, O => MisoAdcD_i);
 	
-	ltc2378 : Ltc2378AccumQuadPorts
+	ltc2378 : Ltc2378AccumTrioPorts
 	port map
 	(
 		clk => MasterClk,
@@ -1963,20 +2013,20 @@ begin
 		nDrdyA => nDrdyAdcA_i,
 		nDrdyB => nDrdyAdcB_i,
 		nDrdyC => nDrdyAdcC_i,
-		nDrdyD => nDrdyAdcD_i,
+		--~ nDrdyD => nDrdyAdcD_i,
 		Sck => SckAdcs_i,
 		MisoA => MisoAdcA_i,
 		MisoB => MisoAdcB_i,
 		MisoC => MisoAdcC_i,
-		MisoD => MisoAdcD_i,
+		--~ MisoD => MisoAdcD_i,
 		nCsA => nCsAdcA_i,
 		nCsB => nCsAdcB_i,
 		nCsC => nCsAdcC_i,
-		nCsD => nCsAdcD_i,
+		--~ nCsD => nCsAdcD_i,
 		OverRangeA => open,
 		OverRangeB => open,
 		OverRangeC => open,
-		OverRangeD => open,
+		--~ OverRangeD => open,
 		AdcPowerDown => '0',
 		--~ AdcClkDivider => x"002F", --1MHz
 		--~ AdcClkDivider => x"05DC", --32kHz
@@ -1995,18 +2045,20 @@ begin
 		AdcSampleToReadA => AdcSampleToReadA,
 		AdcSampleToReadB => AdcSampleToReadB,
 		AdcSampleToReadC => AdcSampleToReadC,
-		AdcSampleToReadD => AdcSampleToReadD,
+		--~ AdcSampleToReadD => AdcSampleToReadD,
 		AdcSampleNumAccums => AdcSampleNumAccums,
-		TP1 => TP5,
-		TP2 => TP6,
-		TP3 => TP7,
-		TP4 => TP8--,		
-		--~ TP1 => open,
-		--~ TP2 => open,
-		--~ TP3 => open,
-		--~ TP4 => open--,		
+		--~ TP1 => TP5,
+		--~ TP2 => TP6,
+		--~ TP3 => TP7,
+		--~ TP4 => TP8--,		
+		TP1 => open,
+		TP2 => open,
+		TP3 => open,
+		TP4 => open--,		
 	);
 
+	AdcSampleToReadD <= (others => '0');
+	
 	--Lets the software set the chopper states when chopping is disabled:
 	ChopRef <= ChopRefState when (ChopEn = '0') else ChopperMuxRef;
 	ChopAdcs <= ChopAdcState when (ChopEn = '0') else ChopperMuxAdc;
@@ -2018,9 +2070,9 @@ begin
 		
 	--To test between fpga & A/D:
 	--~ TP1 <= TrigAdcs_i;
-	TP2 <= nDrdyAdcA_i;
-	TP3 <= nCsAdcA_i;
-	TP4 <= SckAdcs_i;
+	--~ TP2 <= nDrdyAdcA_i;
+	--~ TP3 <= nCsAdcA_i;
+	--~ TP4 <= SckAdcs_i;
 	--~ TP5 <= MisoAdcA_i;
 	--~ TP6 <= MisoAdcB_i;
 	--~ TP7 <= MisoAdcC_i;
@@ -2122,14 +2174,14 @@ begin
 	
 	----------------------------- RS-422 ----------------------------------
 	
-	--~ Oe0 <= '1';
-	--~ Oe1 <= '1';
-	--~ Oe2 <= '1';
-	--~ Oe3 <= '1';
-	Oe0 <= '0';
-	Oe1 <= '0';
-	Oe2 <= '0';
-	Oe3 <= '0';
+	Oe0 <= '1';
+	Oe1 <= '1';
+	Oe2 <= '1';
+	Oe3 <= '1';
+	--~ Oe0 <= '0';
+	--~ Oe1 <= '0';
+	--~ Oe2 <= '0';
+	--~ Oe3 <= '0';
 	
 	--This is just to excercise the thing so it stays in the design...
 	--~ Ux1SelJmp <= '1' when ( (Rxd1 = '1') and (Rxd2 = '0') ) else '0' when ( (Rxd1 = '0') and (Rxd2 = '1') ) else 'Z';
@@ -2174,7 +2226,7 @@ begin
 
 	--Thirdly, the very NOT boring fifos (software)
 	
-	Uart0BitClockDiv : VariableClockDividerPorts
+	Uart0BitClockDiv : VariableClockDivider2XPorts
 	generic map
 	(
 		WIDTH_BITS => 8,
@@ -2189,7 +2241,7 @@ begin
 		terminal_count => Uart0ClkDivider,
 		clko => UartClk0
 	);
-	Uart0TxBitClockDiv : ClockDividerPorts
+	Uart0TxBitClockDiv : ClockDivider2XPorts
 	generic map
 	(
 		CLOCK_DIVIDER => 16,
@@ -2402,7 +2454,7 @@ begin
 	--Mux master reset (boot) and user reset (datamapper)
 	Uart0FifoReset_i <= MasterReset or Uart0FifoReset;
 	
-	Uart1BitClockDiv : VariableClockDividerPorts
+	Uart1BitClockDiv : VariableClockDivider2XPorts
 	generic map
 	(
 		WIDTH_BITS => 8,
@@ -2417,7 +2469,7 @@ begin
 		terminal_count => Uart1ClkDivider,
 		clko => UartClk1
 	);
-	Uart1TxBitClockDiv : ClockDividerPorts
+	Uart1TxBitClockDiv : ClockDivider2XPorts
 	generic map
 	(
 		CLOCK_DIVIDER => 16,
@@ -2454,6 +2506,9 @@ begin
 		Rxd => Rxd1_i,
 		Dbg1 => open,
 		RxComplete => open,
+		RxByte => open,
+		--~ RxComplete => WriteUart1_i,
+		--~ RxByte => Uart1TxFifoData_i,
 		ReadFifo => ReadUart1,
 		FifoFull => Uart1RxFifoFull,
 		FifoEmpty => Uart1RxFifoEmpty,
@@ -2461,7 +2516,7 @@ begin
 		FifoCount => Uart1RxFifoCount,
 		FifoReadAck => open--,		
 	);
-	
+		
 	RS422_Tx1 : UartTxFifoExtClk
 	generic map
 	(
@@ -2483,8 +2538,8 @@ begin
 		--~ BaudDivider => Uart1ClkDivider,
 		BitClockOut => open,
 		BitCountOut => open,
-		WriteStrobe => WriteUart1,
-		WriteData => Uart1TxFifoData,
+		WriteStrobe => WriteUart1_i,
+		WriteData => Uart1TxFifoData_i,
 		FifoFull => Uart1TxFifoFull,
 		FifoEmpty => Uart1TxFifoEmpty,
 		FifoCount => Uart1TxFifoCount,
@@ -2496,10 +2551,24 @@ begin
 	);
 	Tx1 <= Txd1_i;
 	
-	--Mux master reset (boot) and user reset (datamapper)
-	Uart1FifoReset_i <= MasterReset or Uart1FifoReset;
+	Uart1TxFifoData_i <= Uart1TxFifoData;
+	WriteUart1_i <= WriteUart1;
 	
-	Uart2BitClockDiv : VariableClockDividerPorts
+	TP1 <= Txd1_i;
+	TP2 <= '0';
+	TP3 <= Uart1TxFifoEmpty;
+	TP4 <= '0';
+	TP5 <= WriteUart1_i;
+	TP6 <= '0';
+	TP7 <= Uart1FifoReset_i;
+	TP8 <= '0';
+	
+	
+	--Mux master reset (boot) and user reset (datamapper)
+	--~ Uart1FifoReset_i <= MasterReset or Uart1FifoReset;
+	Uart1FifoReset_i <= MasterReset;
+	
+	Uart2BitClockDiv : VariableClockDivider2XPorts
 	generic map
 	(
 		WIDTH_BITS => 8,
@@ -2514,7 +2583,7 @@ begin
 		terminal_count => Uart2ClkDivider,
 		clko => UartClk2
 	);
-	Uart2TxBitClockDiv : ClockDividerPorts
+	Uart2TxBitClockDiv : ClockDivider2XPorts
 	generic map
 	(
 		CLOCK_DIVIDER => 16,
@@ -2554,6 +2623,7 @@ begin
 		Rxd => Rxd2_i,
 		Dbg1 => open,
 		RxComplete => open,
+		RxByte => open,
 		ReadFifo => ReadUart2,
 		FifoFull => Uart2RxFifoFull,
 		FifoEmpty => Uart2RxFifoEmpty,
@@ -2611,7 +2681,7 @@ begin
 	
 	
 	
-	Uart3BitClockDiv : VariableClockDividerPorts
+	Uart3BitClockDiv : VariableClockDivider2XPorts
 	generic map
 	(
 		WIDTH_BITS => 8,
@@ -2626,7 +2696,7 @@ begin
 		terminal_count => Uart3ClkDivider,
 		clko => UartClk3
 	);
-	Uart3TxBitClockDiv : ClockDividerPorts
+	Uart3TxBitClockDiv : ClockDivider2XPorts
 	generic map
 	(
 		CLOCK_DIVIDER => 16,
@@ -2666,6 +2736,7 @@ begin
 		Rxd => Rxd3_i,
 		Dbg1 => open,
 		RxComplete => open,
+		RxByte => open,
 		ReadFifo => ReadUart3,
 		FifoFull => Uart3RxFifoFull,
 		FifoEmpty => Uart3RxFifoEmpty,
@@ -2857,9 +2928,9 @@ begin
 	
 	----------------------------- Power Supplies ----------------------------------
 		
-	--~ PowerSync <= '1';
-	PowerSync <= '0';
-	--~ PowerSyncClockDivider : ClockDividerPorts generic map(CLOCK_DIVIDER => 96, DIVOUT_RST_STATE => '0') port map(clk => MasterClk, rst => MasterReset, div => PowerSync);
+	PowerSync <= '1';
+	--~ PowerSync <= '0';
+	--~ PowerSyncClockDivider : ClockDividerPorts generic map(CLOCK_DIVIDER => 1020, DIVOUT_RST_STATE => '0') port map(clk => MasterClk, rst => MasterReset, div => PowerSync);
 	
 	----------------------------- DEBUG IDEAS ----------------------------------
 	

@@ -48,7 +48,7 @@ public:
 		if (d < 0) { d += Len; }
 		if (d > (long)Len) { d = Len; }
 		
-		if (offset >= (size_t)d) { return(0); }
+		if (offset >= d) { return(0); }
 		
 		//Ok, enough error checking, let's do something useful...
 		size_t pos = r + offset;
@@ -71,7 +71,7 @@ public:
 		if (d < 0) { d += Len; }
 		if (d > (long)Len) { d = Len; }
 		
-		if (offset >= (size_t)d) { return(0); }
+		if (offset >= d) { return(0); }
 		
 		//Ok, enough error checking, let's do something useful...
 		size_t pos = r + offset;

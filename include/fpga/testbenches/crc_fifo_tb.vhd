@@ -2,6 +2,8 @@
 --! CRC over varied patterns (zeros, ones, PRNG, address slices).
 --! Full-range sweep plus back-to-back runs without reset.
 --! Reset handling is tested, including reset during active CRC computation.
+--! Crc is the CrcStream result (running state XOR CRC_FINAL_XOR, i.e. CRC-32/BZIP2 for the default init);
+--! CrcFifo clears its Crc result register to zero on reset and at each StartCrc.
 
 library ieee;
 use ieee.std_logic_1164.all;
@@ -20,6 +22,7 @@ architecture sim of crc_fifo_tb is
     constant CRC32_POLY : std_logic_vector(31 downto 0) := x"04C11DB7";
     constant CRC_INIT_STATE : std_logic_vector(31 downto 0) := x"FFFFFFFF";
     constant CRC_INIT_STATE_ALT : std_logic_vector(31 downto 0) := x"00000000";
+    constant CRC_FINAL_XOR : std_logic_vector(31 downto 0) := x"FFFFFFFF"; -- CrcStream default
 
     constant CLK_PERIOD : time := 10 ns;
 
@@ -82,10 +85,10 @@ begin
         set_test_name(test_name_display, "Reset");
         reset_dut(clk, rst);
         assert_equal(FifoPeekAddr, std_logic_vector(to_unsigned(0, DEPTH_BITS)), "FifoPeekAddr should be 0 after reset");
-        assert_equal(Crc, CRC_INIT_STATE, "Crc should match CRC_INIT_STATE after reset");
+        assert_equal(Crc, x"00000000", "Crc result register should be 0 after reset");
         assert_equal(CrcComplete, '1', "CrcComplete should be 1 after reset");
         assert_equal(FifoPeekAddr_alt, std_logic_vector(to_unsigned(0, DEPTH_BITS)), "FifoPeekAddr_alt should be 0 after reset");
-        assert_equal(Crc_alt, CRC_INIT_STATE_ALT, "Crc_alt should match CRC_INIT_STATE_ALT after reset");
+        assert_equal(Crc_alt, x"00000000", "Crc_alt result register should be 0 after reset");
         assert_equal(CrcComplete_alt, '1', "CrcComplete_alt should be 1 after reset");
 
         set_test_name(test_name_display, "ALT init short CRC 0..1 addr mod");
@@ -103,7 +106,7 @@ begin
         expected_crc_alt := CRC_INIT_STATE_ALT;
         expected_crc_alt := crc_next_byte(expected_crc_alt, x"00");
         expected_crc_alt := crc_next_byte(expected_crc_alt, x"01");
-        assert_equal(Crc_alt, expected_crc_alt, "ALT CRC 0..1 addr mod");
+        assert_equal(Crc_alt, expected_crc_alt xor CRC_FINAL_XOR, "ALT CRC 0..1 addr mod");
         assert_equal(FifoPeekAddr_alt, std_logic_vector(to_unsigned(1, DEPTH_BITS)), "ALT peek end 1");
 
         set_test_name(test_name_display, "ALT init single byte 42");
@@ -120,7 +123,7 @@ begin
         end loop;
         expected_crc_alt := CRC_INIT_STATE_ALT;
         expected_crc_alt := crc_next_byte(expected_crc_alt, x"2A");
-        assert_equal(Crc_alt, expected_crc_alt, "ALT CRC single 42");
+        assert_equal(Crc_alt, expected_crc_alt xor CRC_FINAL_XOR, "ALT CRC single 42");
 
 
         set_test_name(test_name_display, "Short CRC 0..1 addr mod");
@@ -138,7 +141,7 @@ begin
         expected_crc := CRC_INIT_STATE;
         expected_crc := crc_next_byte(expected_crc, x"00");
         expected_crc := crc_next_byte(expected_crc, x"01");
-        assert_equal(Crc, expected_crc, "CRC 0..1 addr mod");
+        assert_equal(Crc, expected_crc xor CRC_FINAL_XOR, "CRC 0..1 addr mod");
         assert_equal(FifoPeekAddr, std_logic_vector(to_unsigned(1, DEPTH_BITS)), "peek end 1");
 
 
@@ -156,7 +159,7 @@ begin
         end loop;
         expected_crc := CRC_INIT_STATE;
         expected_crc := crc_next_byte(expected_crc, x"2A");
-        assert_equal(Crc, expected_crc, "CRC single 42");
+        assert_equal(Crc, expected_crc xor CRC_FINAL_XOR, "CRC single 42");
 
         set_test_name(test_name_display, "Single byte 500..500 all zeros");
         FifoStartAddr <= std_logic_vector(to_unsigned(500, DEPTH_BITS));
@@ -172,7 +175,7 @@ begin
         end loop;
         expected_crc := CRC_INIT_STATE;
         expected_crc := crc_next_byte(expected_crc, x"00");
-        assert_equal(Crc, expected_crc, "CRC single zero byte");
+        assert_equal(Crc, expected_crc xor CRC_FINAL_XOR, "CRC single zero byte");
 
 
         set_test_name(test_name_display, "Middle slice 100..110 addr mod");
@@ -191,7 +194,7 @@ begin
         for i in 100 to 110 loop
             expected_crc := crc_next_byte(expected_crc, std_logic_vector(to_unsigned(i mod 256, 8)));
         end loop;
-        assert_equal(Crc, expected_crc, "CRC 100..110");
+        assert_equal(Crc, expected_crc xor CRC_FINAL_XOR, "CRC 100..110");
         assert_equal(FifoPeekAddr, std_logic_vector(to_unsigned(110, DEPTH_BITS)), "peek 110");
 
 
@@ -211,7 +214,7 @@ begin
         for i in 0 to 5 loop
             expected_crc := crc_next_byte(expected_crc, std_logic_vector(to_unsigned(i, 8)));
         end loop;
-        assert_equal(Crc, expected_crc, "CRC 200..205 seq");
+        assert_equal(Crc, expected_crc xor CRC_FINAL_XOR, "CRC 200..205 seq");
 
 
         set_test_name(test_name_display, "All zeros 0..50");
@@ -230,7 +233,7 @@ begin
         for i in 0 to 50 loop
             expected_crc := crc_next_byte(expected_crc, x"00");
         end loop;
-        assert_equal(Crc, expected_crc, "CRC all zero run");
+        assert_equal(Crc, expected_crc xor CRC_FINAL_XOR, "CRC all zero run");
 
 
         set_test_name(test_name_display, "All ones 5..15");
@@ -249,7 +252,7 @@ begin
         for ai in 5 to 15 loop
             expected_crc := crc_next_byte(expected_crc, x"FF");
         end loop;
-        assert_equal(Crc, expected_crc, "CRC all ones run");
+        assert_equal(Crc, expected_crc xor CRC_FINAL_XOR, "CRC all ones run");
 
 
         set_test_name(test_name_display, "PRNG 50..60");
@@ -271,7 +274,7 @@ begin
                 std_logic_vector(to_unsigned((i * 131 + 17) mod 256, 8))
             );
         end loop;
-        assert_equal(Crc, expected_crc, "CRC PRNG");
+        assert_equal(Crc, expected_crc xor CRC_FINAL_XOR, "CRC PRNG");
 
 
         set_test_name(test_name_display, "Full CRC 0..DEPTH-1 addr mod");
@@ -292,7 +295,7 @@ begin
         for i in 0 to DEPTH - 1 loop
             expected_crc := crc_next_byte(expected_crc, std_logic_vector(to_unsigned(i mod 256, 8)));
         end loop;
-        assert_equal(Crc, expected_crc, "CRC full range");
+        assert_equal(Crc, expected_crc xor CRC_FINAL_XOR, "CRC full range");
         assert_equal(FifoPeekAddr, std_logic_vector(to_unsigned(DEPTH - 1, DEPTH_BITS)), "peek DEPTH-1");
 
 
@@ -312,7 +315,7 @@ begin
         for i in 10 to 12 loop
             expected_crc := crc_next_byte(expected_crc, std_logic_vector(to_unsigned(i mod 256, 8)));
         end loop;
-        assert_equal(Crc, expected_crc, "back-to-back first CRC");
+        assert_equal(Crc, expected_crc xor CRC_FINAL_XOR, "back-to-back first CRC");
 
         FifoStartAddr <= std_logic_vector(to_unsigned(20, DEPTH_BITS));
         FifoEndAddr   <= std_logic_vector(to_unsigned(22, DEPTH_BITS));
@@ -329,7 +332,7 @@ begin
         for i in 20 to 22 loop
             expected_crc := crc_next_byte(expected_crc, std_logic_vector(to_unsigned(i mod 256, 8)));
         end loop;
-        assert_equal(Crc, expected_crc, "back-to-back second CRC");
+        assert_equal(Crc, expected_crc xor CRC_FINAL_XOR, "back-to-back second CRC");
 
         set_test_name(test_name_display, "Reset in middle of CRC");
         FifoStartAddr <= std_logic_vector(to_unsigned(30, DEPTH_BITS));
@@ -355,7 +358,7 @@ begin
         for i in 30 to 32 loop
             expected_crc := crc_next_byte(expected_crc, std_logic_vector(to_unsigned(i mod 256, 8)));
         end loop;
-        assert_equal(Crc, expected_crc, "reset in middle of CRC");
+        assert_equal(Crc, expected_crc xor CRC_FINAL_XOR, "reset in middle of CRC");
 
         finish;
     end process;

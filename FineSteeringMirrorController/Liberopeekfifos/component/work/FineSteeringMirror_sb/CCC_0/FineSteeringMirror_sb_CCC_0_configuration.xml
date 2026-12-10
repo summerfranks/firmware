@@ -8,7 +8,7 @@
 </header>
 <row>
  <cell>Date:</cell>
- <cell>Thu May 23 17:02:47 2024</cell>
+ <cell>Wed Dec  9 11:21:46 2026</cell>
 </row>
 <separator/>
 <row>
@@ -64,11 +64,11 @@
 </header>
 <row>
  <cell>Reference clock frequency</cell>
- <cell>102 MHz</cell>
+ <cell>8.5 MHz</cell>
 </row>
 <row>
  <cell>Reference clock source</cell>
- <cell>FPGA Fabric Input 0</cell>
+ <cell>External Main Crystal Oscillator</cell>
 </row>
 <row>
  <cell>Output frequency</cell>
@@ -85,7 +85,7 @@
 </row>
 <row>
  <cell>CCC reference clock divider</cell>
- <cell>3</cell>
+ <cell>1</cell>
 </row>
 <separator/>
 <row>
@@ -98,7 +98,7 @@
 </row>
 <row>
  <cell>CCC feedback divider</cell>
- <cell>3</cell>
+ <cell>12</cell>
 </row>
 <row>
  <cell>External feedback divider</cell>
@@ -155,13 +155,13 @@
 <row>
  <cell>FCCC_RFMUX_CR</cell>
  <cell>0x01</cell>
- <cell>0x0c</cell>
+ <cell>0x09</cell>
  <cell>RFMUX configuration register</cell>
 </row>
 <row>
  <cell>FCCC_RFDIV_CR</cell>
  <cell>0x02</cell>
- <cell>0x02</cell>
+ <cell>0x00</cell>
  <cell>RFDIV configuration register</cell>
 </row>
 <row>
@@ -173,7 +173,7 @@
 <row>
  <cell>FCCC_FBDIV_CR0</cell>
  <cell>0x04</cell>
- <cell>0x02</cell>
+ <cell>0x0b</cell>
  <cell>FBDIV configuration register 0</cell>
 </row>
 <row>
@@ -347,7 +347,7 @@
 <row>
  <cell>FCCC_PLL_CR10</cell>
  <cell>0x21</cell>
- <cell>0x08</cell>
+ <cell>0x05</cell>
  <cell>PLL loop filter range configuration register</cell>
 </row>
 <row>
