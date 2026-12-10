@@ -1,5 +1,5 @@
 # Microsemi Corp.
-# Date: 2026-Dec-10 14:48:22
+# Date: 2026-Dec-10 15:33:46
 # This file was generated based on the following SDC source files:
 #   /home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/constraint/FineSteeringMirror_derived_constraints.sdc
 #   /home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/constraint/user.sdc
@@ -25,6 +25,9 @@ set_false_path -from [ get_ports { PPS } ]
 set_false_path -from [ get_ports { Fault1V Fault2VA Fault2VD Fault43V Fault5V FaultHV FaultNegV } ]
 set_false_path -from [ get_ports { nHVFaultA nHVFaultB nHVFaultC nHVFaultD PowerCycd } ]
 set_false_path -to [ get_ports { TP1 TP2 TP3 TP4 TP5 TP6 TP7 TP8 } ]
+set_false_path -to [ get_ports { PowerEnMax PowerEnTi PowernEn PowernEnHV HVEn1 HVEn2 GlobalFaultInhibit nFaultsClr nPowerCycClr } ]
+set_false_path -to [ get_ports { ChopAdcs ChopRef } ]
+set_false_path -to [ get_ports { Tx0 Tx1 Tx2 Tx3 Ux1SelJmp } ]
 set_false_path -from [ get_cells { Main_0/BootupReset/shot_i Main_0/BootupReset/shot_i_rep Main_0/RegisterSpace/Uart*FifoReset } ] -to [ get_clocks { Uart*Clk } ]
 set_false_path -from [ get_clocks { FineSteeringMirror_sb_0/CCC_0/GL0 } ] -to [ get_clocks { Uart0TxClk Uart1TxClk Uart2TxClk Uart3TxClk } ]
 set_max_delay 20 -to [ get_ports { SckAdcs SckMonAdcs SckXO SckMaxDacs SckTiDacs } ]

@@ -1,4 +1,4 @@
-# Written by Synplify Pro version map202209actsp2, Build 145R. Synopsys Run ID: sid1796939157 
+# Written by Synplify Pro version map202209actsp2, Build 145R. Synopsys Run ID: sid1796941918 
 # Top Level Design Parameters 
 
 # Clocks 
@@ -35,7 +35,10 @@ set_false_path -from [get_ports {PPS}]
 set_false_path -from [get_ports {PowerCycd nHVFaultA nHVFaultB nHVFaultC nHVFaultD}] 
 set_false_path -from [get_ports {Rx0 Rx1 Rx2 Rx3}] 
 set_false_path -from [get_ports {nDrdyAdcA nDrdyAdcB nDrdyAdcC}] 
+set_false_path -to [get_ports {ChopAdcs ChopRef}] 
+set_false_path -to [get_ports {GlobalFaultInhibit HVEn1 HVEn2 PowerEnMax PowerEnTi PowernEn PowernEnHV nFaultsClr nPowerCycClr}] 
 set_false_path -to [get_ports {TP1 TP2 TP3 TP4 TP5 TP6 TP7 TP8}] 
+set_false_path -to [get_ports {Tx0 Tx1 Tx2 Tx3 Ux1SelJmp}] 
 
 # Output Load Constraints 
 

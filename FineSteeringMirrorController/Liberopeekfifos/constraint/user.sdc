@@ -29,6 +29,21 @@ set_false_path -from [ get_ports { nHVFaultA nHVFaultB nHVFaultC nHVFaultD Power
 set_false_path -to [ get_ports { TP1 TP2 TP3 TP4 TP5 TP6 TP7 TP8 } ]
 
 #------------------------------------------------------------------------------
+# Static / slow outputs
+#
+# None of these has a timing relationship to a board clock, so they are false paths (this brings
+# SmartTime constraint coverage to 100%):
+#  - Power, HV and fault-control lines are RegisterSpace bits written by software
+#    (PowerEnMax / PowerEnTi follow DacSelectMaxti).
+#  - ChopAdcs / ChopRef switch at the start of an acquisition, leaving microseconds to settle.
+#  - Tx0..Tx3 are asynchronous UART lines (one bit lasts thousands of MasterClk periods).
+#  - Ux1SelJmp echoes RamBusDataIn(0) for debug.
+#------------------------------------------------------------------------------
+set_false_path -to [ get_ports { PowerEnMax PowerEnTi PowernEn PowernEnHV HVEn1 HVEn2 GlobalFaultInhibit nFaultsClr nPowerCycClr } ]
+set_false_path -to [ get_ports { ChopAdcs ChopRef } ]
+set_false_path -to [ get_ports { Tx0 Tx1 Tx2 Tx3 Ux1SelJmp } ]
+
+#------------------------------------------------------------------------------
 # SPI / serial outputs
 #
 # Guard rail, not a datasheet-derived number: keeps clock-to-out of SCK / data / chip-select

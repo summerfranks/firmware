@@ -205,6 +205,17 @@ architecture Ltc2378AccumQuad of Ltc2378AccumQuadPorts is
 	signal AdcSampleB : signed(47 downto 0);
 	signal AdcSampleC : signed(47 downto 0);
 	signal AdcSampleD : signed(47 downto 0);
+
+	--Two-clock accumulate (keeps the 48-bit adders off the critical path at 102 MHz):
+	--clock 1 (SpiXferComplete edge) registers this sample's contribution in AccumDeltaX,
+	--clock 2 adds it to the 48-bit accumulator.
+	constant DELTA_BITS : natural := 26; --sum/difference of four signed 24-bit samples fits in 26 bits
+	signal AccumDeltaA : signed(DELTA_BITS - 1 downto 0);
+	signal AccumDeltaB : signed(DELTA_BITS - 1 downto 0);
+	signal AccumDeltaC : signed(DELTA_BITS - 1 downto 0);
+	signal AccumDeltaD : signed(DELTA_BITS - 1 downto 0);
+	signal AccumIncrement : unsigned(2 downto 0); --1 (plain) or 4 (chopped)
+	signal AccumPending : std_logic; --a delta is waiting to be added next clock
 	signal SampleLatched : std_logic;
 	
 	signal SamplesAveraged : std_logic_vector(15 downto 0);
@@ -347,6 +358,12 @@ begin
 			AdcSampleB <= to_signed(0, 48);
 			AdcSampleC <= to_signed(0, 48);
 			AdcSampleD <= to_signed(0, 48);
+			AccumPending <= '0';
+			AccumIncrement <= "000";
+			AccumDeltaA <= (others => '0');
+			AccumDeltaB <= (others => '0');
+			AccumDeltaC <= (others => '0');
+			AccumDeltaD <= (others => '0');
 			AdcSampleToReadA <= std_logic_vector(to_signed(0, 48));
 			AdcSampleToReadB <= std_logic_vector(to_signed(0, 48));
 			AdcSampleToReadC <= std_logic_vector(to_signed(0, 48));
@@ -355,6 +372,16 @@ begin
 		else
 			
 			if ( (clk'event) and (clk = '1') ) then
+			
+				--Second half of the accumulate: the delta was registered last clock, so this is one 2-input add
+				if (AccumPending = '1') then
+					AccumPending <= '0';
+					AdcSampleNumAccums_i <= AdcSampleNumAccums_i + AccumIncrement;
+					AdcSampleA <= AdcSampleA + resize(AccumDeltaA, 48);
+					AdcSampleB <= AdcSampleB + resize(AccumDeltaB, 48);
+					AdcSampleC <= AdcSampleC + resize(AccumDeltaC, 48);
+					AdcSampleD <= AdcSampleD + resize(AccumDeltaD, 48);
+				end if;
 			
 				---New sample @ A/D?	
 				if ((nDrdyA = DataReady) and (nDrdyB = DataReady) and (nDrdyC = DataReady) and (nDrdyD = DataReady) and (LastnDrdy = NoDataReady)) then
@@ -423,12 +450,12 @@ begin
 								
 									if (AdcSampleNumAccums_i < unsigned(MaxAccums)) then
 									
-										AdcSampleNumAccums_i <= AdcSampleNumAccums_i + x"0001";
-									
-										AdcSampleA <= AdcSampleA + signed(DataFromMisoAQ3);
-										AdcSampleB <= AdcSampleB + signed(DataFromMisoBQ3);
-										AdcSampleC <= AdcSampleC + signed(DataFromMisoCQ3);
-										AdcSampleD <= AdcSampleD + signed(DataFromMisoDQ3);
+										AccumIncrement <= to_unsigned(1, 3);
+										AccumDeltaA <= resize(signed(DataFromMisoAQ3), DELTA_BITS);
+										AccumDeltaB <= resize(signed(DataFromMisoBQ3), DELTA_BITS);
+										AccumDeltaC <= resize(signed(DataFromMisoCQ3), DELTA_BITS);
+										AccumDeltaD <= resize(signed(DataFromMisoDQ3), DELTA_BITS);
+										AccumPending <= '1';
 								
 									end if;
 									
@@ -463,22 +490,29 @@ begin
 										
 											if (AdcSampleNumAccums_i < unsigned(MaxAccums)) then
 									
-												AdcSampleNumAccums_i <= AdcSampleNumAccums_i + x"0004";
-										
-												AdcSampleA <= AdcSampleA + signed(DataFromMisoAQ0) - signed(DataFromMisoAQ1) - signed(DataFromMisoAQ2) + signed(DataFromMisoAQ3);
-												AdcSampleB <= AdcSampleB + signed(DataFromMisoBQ0) - signed(DataFromMisoBQ1) - signed(DataFromMisoBQ2) + signed(DataFromMisoBQ3);
-												AdcSampleC <= AdcSampleC + signed(DataFromMisoCQ0) - signed(DataFromMisoCQ1) - signed(DataFromMisoCQ2) + signed(DataFromMisoCQ3);
-												AdcSampleD <= AdcSampleD + signed(DataFromMisoDQ0) - signed(DataFromMisoDQ1) - signed(DataFromMisoDQ2) + signed(DataFromMisoDQ3);
+												AccumIncrement <= to_unsigned(4, 3);
+												AccumDeltaA <= resize(signed(DataFromMisoAQ0), DELTA_BITS) - resize(signed(DataFromMisoAQ1), DELTA_BITS)
+												             - resize(signed(DataFromMisoAQ2), DELTA_BITS) + resize(signed(DataFromMisoAQ3), DELTA_BITS);
+												AccumDeltaB <= resize(signed(DataFromMisoBQ0), DELTA_BITS) - resize(signed(DataFromMisoBQ1), DELTA_BITS)
+												             - resize(signed(DataFromMisoBQ2), DELTA_BITS) + resize(signed(DataFromMisoBQ3), DELTA_BITS);
+												AccumDeltaC <= resize(signed(DataFromMisoCQ0), DELTA_BITS) - resize(signed(DataFromMisoCQ1), DELTA_BITS)
+												             - resize(signed(DataFromMisoCQ2), DELTA_BITS) + resize(signed(DataFromMisoCQ3), DELTA_BITS);
+												AccumDeltaD <= resize(signed(DataFromMisoDQ0), DELTA_BITS) - resize(signed(DataFromMisoDQ1), DELTA_BITS)
+												             - resize(signed(DataFromMisoDQ2), DELTA_BITS) + resize(signed(DataFromMisoDQ3), DELTA_BITS);
+												AccumPending <= '1';
 												
 											end if;
 								
+										when others => --only U/X in simulation; the four cases above are complete for synthesis
+											null;
+
 									end case;
 									
 								end if;
 								
 							end if;
 							
-						else
+						elsif (AccumPending = '0') then --let a pending accumulate land before a read snapshots or clears
 						
 							if (ReadAdcSample /= LastReadRequest) then
 					
