@@ -355,7 +355,7 @@ architecture PacketDecoderImplemenatation of PacketDecoder is
 					when WritingAdcs =>		
 						
 						StartResponseGenerator <= '1';
-						ResponseGeneratorPayloadType <= PayloadTypeFSMDacs;
+						ResponseGeneratorPayloadType <= PayloadTypeFSMAdcs;
 						ResponseGeneratorPayloadLen <= x"0018";
 						
 						ResponseGeneratorPayloadField0 <= AdcSampleA(7 downto 0);

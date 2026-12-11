@@ -3,7 +3,7 @@
 #OS: Linux 
 #Hostname: homework2
 
-# Fri Dec 11 13:29:18 2026
+# Fri Dec 11 14:11:50 2026
 
 #Implementation: synthesis
 
@@ -94,13 +94,13 @@ Synopsys VHDL Compiler, Version comp202209synp2, Build 179R, Built Jun 27 2023 0
 @N: CD140 :	| Using the VHDL 2008 Standard for file '/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/Main.vhd'.
 VHDL syntax check successful!
 @N: CD231 :"/home/summer/microchip/Libero_SoC_v2023.2/SynplifyPro/lib/vhd2008/std1164.vhd":889:16:889:17|Using onehot encoding for type mvl9plus. For example, enumeration 'U' is mapped to "1000000000".
-File /home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/RegisterSpace.vhd changed - recompiling
+File /home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd changed - recompiling
 
 At c_vhdl Exit (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 144MB peak: 144MB)
 
 
 Process completed successfully.
-# Fri Dec 11 13:29:18 2026
+# Fri Dec 11 14:11:50 2026
 
 ###########################################################]
 ###########################################################[
@@ -164,7 +164,7 @@ At c_ver Exit (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory
 
 
 Process completed successfully.
-# Fri Dec 11 13:29:18 2026
+# Fri Dec 11 14:11:50 2026
 
 ###########################################################]
 ###########################################################[
@@ -575,7 +575,7 @@ At c_ver Exit (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory
 
 
 Process completed successfully.
-# Fri Dec 11 13:29:19 2026
+# Fri Dec 11 14:11:50 2026
 
 ###########################################################]
 ###########################################################[
@@ -818,7 +818,6 @@ Running optimization stage 1 on PacketDecoder .......
 @W: CL190 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd":257:2:257:3|Optimizing register bit ResponseGeneratorPayloadLen(13) to a constant 0. To keep the instance, apply constraint syn_preserve=1 on the instance.
 @W: CL190 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd":257:2:257:3|Optimizing register bit ResponseGeneratorPayloadLen(14) to a constant 0. To keep the instance, apply constraint syn_preserve=1 on the instance.
 @W: CL190 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd":257:2:257:3|Optimizing register bit ResponseGeneratorPayloadLen(15) to a constant 0. To keep the instance, apply constraint syn_preserve=1 on the instance.
-@W: CL190 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd":257:2:257:3|Optimizing register bit ResponseGeneratorPayloadType(0) to a constant 0. To keep the instance, apply constraint syn_preserve=1 on the instance.
 @W: CL190 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd":257:2:257:3|Optimizing register bit ResponseGeneratorPayloadType(2) to a constant 0. To keep the instance, apply constraint syn_preserve=1 on the instance.
 @W: CL190 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd":257:2:257:3|Optimizing register bit ResponseGeneratorPayloadType(3) to a constant 0. To keep the instance, apply constraint syn_preserve=1 on the instance.
 @W: CL190 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd":257:2:257:3|Optimizing register bit ResponseGeneratorPayloadType(4) to a constant 0. To keep the instance, apply constraint syn_preserve=1 on the instance.
@@ -834,10 +833,9 @@ Running optimization stage 1 on PacketDecoder .......
 @W: CL190 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd":257:2:257:3|Optimizing register bit ResponseGeneratorPayloadType(15) to a constant 0. To keep the instance, apply constraint syn_preserve=1 on the instance.
 @W: CL279 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd":257:2:257:3|Pruning register bits 15 to 5 of ResponseGeneratorPayloadLen(15 downto 0). If this is not the intended behavior, drive the inputs with valid values, or inputs from the top level.
 @W: CL279 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd":257:2:257:3|Pruning register bits 2 to 0 of ResponseGeneratorPayloadLen(15 downto 0). If this is not the intended behavior, drive the inputs with valid values, or inputs from the top level.
-@W: CL169 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd":257:2:257:3|Pruning unused register U32_0Start. Make sure that there are no unused intermediate registers.
 @W: CL279 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd":257:2:257:3|Pruning register bits 15 to 14 of ResponseGeneratorPayloadType(15 downto 0). If this is not the intended behavior, drive the inputs with valid values, or inputs from the top level.
 @W: CL279 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd":257:2:257:3|Pruning register bits 12 to 2 of ResponseGeneratorPayloadType(15 downto 0). If this is not the intended behavior, drive the inputs with valid values, or inputs from the top level.
-@W: CL260 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd":257:2:257:3|Pruning register bit 0 of ResponseGeneratorPayloadType(15 downto 0). If this is not the intended behavior, drive the input with valid values, or an input from the top level.
+@W: CL169 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd":257:2:257:3|Pruning unused register U32_0Start. Make sure that there are no unused intermediate registers.
 Finished optimization stage 1 on PacketDecoder (CPU Time 0h:00m:00s, Memory Used current: 158MB peak: 158MB)
 @N: CD630 :"/home/summer/projects/CGraph/firmware/include/fpga/crc_fifo.vhd":40:7:40:13|Synthesizing work.crcfifo.implementation.
 Post processing for work.crcfifo.implementation
@@ -1159,11 +1157,11 @@ For a summary of runtime per design unit, please see file:
 
 
 
-At c_vhdl Exit (Real Time elapsed 0h:00m:02s; CPU Time elapsed 0h:00m:02s; Memory used current: 180MB peak: 180MB)
+At c_vhdl Exit (Real Time elapsed 0h:00m:01s; CPU Time elapsed 0h:00m:01s; Memory used current: 180MB peak: 180MB)
 
 
 Process completed successfully.
-# Fri Dec 11 13:29:21 2026
+# Fri Dec 11 14:11:52 2026
 
 ###########################################################]
 ###########################################################[
@@ -1201,7 +1199,7 @@ At syn_nfilter Exit (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; 
 Process took 0h:00m:01s realtime, 0h:00m:01s cputime
 
 Process completed successfully.
-# Fri Dec 11 13:29:22 2026
+# Fri Dec 11 14:11:52 2026
 
 ###########################################################]
 
@@ -1211,12 +1209,12 @@ For a summary of runtime and memory usage for all design units, please see file:
 
 @END
 
-At c_hdl Exit (Real Time elapsed 0h:00m:03s; CPU Time elapsed 0h:00m:03s; Memory used current: 45MB peak: 45MB)
+At c_hdl Exit (Real Time elapsed 0h:00m:02s; CPU Time elapsed 0h:00m:02s; Memory used current: 45MB peak: 45MB)
 
-Process took 0h:00m:03s realtime, 0h:00m:03s cputime
+Process took 0h:00m:02s realtime, 0h:00m:02s cputime
 
 Process completed successfully.
-# Fri Dec 11 13:29:22 2026
+# Fri Dec 11 14:11:52 2026
 
 ###########################################################]
 ###########################################################[
@@ -1247,12 +1245,12 @@ At syn_nfilter Exit (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; 
 Process took 0h:00m:01s realtime, 0h:00m:01s cputime
 
 Process completed successfully.
-# Fri Dec 11 13:29:23 2026
+# Fri Dec 11 14:11:53 2026
 
 ###########################################################]
 Premap Report
 
-# Fri Dec 11 13:29:23 2026
+# Fri Dec 11 14:11:54 2026
 
 
 Copyright (C) 1994-2022 Synopsys, Inc.
@@ -1302,8 +1300,8 @@ NConnInternalConnection caching is on
 @W: BN132 :"/home/summer/projects/CGraph/firmware/include/fpga/Ltc2378AccumTrio.vhd":309:2:309:3|Removing sequential instance Main_0.ltc2378.SampleLatched because it is equivalent to instance Main_0.ltc2378.SpiRst. To keep the instance, apply constraint syn_preserve=1 on the instance.
 @W: FX1172 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd":257:2:257:3|User-specified initial value defined for instance Main_0.PacketDecoder0.CurrentState[1:0] is being ignored due to limitations in architecture. 
 @W: FX1172 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd":257:2:257:3|User-specified initial value defined for instance Main_0.PacketDecoder0.NextState[1:0] is being ignored due to limitations in architecture. 
+@W: BN132 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd":257:2:257:3|Removing sequential instance Main_0.PacketDecoder0.ResponseGeneratorPayloadType[1:0] because it is equivalent to instance Main_0.PacketDecoder0.ResponseGeneratorPayloadLen[4:3]. To keep the instance, apply constraint syn_preserve=1 on the instance.
 @W: BN132 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd":257:2:257:3|Removing sequential instance Main_0.PacketDecoder0.ResponseGeneratorPayloadField7[7:0] because it is equivalent to instance Main_0.PacketDecoder0.ResponseGeneratorPayloadField15[7:0]. To keep the instance, apply constraint syn_preserve=1 on the instance.
-@W: BN132 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd":257:2:257:3|Removing sequential instance Main_0.PacketDecoder0.ResponseGeneratorPayloadType[1] because it is equivalent to instance Main_0.PacketDecoder0.ResponseGeneratorPayloadType[13]. To keep the instance, apply constraint syn_preserve=1 on the instance.
 
 Starting HSTDM IP insertion (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 296MB peak: 296MB)
 
@@ -1491,7 +1489,7 @@ ClockDivider2XPorts_work_main_architecture_main_0layer1_3|ClkDiv_inferred_clock[
 Finished Pre Mapping Phase.
 @N: BN225 |Writing default property annotation file /home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/synthesis/FineSteeringMirror.sap.
 
-Starting constraint checker (Real Time elapsed 0h:00m:01s; CPU Time elapsed 0h:00m:01s; Memory used current: 299MB peak: 299MB)
+Starting constraint checker (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 299MB peak: 299MB)
 
 Encoding state machine sm0_state[6:0] (in view: work.CoreResetP_Z2_layer0(verilog))
 original code -> new code
@@ -1517,23 +1515,23 @@ original code -> new code
    11 -> 11
 @N: MO225 :"/home/summer/projects/CGraph/firmware/include/fpga/PatternFinder.vhd":59:4:59:5|There are no possible illegal states for state machine BytePos[0:3] (in view: work.PatternFinder_work_main_architecture_main_1layer1(patternfinderimplemenatation)); safe FSM implementation is not required.
 
-Finished constraint checker preprocessing (Real Time elapsed 0h:00m:01s; CPU Time elapsed 0h:00m:01s; Memory used current: 299MB peak: 299MB)
+Finished constraint checker preprocessing (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 299MB peak: 299MB)
 
 @W: MF511 |Found issues with constraints. Please check constraint checker report "/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/synthesis/FineSteeringMirror_cck.rpt" .
 
-Finished constraint checker (Real Time elapsed 0h:00m:01s; CPU Time elapsed 0h:00m:01s; Memory used current: 300MB peak: 300MB)
+Finished constraint checker (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:01s; Memory used current: 300MB peak: 300MB)
 
 Pre-mapping successful!
 
 At Mapper Exit (Real Time elapsed 0h:00m:01s; CPU Time elapsed 0h:00m:01s; Memory used current: 300MB peak: 300MB)
 
 Process took 0h:00m:01s realtime, 0h:00m:01s cputime
-# Fri Dec 11 13:29:25 2026
+# Fri Dec 11 14:11:55 2026
 
 ###########################################################]
 Map & Optimize Report
 
-# Fri Dec 11 13:29:25 2026
+# Fri Dec 11 14:11:55 2026
 
 
 Copyright (C) 1994-2022 Synopsys, Inc.
@@ -1717,7 +1715,7 @@ Available hyper_sources - for debug and ip models
 
 Only the first 100 messages of id 'BN362' are reported. To see all messages use 'report_messages -log /home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/synthesis/synlog/FineSteeringMirror_fpga_mapper.srr -id BN362' in the Tcl shell. To see all messages in future runs, use the command 'message_override -limit {BN362} -count unlimited' in the Tcl shell.
 
-Finished RTL optimizations (Real Time elapsed 0h:00m:01s; CPU Time elapsed 0h:00m:01s; Memory used current: 290MB peak: 290MB)
+Finished RTL optimizations (Real Time elapsed 0h:00m:00s; CPU Time elapsed 0h:00m:00s; Memory used current: 290MB peak: 290MB)
 
 @N: MO231 :"/home/summer/projects/CGraph/firmware/include/fpga/VariableClockDivider.vhd":57:2:57:3|Found counter in view:work.Main(architecture_main) instance DacDithererMaxA.DitherClk.ClkDiv[14:0] 
 @N: MO231 :"/home/summer/projects/CGraph/firmware/include/fpga/VariableClockDivider.vhd":57:2:57:3|Found counter in view:work.Main(architecture_main) instance DacDithererMaxB.DitherClk.ClkDiv[14:0] 
@@ -1858,7 +1856,7 @@ original code -> new code
 @N: MO231 :"/home/summer/projects/CGraph/firmware/include/fpga/fifo_gen.vhd":71:2:71:3|Found counter in view:work.gated_fifo_8_11_0(rtl) instance fifo_i.waddr_r[10:0] 
 @N: MO231 :"/home/summer/projects/CGraph/firmware/include/fpga/fifo_gen.vhd":71:2:71:3|Found counter in view:work.gated_fifo_8_11_0(rtl) instance fifo_i.raddr_r[10:0] 
 
-Starting factoring (Real Time elapsed 0h:00m:04s; CPU Time elapsed 0h:00m:04s; Memory used current: 299MB peak: 299MB)
+Starting factoring (Real Time elapsed 0h:00m:02s; CPU Time elapsed 0h:00m:02s; Memory used current: 299MB peak: 299MB)
 
 @W: BN132 :"/home/summer/projects/CGraph/firmware/include/fpga/PatternFinder.vhd":59:4:59:5|Removing instance Main_0.RS422_Rx0.UartFifo.FooterFinder.LastWriteReq because it is equivalent to instance Main_0.RS422_Rx0.UartFifo.CRCLatcher.LastWriteReq. To keep the instance, apply constraint syn_preserve=1 on the instance.
 @W: BN132 :"/home/summer/projects/CGraph/firmware/include/fpga/PatternFinder.vhd":59:4:59:5|Removing instance Main_0.RS422_Rx0.UartFifo.HeaderFinder.LastWriteReq because it is equivalent to instance Main_0.RS422_Rx0.UartFifo.CRCLatcher.LastWriteReq. To keep the instance, apply constraint syn_preserve=1 on the instance.
@@ -1881,96 +1879,97 @@ Starting factoring (Real Time elapsed 0h:00m:04s; CPU Time elapsed 0h:00m:04s; M
 @W: BN132 :"/home/summer/projects/CGraph/firmware/include/fpga/SpiMasterQuad.vhd":110:2:110:3|Removing instance Main_0.FSMDacsMax_i.Spi.DataToMosiA_i[2] because it is equivalent to instance Main_0.FSMDacsMax_i.Spi.DataToMosiA_i[1]. To keep the instance, apply constraint syn_preserve=1 on the instance.
 @W: BN132 :"/home/summer/projects/CGraph/firmware/include/fpga/SpiMasterQuad.vhd":110:2:110:3|Removing instance Main_0.FSMDacsMax_i.Spi.DataToMosiA_i[1] because it is equivalent to instance Main_0.FSMDacsMax_i.Spi.DataToMosiA_i[0]. To keep the instance, apply constraint syn_preserve=1 on the instance.
 
-Finished factoring (Real Time elapsed 0h:00m:08s; CPU Time elapsed 0h:00m:08s; Memory used current: 341MB peak: 341MB)
+Finished factoring (Real Time elapsed 0h:00m:04s; CPU Time elapsed 0h:00m:04s; Memory used current: 342MB peak: 342MB)
 
 NConnInternalConnection caching is on
 
-Finished generic timing optimizations - Pass 1 (Real Time elapsed 0h:00m:09s; CPU Time elapsed 0h:00m:09s; Memory used current: 355MB peak: 355MB)
+Finished generic timing optimizations - Pass 1 (Real Time elapsed 0h:00m:05s; CPU Time elapsed 0h:00m:05s; Memory used current: 360MB peak: 360MB)
 
 
-Starting Early Timing Optimization (Real Time elapsed 0h:00m:10s; CPU Time elapsed 0h:00m:11s; Memory used current: 355MB peak: 355MB)
+Starting Early Timing Optimization (Real Time elapsed 0h:00m:06s; CPU Time elapsed 0h:00m:06s; Memory used current: 360MB peak: 360MB)
 
 
-Finished Early Timing Optimization (Real Time elapsed 0h:00m:13s; CPU Time elapsed 0h:00m:13s; Memory used current: 355MB peak: 355MB)
+Finished Early Timing Optimization (Real Time elapsed 0h:00m:08s; CPU Time elapsed 0h:00m:08s; Memory used current: 360MB peak: 360MB)
 
 
-Finished generic timing optimizations - Pass 2 (Real Time elapsed 0h:00m:14s; CPU Time elapsed 0h:00m:14s; Memory used current: 355MB peak: 355MB)
+Finished generic timing optimizations - Pass 2 (Real Time elapsed 0h:00m:09s; CPU Time elapsed 0h:00m:09s; Memory used current: 360MB peak: 360MB)
 
 
-Finished preparing to map (Real Time elapsed 0h:00m:15s; CPU Time elapsed 0h:00m:15s; Memory used current: 355MB peak: 355MB)
+Finished preparing to map (Real Time elapsed 0h:00m:10s; CPU Time elapsed 0h:00m:10s; Memory used current: 360MB peak: 360MB)
 
 
-Finished technology mapping (Real Time elapsed 0h:00m:17s; CPU Time elapsed 0h:00m:17s; Memory used current: 408MB peak: 408MB)
+Finished technology mapping (Real Time elapsed 0h:00m:11s; CPU Time elapsed 0h:00m:11s; Memory used current: 414MB peak: 414MB)
 
 Pass		 CPU time		Worst Slack		Luts / Registers
 ------------------------------------------------------------
-   1		0h:00m:17s		    -2.23ns		4693 /      3645
-   2		0h:00m:18s		    -2.23ns		4639 /      3645
-@N: FX271 :"/home/summer/projects/CGraph/firmware/include/fpga/PeekRingBuffer.vhd":375:4:375:5|Replicating instance Main_0.RS422_Rx0.UartFifo.WriteAddress[0] (in view: work.FineSteeringMirror(verilog)) with 25 loads 2 times to improve timing.
-@N: FX271 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd":257:2:257:3|Replicating instance Main_0.PacketDecoder0.ResponseGeneratorPayloadLen[3] (in view: work.FineSteeringMirror(verilog)) with 10 loads 1 time to improve timing.
-@N: FX271 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd":257:2:257:3|Replicating instance Main_0.PacketDecoder0.ResponseGeneratorPayloadLen[4] (in view: work.FineSteeringMirror(verilog)) with 9 loads 1 time to improve timing.
-@N: FX271 :"/home/summer/projects/CGraph/firmware/include/fpga/PeekRingBuffer.vhd":375:4:375:5|Replicating instance Main_0.RS422_Rx0.UartFifo.WriteAddress[1] (in view: work.FineSteeringMirror(verilog)) with 24 loads 2 times to improve timing.
-@N: FX271 :"/home/summer/projects/CGraph/firmware/include/fpga/PeekRingBuffer.vhd":375:4:375:5|Replicating instance Main_0.RS422_Rx0.UartFifo.WriteAddress[5] (in view: work.FineSteeringMirror(verilog)) with 27 loads 2 times to improve timing.
+   1		0h:00m:11s		    -2.25ns		4706 /      3645
+   2		0h:00m:11s		    -2.25ns		4648 /      3645
+   3		0h:00m:12s		    -2.25ns		4649 /      3645
+@N: FX271 :"/home/summer/projects/CGraph/firmware/include/fpga/PeekRingBuffer.vhd":375:4:375:5|Replicating instance Main_0.RS422_Rx0.UartFifo.WriteAddress[0] (in view: work.FineSteeringMirror(verilog)) with 27 loads 1 time to improve timing.
+@N: FX271 :"/home/summer/projects/CGraph/firmware/include/fpga/PeekRingBuffer.vhd":375:4:375:5|Replicating instance Main_0.RS422_Rx0.UartFifo.WriteAddress[1] (in view: work.FineSteeringMirror(verilog)) with 23 loads 2 times to improve timing.
 @N: FX271 :"/home/summer/projects/CGraph/firmware/include/fpga/PeekRingBuffer.vhd":375:4:375:5|Replicating instance Main_0.RS422_Rx0.UartFifo.WriteAddress[4] (in view: work.FineSteeringMirror(verilog)) with 27 loads 2 times to improve timing.
+@N: FX271 :"/home/summer/projects/CGraph/firmware/include/fpga/PeekRingBuffer.vhd":375:4:375:5|Replicating instance Main_0.RS422_Rx0.UartFifo.WriteAddress[5] (in view: work.FineSteeringMirror(verilog)) with 27 loads 2 times to improve timing.
 @N: FX271 :"/home/summer/projects/CGraph/firmware/include/fpga/PeekRingBuffer.vhd":375:4:375:5|Replicating instance Main_0.RS422_Rx0.UartFifo.WriteAddress[3] (in view: work.FineSteeringMirror(verilog)) with 26 loads 2 times to improve timing.
+@N: FX271 :"/home/summer/projects/CGraph/firmware/include/fpga/PeekRingBuffer.vhd":375:4:375:5|Replicating instance Main_0.RS422_Rx0.UartFifo.WriteAddress[2] (in view: work.FineSteeringMirror(verilog)) with 24 loads 2 times to improve timing.
+@N: FX271 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/RegisterSpace.vhd":813:7:813:39|Replicating instance Main_0.RegisterSpace.DataOut_156_sn_m30_0 (in view: work.FineSteeringMirror(verilog)) with 40 loads 3 times to improve timing.
 @N: FX271 :"/home/summer/projects/CGraph/firmware/include/fpga/PeekRingBuffer.vhd":347:15:347:16|Replicating instance Main_0.RS422_Rx0.UartFifo.WriteAccepted (in view: work.FineSteeringMirror(verilog)) with 89 loads 3 times to improve timing.
 Timing driven replication report
-Added 12 Registers via timing driven replication
-Added 3 LUTs via timing driven replication
+Added 11 Registers via timing driven replication
+Added 6 LUTs via timing driven replication
 
-   3		0h:00m:22s		    -0.99ns		4660 /      3657
-   4		0h:00m:22s		    -0.80ns		4663 /      3657
-   5		0h:00m:22s		    -0.30ns		4662 /      3657
-   6		0h:00m:22s		    -0.01ns		4663 /      3657
-   7		0h:00m:22s		     0.16ns		4664 /      3657
-   8		0h:00m:22s		     0.32ns		4666 /      3657
-   9		0h:00m:23s		     0.32ns		4667 /      3657
-@N: FP130 |Promoting Net Main_0.shot_i_arst on CLKINT  I_1068 
-@N: FP130 |Promoting Net Main_0.Uart0FifoReset_i_arst on CLKINT  I_1069 
-@N: FP130 |Promoting Net Main_0.Uart2FifoReset_i_i on CLKINT  I_1070 
-@N: FP130 |Promoting Net Main_0.Uart3FifoReset_i_i on CLKINT  I_1071 
-@N: FP130 |Promoting Net Main_0.SpiRst_arst on CLKINT  I_1072 
-@N: FP130 |Promoting Net Main_0.ltc2378.SpiRst_arst on CLKINT  I_1073 
-@N: FP130 |Promoting Net Main_0.FSMDacsTi_i.SpiRst_arst on CLKINT  I_1074 
-@N: FP130 |Promoting Net Main_0.RegisterSpace.PPSCountReset on CLKINT  I_1075 
-@N: FP130 |Promoting Net Main_0.ClkDac_i.SpiRst_arst on CLKINT  I_1076 
-@N: FP130 |Promoting Net Main_0.ads1258.SpiRst_arst on CLKINT  I_1077 
-@N: FP130 |Promoting Net Main_0.RS422_Rx0.UartFifo.N_1095_i_i on CLKINT  I_1078 
-@N: FP130 |Promoting Net Main_0.PacketDecoder0.ResponseGenerator.CrcRst on CLKINT  I_1079 
-@N: FP130 |Promoting Net Main_0.RS422_Rx0.UartFifo.CrcRst_arst on CLKINT  I_1080 
-@N: FP130 |Promoting Net Main_0.RS422_Rx0_Crcer.CrcComplete_i_arst on CLKINT  I_1081 
-@N: FP130 |Promoting Net Main_0.UartClk2 on CLKINT  I_1082 
-@N: FP130 |Promoting Net Main_0.UartClk3 on CLKINT  I_1083 
-@N: FP130 |Promoting Net Main_0.UartClk0 on CLKINT  I_1084 
-@N: FP130 |Promoting Net Main_0.UartClk1 on CLKINT  I_1085 
-@N: FP130 |Promoting Net Main_0.MonitorAdcReset_i_i on CLKINT  I_1086 
-@N: FP130 |Promoting Net Main_0.UartTxClk3 on CLKINT  I_1087 
-@N: FP130 |Promoting Net Main_0.UartTxClk2 on CLKINT  I_1088 
-@N: FP130 |Promoting Net Main_0.UartTxClk1 on CLKINT  I_1089 
-@N: FP130 |Promoting Net Main_0.UartTxClk0 on CLKINT  I_1090 
+   4		0h:00m:13s		    -0.96ns		4675 /      3656
+   5		0h:00m:14s		    -0.45ns		4676 /      3656
+   6		0h:00m:14s		    -0.26ns		4675 /      3656
+   7		0h:00m:14s		     0.01ns		4677 /      3656
+   8		0h:00m:14s		     0.20ns		4677 /      3656
+   9		0h:00m:14s		     0.32ns		4680 /      3656
+  10		0h:00m:14s		     0.32ns		4680 /      3656
+@N: FP130 |Promoting Net Main_0.shot_i_arst on CLKINT  I_1062 
+@N: FP130 |Promoting Net Main_0.Uart0FifoReset_i_arst on CLKINT  I_1063 
+@N: FP130 |Promoting Net Main_0.Uart2FifoReset_i_i on CLKINT  I_1064 
+@N: FP130 |Promoting Net Main_0.Uart3FifoReset_i_i on CLKINT  I_1065 
+@N: FP130 |Promoting Net Main_0.SpiRst_arst on CLKINT  I_1066 
+@N: FP130 |Promoting Net Main_0.ltc2378.SpiRst_arst on CLKINT  I_1067 
+@N: FP130 |Promoting Net Main_0.FSMDacsTi_i.SpiRst_arst on CLKINT  I_1068 
+@N: FP130 |Promoting Net Main_0.RegisterSpace.PPSCountReset on CLKINT  I_1069 
+@N: FP130 |Promoting Net Main_0.ClkDac_i.SpiRst_arst on CLKINT  I_1070 
+@N: FP130 |Promoting Net Main_0.ads1258.SpiRst_arst on CLKINT  I_1071 
+@N: FP130 |Promoting Net Main_0.RS422_Rx0.UartFifo.N_1095_i_i on CLKINT  I_1072 
+@N: FP130 |Promoting Net Main_0.PacketDecoder0.ResponseGenerator.CrcRst on CLKINT  I_1073 
+@N: FP130 |Promoting Net Main_0.RS422_Rx0.UartFifo.CrcRst_arst on CLKINT  I_1074 
+@N: FP130 |Promoting Net Main_0.RS422_Rx0_Crcer.CrcComplete_i_arst on CLKINT  I_1075 
+@N: FP130 |Promoting Net Main_0.UartClk2 on CLKINT  I_1076 
+@N: FP130 |Promoting Net Main_0.UartClk3 on CLKINT  I_1077 
+@N: FP130 |Promoting Net Main_0.UartClk0 on CLKINT  I_1078 
+@N: FP130 |Promoting Net Main_0.UartClk1 on CLKINT  I_1079 
+@N: FP130 |Promoting Net Main_0.MonitorAdcReset_i_i on CLKINT  I_1080 
+@N: FP130 |Promoting Net Main_0.UartTxClk3 on CLKINT  I_1081 
+@N: FP130 |Promoting Net Main_0.UartTxClk2 on CLKINT  I_1082 
+@N: FP130 |Promoting Net Main_0.UartTxClk1 on CLKINT  I_1083 
+@N: FP130 |Promoting Net Main_0.UartTxClk0 on CLKINT  I_1084 
 
 Added 0 Buffers
 Added 0 Cells via replication
 	Added 0 Sequential Cells via replication
 	Added 0 Combinational Cells via replication
 
-Finished technology timing optimizations and critical path resynthesis (Real Time elapsed 0h:00m:24s; CPU Time elapsed 0h:00m:24s; Memory used current: 414MB peak: 414MB)
+Finished technology timing optimizations and critical path resynthesis (Real Time elapsed 0h:00m:15s; CPU Time elapsed 0h:00m:15s; Memory used current: 414MB peak: 414MB)
 
 
-Finished restoring hierarchy (Real Time elapsed 0h:00m:24s; CPU Time elapsed 0h:00m:24s; Memory used current: 416MB peak: 416MB)
+Finished restoring hierarchy (Real Time elapsed 0h:00m:15s; CPU Time elapsed 0h:00m:15s; Memory used current: 414MB peak: 414MB)
 
 
-Starting CDBProcessSetClockGroups... (Real Time elapsed 0h:00m:25s; CPU Time elapsed 0h:00m:25s; Memory used current: 416MB peak: 416MB)
+Starting CDBProcessSetClockGroups... (Real Time elapsed 0h:00m:15s; CPU Time elapsed 0h:00m:15s; Memory used current: 414MB peak: 414MB)
 
 
-Finished with CDBProcessSetClockGroups (Real Time elapsed 0h:00m:25s; CPU Time elapsed 0h:00m:25s; Memory used current: 416MB peak: 416MB)
+Finished with CDBProcessSetClockGroups (Real Time elapsed 0h:00m:15s; CPU Time elapsed 0h:00m:15s; Memory used current: 414MB peak: 414MB)
 
 
-Start Writing Netlists (Real Time elapsed 0h:00m:25s; CPU Time elapsed 0h:00m:25s; Memory used current: 416MB peak: 416MB)
+Start Writing Netlists (Real Time elapsed 0h:00m:15s; CPU Time elapsed 0h:00m:15s; Memory used current: 414MB peak: 414MB)
 
 Writing Analyst data base /home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/synthesis/synwork/FineSteeringMirror_m.srm
 
-Finished Writing Netlist Databases (Real Time elapsed 0h:00m:26s; CPU Time elapsed 0h:00m:26s; Memory used current: 416MB peak: 416MB)
+Finished Writing Netlist Databases (Real Time elapsed 0h:00m:16s; CPU Time elapsed 0h:00m:16s; Memory used current: 414MB peak: 414MB)
 
 Writing Verilog Simulation files
 @N: BW103 |The default time unit for the Synopsys Constraint File (SDC or FDC) is 1ns.
@@ -1984,13 +1983,13 @@ Writing Verilog Simulation files
 @W: BW156 :|Option "-name" of set_clock_groups cannot be forward-annotated; there is no equivalent option in your place-and-route tool.
 @W: BW156 :|Option "-name" of set_clock_groups cannot be forward-annotated; there is no equivalent option in your place-and-route tool.
 
-Finished Writing Verilog Simulation files (Real Time elapsed 0h:00m:28s; CPU Time elapsed 0h:00m:28s; Memory used current: 416MB peak: 416MB)
+Finished Writing Verilog Simulation files (Real Time elapsed 0h:00m:18s; CPU Time elapsed 0h:00m:17s; Memory used current: 414MB peak: 414MB)
 
 
-Finished Writing Netlists (Real Time elapsed 0h:00m:28s; CPU Time elapsed 0h:00m:28s; Memory used current: 416MB peak: 416MB)
+Finished Writing Netlists (Real Time elapsed 0h:00m:18s; CPU Time elapsed 0h:00m:17s; Memory used current: 414MB peak: 414MB)
 
 
-Start final timing analysis (Real Time elapsed 0h:00m:28s; CPU Time elapsed 0h:00m:28s; Memory used current: 416MB peak: 416MB)
+Start final timing analysis (Real Time elapsed 0h:00m:18s; CPU Time elapsed 0h:00m:18s; Memory used current: 414MB peak: 414MB)
 
 @W: MT246 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/work/FineSteeringMirror_sb/FABOSC_0/FineSteeringMirror_sb_FABOSC_0_OSC.v":28:46:28:53|Blackbox XTLOSC is missing a user supplied timing model. This may have a negative effect on timing analysis and optimizations (Quality of Results)
 @W: MT246 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/component/work/FineSteeringMirror_sb/CCC_0/FineSteeringMirror_sb_CCC_0_FCCC.v":20:36:20:43|Blackbox CCC is missing a user supplied timing model. This may have a negative effect on timing analysis and optimizations (Quality of Results)
@@ -2008,7 +2007,7 @@ Start final timing analysis (Real Time elapsed 0h:00m:28s; CPU Time elapsed 0h:0
 
 
 ##### START OF TIMING REPORT #####[
-# Timing report written on Fri Dec 11 13:29:53 2026
+# Timing report written on Fri Dec 11 14:12:13 2026
 #
 
 
@@ -2035,14 +2034,14 @@ Starting Clock                                                                  
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 ClockDivider2XPorts_work_main_architecture_main_0layer1_0|ClkDiv_inferred_clock[3]          100.0 MHz     238.3 MHz     10.000        4.196         5.804     inferred                                                              Inferred_clkgroup_0_1
 ClockDivider2XPorts_work_main_architecture_main_0layer1_1|ClkDiv_inferred_clock[3]          100.0 MHz     254.1 MHz     10.000        3.936         6.064     inferred                                                              Inferred_clkgroup_0_3
-ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3]          100.0 MHz     238.3 MHz     10.000        4.196         5.804     inferred                                                              Inferred_clkgroup_0_5
+ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3]          100.0 MHz     254.1 MHz     10.000        3.936         6.064     inferred                                                              Inferred_clkgroup_0_5
 ClockDivider2XPorts_work_main_architecture_main_0layer1_3|ClkDiv_inferred_clock[3]          100.0 MHz     254.1 MHz     10.000        3.936         6.064     inferred                                                              Inferred_clkgroup_0_7
 FineSteeringMirror_sb_0/CCC_0/GL0                                                           102.0 MHz     116.9 MHz     9.804         8.556         1.248     generated (from FineSteeringMirror_sb_0/FABOSC_0/I_XTLOSC/CLKOUT)     default_clkgroup     
 FineSteeringMirror_sb_0/FABOSC_0/I_RCOSC_25_50MHZ/CLKOUT                                    50.0 MHz      NA            20.000        NA            NA        declared                                                              default_clkgroup     
 FineSteeringMirror_sb_0/FABOSC_0/I_XTLOSC/CLKOUT                                            8.5 MHz       NA            117.647       NA            NA        declared                                                              default_clkgroup     
 VariableClockDivider2XPorts_work_main_architecture_main_0layer1_0|clko_i_inferred_clock     100.0 MHz     225.1 MHz     10.000        4.442         5.558     inferred                                                              Inferred_clkgroup_0_2
-VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     100.0 MHz     225.1 MHz     10.000        4.442         5.558     inferred                                                              Inferred_clkgroup_0_4
-VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     100.0 MHz     225.1 MHz     10.000        4.442         5.558     inferred                                                              Inferred_clkgroup_0_6
+VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     100.0 MHz     225.6 MHz     10.000        4.434         5.566     inferred                                                              Inferred_clkgroup_0_4
+VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     100.0 MHz     225.6 MHz     10.000        4.434         5.566     inferred                                                              Inferred_clkgroup_0_6
 VariableClockDivider2XPorts_work_main_architecture_main_0layer1_3|clko_i_inferred_clock     100.0 MHz     225.1 MHz     10.000        4.442         5.558     inferred                                                              Inferred_clkgroup_0_8
 System                                                                                      100.0 MHz     260.5 MHz     10.000        3.839         6.161     system                                                                system_clkgroup      
 =========================================================================================================================================================================================================================================================
@@ -2077,11 +2076,11 @@ VariableClockDivider2XPorts_work_main_architecture_main_0layer1_0|clko_i_inferre
 ClockDivider2XPorts_work_main_architecture_main_0layer1_1|ClkDiv_inferred_clock[3]       FineSteeringMirror_sb_0/CCC_0/GL0                                                        |  Diff grp    -      |  No paths    -      |  No paths    -      |  No paths    -    
 ClockDivider2XPorts_work_main_architecture_main_0layer1_1|ClkDiv_inferred_clock[3]       ClockDivider2XPorts_work_main_architecture_main_0layer1_1|ClkDiv_inferred_clock[3]       |  10.000      6.064  |  No paths    -      |  No paths    -      |  No paths    -    
 VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock  FineSteeringMirror_sb_0/CCC_0/GL0                                                        |  Diff grp    -      |  No paths    -      |  No paths    -      |  No paths    -    
-VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock  VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock  |  10.000      5.558  |  No paths    -      |  No paths    -      |  No paths    -    
+VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock  VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock  |  10.000      5.566  |  No paths    -      |  No paths    -      |  No paths    -    
 ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3]       FineSteeringMirror_sb_0/CCC_0/GL0                                                        |  Diff grp    -      |  No paths    -      |  No paths    -      |  No paths    -    
-ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3]       ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3]       |  10.000      5.804  |  No paths    -      |  No paths    -      |  No paths    -    
+ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3]       ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3]       |  10.000      6.064  |  No paths    -      |  No paths    -      |  No paths    -    
 VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock  FineSteeringMirror_sb_0/CCC_0/GL0                                                        |  Diff grp    -      |  No paths    -      |  No paths    -      |  No paths    -    
-VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock  VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock  |  10.000      5.558  |  No paths    -      |  No paths    -      |  No paths    -    
+VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock  VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock  |  10.000      5.566  |  No paths    -      |  No paths    -      |  No paths    -    
 ClockDivider2XPorts_work_main_architecture_main_0layer1_3|ClkDiv_inferred_clock[3]       FineSteeringMirror_sb_0/CCC_0/GL0                                                        |  Diff grp    -      |  No paths    -      |  No paths    -      |  No paths    -    
 ClockDivider2XPorts_work_main_architecture_main_0layer1_3|ClkDiv_inferred_clock[3]       ClockDivider2XPorts_work_main_architecture_main_0layer1_3|ClkDiv_inferred_clock[3]       |  10.000      6.064  |  No paths    -      |  No paths    -      |  No paths    -    
 VariableClockDivider2XPorts_work_main_architecture_main_0layer1_3|clko_i_inferred_clock  FineSteeringMirror_sb_0/CCC_0/GL0                                                        |  Diff grp    -      |  No paths    -      |  No paths    -      |  No paths    -    
@@ -2320,10 +2319,10 @@ Starting Points with Worst Slack
 Instance                                  Reference                                                                              Type     Pin     Net                  Time        Slack
                                           Clock                                                                                                                                         
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-Main_0.RS422_Tx1.UartTxUart.BitCnt[1]     ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3]     SLE      Q       BitCnt[1]            0.087       5.804
-Main_0.RS422_Tx1.UartTxUart.BitCnt[0]     ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3]     SLE      Q       BitCnt[0]            0.108       5.984
-Main_0.RS422_Tx1.UartTxUart.BitCnt[3]     ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3]     SLE      Q       BitCnt[3]            0.108       6.026
-Main_0.RS422_Tx1.UartTxUart.BitCnt[2]     ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3]     SLE      Q       BitCnt[2]            0.108       6.147
+Main_0.RS422_Tx1.UartTxUart.BitCnt[0]     ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3]     SLE      Q       BitCnt[0]            0.087       6.064
+Main_0.RS422_Tx1.UartTxUart.BitCnt[1]     ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3]     SLE      Q       BitCnt[1]            0.108       6.082
+Main_0.RS422_Tx1.UartTxUart.BitCnt[3]     ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3]     SLE      Q       BitCnt[3]            0.108       6.246
+Main_0.RS422_Tx1.UartTxUart.BitCnt[2]     ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3]     SLE      Q       BitCnt[2]            0.108       6.326
 Main_0.RS422_Tx1.IBufStartTx.O            ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3]     SLE      Q       StartTx_i            0.087       7.520
 Main_0.RS422_Tx1.UartTxUart.Busy_i        ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3]     SLE      Q       TxInProgress_i_i     0.108       7.564
 Main_0.RS422_Tx1.UartTxUart.LastGo        ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3]     SLE      Q       LastGo               0.108       7.689
@@ -2338,12 +2337,12 @@ Ending Points with Worst Slack
 Instance                                  Reference                                                                              Type     Pin     Net              Time         Slack
                                           Clock                                                                                                                                      
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-Main_0.RS422_Tx1.UartTxUart.BitCnt[3]     ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3]     SLE      D       BitCnt_7[3]      9.745        5.804
-Main_0.RS422_Tx1.UartTxUart.BitCnt[0]     ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3]     SLE      D       BitCnt_7[0]      9.745        6.159
-Main_0.RS422_Tx1.UartTxUart.Busy_i        ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3]     SLE      D       Busy_i_1         9.745        6.408
-Main_0.RS422_Tx1.UartTxUart.BitCnt[2]     ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3]     SLE      D       BitCnt_7[2]      9.745        6.631
-Main_0.RS422_Tx1.UartTxUart.BitCnt[1]     ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3]     SLE      D       BitCnt_7[1]      9.745        6.756
-Main_0.RS422_Tx1.UartTxUart.TxD           ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3]     SLE      D       TxD_3_iv_i       9.745        6.964
+Main_0.RS422_Tx1.UartTxUart.BitCnt[3]     ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3]     SLE      D       BitCnt_7[3]      9.745        6.064
+Main_0.RS422_Tx1.UartTxUart.BitCnt[2]     ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3]     SLE      D       BitCnt_7[2]      9.745        6.194
+Main_0.RS422_Tx1.UartTxUart.BitCnt[0]     ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3]     SLE      D       BitCnt_7[0]      9.745        6.419
+Main_0.RS422_Tx1.UartTxUart.Busy_i        ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3]     SLE      D       Busy_i_1         9.745        6.668
+Main_0.RS422_Tx1.UartTxUart.BitCnt[1]     ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3]     SLE      D       BitCnt_7[1]      9.745        6.948
+Main_0.RS422_Tx1.UartTxUart.TxD           ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3]     SLE      D       TxD_3_iv_i       9.745        7.042
 Main_0.RS422_Tx1.UartTxUart.LastGo        ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3]     SLE      EN      un1_busy_i_1     9.662        8.329
 Main_0.RS422_Tx1.UartTxUart.LastGo        ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3]     SLE      D       StartTx_i        9.745        8.912
 Main_0.RS422_Tx1.IBufStartTx.O            ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3]     SLE      D       Temp1            9.745        9.409
@@ -2361,12 +2360,12 @@ Path information for path number 1:
     + Clock delay at ending point:           0.000 (ideal)
     = Required time:                         9.745
 
-    - Propagation time:                      3.941
+    - Propagation time:                      3.681
     - Clock delay at starting point:         0.000 (ideal)
-    = Slack (non-critical) :                 5.804
+    = Slack (non-critical) :                 6.064
 
     Number of logic level(s):                4
-    Starting point:                          Main_0.RS422_Tx1.UartTxUart.BitCnt[1] / Q
+    Starting point:                          Main_0.RS422_Tx1.UartTxUart.BitCnt[0] / Q
     Ending point:                            Main_0.RS422_Tx1.UartTxUart.BitCnt[3] / D
     The start point is clocked by            ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3] [rising] (rise=0.000 fall=5.000 period=10.000) on pin CLK
     The end   point is clocked by            ClockDivider2XPorts_work_main_architecture_main_0layer1_2|ClkDiv_inferred_clock[3] [rising] (rise=0.000 fall=5.000 period=10.000) on pin CLK
@@ -2374,23 +2373,23 @@ Path information for path number 1:
 Instance / Net                                              Pin      Pin               Arrival     No. of    
 Name                                               Type     Name     Dir     Delay     Time        Fan Out(s)
 -------------------------------------------------------------------------------------------------------------
-Main_0.RS422_Tx1.UartTxUart.BitCnt[1]              SLE      Q        Out     0.087     0.087 r     -         
-BitCnt[1]                                          Net      -        -       1.017     -           9         
-Main_0.RS422_Tx1.UartTxUart.txd20                  CFG4     D        In      -         1.105 r     -         
-Main_0.RS422_Tx1.UartTxUart.txd20                  CFG4     Y        Out     0.326     1.431 f     -         
-txd20                                              Net      -        -       0.745     -           3         
-Main_0.RS422_Tx1.UartTxUart.Busy_i_1_0             CFG2     A        In      -         2.176 f     -         
-Main_0.RS422_Tx1.UartTxUart.Busy_i_1_0             CFG2     Y        Out     0.087     2.264 f     -         
-un1_txd19                                          Net      -        -       0.745     -           3         
-Main_0.RS422_Tx1.UartTxUart.BitCnt_7_f0_RNO[3]     CFG4     C        In      -         3.009 f     -         
-Main_0.RS422_Tx1.UartTxUart.BitCnt_7_f0_RNO[3]     CFG4     Y        Out     0.210     3.218 f     -         
+Main_0.RS422_Tx1.UartTxUart.BitCnt[0]              SLE      Q        Out     0.087     0.087 r     -         
+BitCnt[0]                                          Net      -        -       0.936     -           7         
+Main_0.RS422_Tx1.UartTxUart.txd20                  CFG4     D        In      -         1.024 r     -         
+Main_0.RS422_Tx1.UartTxUart.txd20                  CFG4     Y        Out     0.326     1.350 f     -         
+txd20                                              Net      -        -       0.497     -           2         
+Main_0.RS422_Tx1.UartTxUart.Busy_i_1_0             CFG2     A        In      -         1.847 f     -         
+Main_0.RS422_Tx1.UartTxUart.Busy_i_1_0             CFG2     Y        Out     0.087     1.934 f     -         
+un1_txd19                                          Net      -        -       0.815     -           4         
+Main_0.RS422_Tx1.UartTxUart.BitCnt_7_f0_RNO[3]     CFG4     C        In      -         2.748 f     -         
+Main_0.RS422_Tx1.UartTxUart.BitCnt_7_f0_RNO[3]     CFG4     Y        Out     0.210     2.958 f     -         
 CO2                                                Net      -        -       0.248     -           1         
-Main_0.RS422_Tx1.UartTxUart.BitCnt_7_f0[3]         CFG4     C        In      -         3.467 f     -         
-Main_0.RS422_Tx1.UartTxUart.BitCnt_7_f0[3]         CFG4     Y        Out     0.226     3.693 r     -         
+Main_0.RS422_Tx1.UartTxUart.BitCnt_7_f0[3]         CFG4     C        In      -         3.207 f     -         
+Main_0.RS422_Tx1.UartTxUart.BitCnt_7_f0[3]         CFG4     Y        Out     0.226     3.432 r     -         
 BitCnt_7[3]                                        Net      -        -       0.248     -           1         
-Main_0.RS422_Tx1.UartTxUart.BitCnt[3]              SLE      D        In      -         3.941 r     -         
+Main_0.RS422_Tx1.UartTxUart.BitCnt[3]              SLE      D        In      -         3.681 r     -         
 =============================================================================================================
-Total path delay (propagation time + setup) of 4.196 is 1.192(28.4%) logic and 3.005(71.6%) route.
+Total path delay (propagation time + setup) of 3.936 is 1.192(30.3%) logic and 2.745(69.7%) route.
 Path delay compensated for clock skew. Clock skew is added to clock-to-out value, and is subtracted from setup time value
 
 
@@ -2504,10 +2503,10 @@ FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST     FineSteer
 FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST     FineSteeringMirror_sb_0/CCC_0/GL0     MSS_010     F_HM0_ADDR[13]     AMBA_SLAVE_0_PADDRS_net_0[13]                              3.682       1.470
 FineSteeringMirror_sb_0.FineSteeringMirror_sb_MSS_0.MSS_ADLIB_INST     FineSteeringMirror_sb_0/CCC_0/GL0     MSS_010     F_HM0_ADDR[12]     AMBA_SLAVE_0_PADDRS_net_0[12]                              3.713       1.562
 Main_0.BootupReset.shot_i_rep                                          FineSteeringMirror_sb_0/CCC_0/GL0     SLE         Q                  shot_i_rep                                                 0.108       1.654
-Main_0.GenRamAddrBus\.2\.IBUF_RamAddr_i.O                              FineSteeringMirror_sb_0/CCC_0/GL0     SLE         Q                  RamBusAddress_i[2]                                         0.108       1.980
-Main_0.GenRamAddrBus\.5\.IBUF_RamAddr_i.O                              FineSteeringMirror_sb_0/CCC_0/GL0     SLE         Q                  RamBusAddress_i[5]                                         0.108       1.993
-Main_0.PacketDecoder0.ResponseGeneratorPayloadLen[4]                   FineSteeringMirror_sb_0/CCC_0/GL0     SLE         Q                  ResponseGeneratorPayloadLen[4]                             0.108       2.452
-Main_0.PacketDecoder0.ResponseGeneratorPayloadLen[3]                   FineSteeringMirror_sb_0/CCC_0/GL0     SLE         Q                  ResponseGeneratorPayloadLen[3]                             0.108       2.460
+Main_0.GenRamAddrBus\.2\.IBUF_RamAddr_i.O                              FineSteeringMirror_sb_0/CCC_0/GL0     SLE         Q                  RamBusAddress_i[2]                                         0.087       1.830
+Main_0.GenRamAddrBus\.5\.IBUF_RamAddr_i.O                              FineSteeringMirror_sb_0/CCC_0/GL0     SLE         Q                  RamBusAddress_i[5]                                         0.108       2.061
+Main_0.GenRamAddrBus\.3\.IBUF_RamAddr_i.O                              FineSteeringMirror_sb_0/CCC_0/GL0     SLE         Q                  RamBusAddress_i[3]                                         0.108       2.331
+Main_0.PacketDecoder0.ResponseGenerator.BytePos[5]                     FineSteeringMirror_sb_0/CCC_0/GL0     SLE         Q                  BytePos[5]                                                 0.108       2.463
 ========================================================================================================================================================================================================================
 
 
@@ -2679,15 +2678,15 @@ Starting Points with Worst Slack
 Instance                                    Reference                                                                                   Type     Pin     Net              Time        Slack
                                             Clock                                                                                                                                          
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-Main_0.RS422_Rx2.Uart.Uart.bitpos[0]        VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      Q       bitpos[0]        0.108       5.558
-Main_0.RS422_Rx2.Uart.Uart.bitpos[1]        VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      Q       bitpos[1]        0.108       5.675
-Main_0.RS422_Rx2.Uart.Uart.bitpos[2]        VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      Q       bitpos[2]        0.108       5.767
-Main_0.RS422_Rx2.Uart.Uart.bitpos[3]        VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      Q       bitpos[3]        0.108       5.867
-Main_0.RS422_Rx2.Uart.Uart.samplecnt[0]     VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      Q       samplecnt[0]     0.108       5.907
-Main_0.RS422_Rx2.Uart.Uart.samplecnt[1]     VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      Q       samplecnt[1]     0.108       6.026
-Main_0.RS422_Rx2.Uart.Uart.samplecnt[2]     VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      Q       samplecnt[2]     0.108       6.112
-Main_0.RS422_Rx2.Uart.Uart.samplecnt[3]     VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      Q       samplecnt[3]     0.108       6.230
-Main_0.RS422_Rx2.Uart.ClkSyncRxd.O          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      Q       Rxd_i            0.108       6.677
+Main_0.RS422_Rx2.Uart.Uart.bitpos[0]        VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      Q       bitpos[0]        0.108       5.566
+Main_0.RS422_Rx2.Uart.Uart.bitpos[1]        VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      Q       bitpos[1]        0.108       5.684
+Main_0.RS422_Rx2.Uart.Uart.bitpos[2]        VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      Q       bitpos[2]        0.108       5.775
+Main_0.RS422_Rx2.Uart.Uart.samplecnt[0]     VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      Q       samplecnt[0]     0.108       5.848
+Main_0.RS422_Rx2.Uart.Uart.bitpos[3]        VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      Q       bitpos[3]        0.108       5.907
+Main_0.RS422_Rx2.Uart.Uart.samplecnt[1]     VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      Q       samplecnt[1]     0.108       5.983
+Main_0.RS422_Rx2.Uart.Uart.samplecnt[2]     VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      Q       samplecnt[2]     0.108       6.098
+Main_0.RS422_Rx2.Uart.Uart.samplecnt[3]     VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      Q       samplecnt[3]     0.108       6.187
+Main_0.RS422_Rx2.Uart.ClkSyncRxd.O          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      Q       Rxd_i            0.108       6.311
 Main_0.RS422_Rx2.Uart.Uart.RxDPrev          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      Q       RxDPrev          0.108       7.432
 ===========================================================================================================================================================================================
 
@@ -2699,16 +2698,16 @@ Ending Points with Worst Slack
 Instance                                    Reference                                                                                   Type     Pin     Net                    Time         Slack
                                             Clock                                                                                                                                                 
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-Main_0.RS422_Rx2.Uart.Uart.samplecnt[3]     VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      D       samplecnt_RNO_1[3]     9.745        5.558
-Main_0.RS422_Rx2.Uart.Uart.RReg[0]          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      EN      RReg_9                 9.662        5.675
-Main_0.RS422_Rx2.Uart.Uart.RReg[1]          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      EN      RReg_10                9.662        5.675
-Main_0.RS422_Rx2.Uart.Uart.RReg[2]          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      EN      RReg_11                9.662        5.675
-Main_0.RS422_Rx2.Uart.Uart.RReg[3]          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      EN      RReg_12                9.662        5.675
-Main_0.RS422_Rx2.Uart.Uart.RReg[4]          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      EN      RReg_13                9.662        5.675
-Main_0.RS422_Rx2.Uart.Uart.RReg[5]          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      EN      RReg_14                9.662        5.675
-Main_0.RS422_Rx2.Uart.Uart.RReg[6]          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      EN      RReg_15                9.662        5.675
-Main_0.RS422_Rx2.Uart.Uart.RReg[7]          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      EN      RReg_16                9.662        5.675
-Main_0.RS422_Rx2.Uart.Uart.bitpos[0]        VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      D       bitpos_13[0]           9.745        5.843
+Main_0.RS422_Rx2.Uart.Uart.samplecnt[3]     VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      D       samplecnt_RNO_1[3]     9.745        5.566
+Main_0.RS422_Rx2.Uart.Uart.RReg[1]          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      EN      RReg_10                9.662        5.684
+Main_0.RS422_Rx2.Uart.Uart.RReg[2]          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      EN      RReg_11                9.662        5.684
+Main_0.RS422_Rx2.Uart.Uart.RReg[3]          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      EN      RReg_12                9.662        5.684
+Main_0.RS422_Rx2.Uart.Uart.RReg[4]          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      EN      RReg_13                9.662        5.684
+Main_0.RS422_Rx2.Uart.Uart.RReg[5]          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      EN      RReg_14                9.662        5.684
+Main_0.RS422_Rx2.Uart.Uart.RReg[6]          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      EN      RReg_15                9.662        5.684
+Main_0.RS422_Rx2.Uart.Uart.RReg[7]          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      EN      RReg_16                9.662        5.684
+Main_0.RS422_Rx2.Uart.Uart.bitpos[1]        VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      D       bitpos_13[1]           9.745        5.848
+Main_0.RS422_Rx2.Uart.Uart.bitpos[0]        VariableClockDivider2XPorts_work_main_architecture_main_0layer1_1|clko_i_inferred_clock     SLE      D       bitpos_13[0]           9.745        5.851
 ==================================================================================================================================================================================================
 
 
@@ -2723,9 +2722,9 @@ Path information for path number 1:
     + Clock delay at ending point:           0.000 (ideal)
     = Required time:                         9.745
 
-    - Propagation time:                      4.187
+    - Propagation time:                      4.178
     - Clock delay at starting point:         0.000 (ideal)
-    = Slack (non-critical) :                 5.558
+    = Slack (non-critical) :                 5.566
 
     Number of logic level(s):                4
     Starting point:                          Main_0.RS422_Rx2.Uart.Uart.bitpos[0] / Q
@@ -2737,22 +2736,22 @@ Instance / Net                                             Pin      Pin         
 Name                                              Type     Name     Dir     Delay     Time        Fan Out(s)
 ------------------------------------------------------------------------------------------------------------
 Main_0.RS422_Rx2.Uart.Uart.bitpos[0]              SLE      Q        Out     0.108     0.108 f     -         
-bitpos[0]                                         Net      -        -       1.110     -           12        
-Main_0.RS422_Rx2.Uart.Uart.RxProc\.un3_enable     CFG4     D        In      -         1.218 f     -         
-Main_0.RS422_Rx2.Uart.Uart.RxProc\.un3_enable     CFG4     Y        Out     0.317     1.536 r     -         
+bitpos[0]                                         Net      -        -       1.102     -           11        
+Main_0.RS422_Rx2.Uart.Uart.RxProc\.un3_enable     CFG4     D        In      -         1.210 f     -         
+Main_0.RS422_Rx2.Uart.Uart.RxProc\.un3_enable     CFG4     Y        Out     0.317     1.528 r     -         
 un3_enable                                        Net      -        -       0.745     -           3         
-Main_0.RS422_Rx2.Uart.Uart.samplecnt_0_sqmuxa     CFG3     B        In      -         2.281 r     -         
-Main_0.RS422_Rx2.Uart.Uart.samplecnt_0_sqmuxa     CFG3     Y        Out     0.165     2.446 r     -         
+Main_0.RS422_Rx2.Uart.Uart.samplecnt_0_sqmuxa     CFG3     B        In      -         2.273 r     -         
+Main_0.RS422_Rx2.Uart.Uart.samplecnt_0_sqmuxa     CFG3     Y        Out     0.165     2.437 r     -         
 samplecnt_0_sqmuxa                                Net      -        -       0.936     -           7         
-Main_0.RS422_Rx2.Uart.Uart.samplecnt_RNO_0[3]     CFG4     B        In      -         3.382 r     -         
-Main_0.RS422_Rx2.Uart.Uart.samplecnt_RNO_0[3]     CFG4     Y        Out     0.143     3.525 f     -         
+Main_0.RS422_Rx2.Uart.Uart.samplecnt_RNO_0[3]     CFG4     B        In      -         3.373 r     -         
+Main_0.RS422_Rx2.Uart.Uart.samplecnt_RNO_0[3]     CFG4     Y        Out     0.143     3.517 f     -         
 CO2_0                                             Net      -        -       0.248     -           1         
-Main_0.RS422_Rx2.Uart.Uart.samplecnt_RNO[3]       CFG3     B        In      -         3.774 f     -         
-Main_0.RS422_Rx2.Uart.Uart.samplecnt_RNO[3]       CFG3     Y        Out     0.165     3.938 r     -         
+Main_0.RS422_Rx2.Uart.Uart.samplecnt_RNO[3]       CFG3     B        In      -         3.765 f     -         
+Main_0.RS422_Rx2.Uart.Uart.samplecnt_RNO[3]       CFG3     Y        Out     0.165     3.930 r     -         
 samplecnt_RNO_1[3]                                Net      -        -       0.248     -           1         
-Main_0.RS422_Rx2.Uart.Uart.samplecnt[3]           SLE      D        In      -         4.187 r     -         
+Main_0.RS422_Rx2.Uart.Uart.samplecnt[3]           SLE      D        In      -         4.178 r     -         
 ============================================================================================================
-Total path delay (propagation time + setup) of 4.442 is 1.153(26.0%) logic and 3.289(74.0%) route.
+Total path delay (propagation time + setup) of 4.434 is 1.153(26.0%) logic and 3.280(74.0%) route.
 Path delay compensated for clock skew. Clock skew is added to clock-to-out value, and is subtracted from setup time value
 
 
@@ -2771,15 +2770,15 @@ Starting Points with Worst Slack
 Instance                                    Reference                                                                                   Type     Pin     Net              Time        Slack
                                             Clock                                                                                                                                          
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-Main_0.RS422_Rx1.Uart.Uart.bitpos[0]        VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      Q       bitpos[0]        0.108       5.558
-Main_0.RS422_Rx1.Uart.Uart.bitpos[1]        VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      Q       bitpos[1]        0.108       5.675
-Main_0.RS422_Rx1.Uart.Uart.bitpos[2]        VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      Q       bitpos[2]        0.108       5.767
-Main_0.RS422_Rx1.Uart.Uart.bitpos[3]        VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      Q       bitpos[3]        0.108       5.867
-Main_0.RS422_Rx1.Uart.Uart.samplecnt[0]     VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      Q       samplecnt[0]     0.108       5.907
-Main_0.RS422_Rx1.Uart.Uart.samplecnt[1]     VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      Q       samplecnt[1]     0.108       6.026
-Main_0.RS422_Rx1.Uart.Uart.samplecnt[2]     VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      Q       samplecnt[2]     0.108       6.112
-Main_0.RS422_Rx1.Uart.Uart.samplecnt[3]     VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      Q       samplecnt[3]     0.108       6.230
-Main_0.RS422_Rx1.Uart.ClkSyncRxd.O          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      Q       Rxd_i            0.108       6.677
+Main_0.RS422_Rx1.Uart.Uart.bitpos[0]        VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      Q       bitpos[0]        0.108       5.566
+Main_0.RS422_Rx1.Uart.Uart.bitpos[1]        VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      Q       bitpos[1]        0.108       5.684
+Main_0.RS422_Rx1.Uart.Uart.bitpos[2]        VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      Q       bitpos[2]        0.108       5.775
+Main_0.RS422_Rx1.Uart.Uart.samplecnt[0]     VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      Q       samplecnt[0]     0.108       5.848
+Main_0.RS422_Rx1.Uart.Uart.bitpos[3]        VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      Q       bitpos[3]        0.108       5.907
+Main_0.RS422_Rx1.Uart.Uart.samplecnt[1]     VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      Q       samplecnt[1]     0.108       5.983
+Main_0.RS422_Rx1.Uart.Uart.samplecnt[2]     VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      Q       samplecnt[2]     0.108       6.098
+Main_0.RS422_Rx1.Uart.Uart.samplecnt[3]     VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      Q       samplecnt[3]     0.108       6.187
+Main_0.RS422_Rx1.Uart.ClkSyncRxd.O          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      Q       Rxd_i            0.108       6.311
 Main_0.RS422_Rx1.Uart.Uart.RxDPrev          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      Q       RxDPrev          0.108       7.432
 ===========================================================================================================================================================================================
 
@@ -2791,16 +2790,16 @@ Ending Points with Worst Slack
 Instance                                    Reference                                                                                   Type     Pin     Net                    Time         Slack
                                             Clock                                                                                                                                                 
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-Main_0.RS422_Rx1.Uart.Uart.samplecnt[3]     VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      D       samplecnt_RNO_0[3]     9.745        5.558
-Main_0.RS422_Rx1.Uart.Uart.RReg[0]          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      EN      RReg_9                 9.662        5.675
-Main_0.RS422_Rx1.Uart.Uart.RReg[1]          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      EN      RReg_10                9.662        5.675
-Main_0.RS422_Rx1.Uart.Uart.RReg[2]          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      EN      RReg_11                9.662        5.675
-Main_0.RS422_Rx1.Uart.Uart.RReg[3]          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      EN      RReg_12                9.662        5.675
-Main_0.RS422_Rx1.Uart.Uart.RReg[4]          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      EN      RReg_13                9.662        5.675
-Main_0.RS422_Rx1.Uart.Uart.RReg[5]          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      EN      RReg_14                9.662        5.675
-Main_0.RS422_Rx1.Uart.Uart.RReg[6]          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      EN      RReg_15                9.662        5.675
-Main_0.RS422_Rx1.Uart.Uart.RReg[7]          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      EN      RReg_16                9.662        5.675
-Main_0.RS422_Rx1.Uart.Uart.bitpos[0]        VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      D       bitpos_13[0]           9.745        5.843
+Main_0.RS422_Rx1.Uart.Uart.samplecnt[3]     VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      D       samplecnt_RNO_0[3]     9.745        5.566
+Main_0.RS422_Rx1.Uart.Uart.RReg[1]          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      EN      RReg_10                9.662        5.684
+Main_0.RS422_Rx1.Uart.Uart.RReg[2]          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      EN      RReg_11                9.662        5.684
+Main_0.RS422_Rx1.Uart.Uart.RReg[3]          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      EN      RReg_12                9.662        5.684
+Main_0.RS422_Rx1.Uart.Uart.RReg[4]          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      EN      RReg_13                9.662        5.684
+Main_0.RS422_Rx1.Uart.Uart.RReg[5]          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      EN      RReg_14                9.662        5.684
+Main_0.RS422_Rx1.Uart.Uart.RReg[6]          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      EN      RReg_15                9.662        5.684
+Main_0.RS422_Rx1.Uart.Uart.RReg[7]          VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      EN      RReg_16                9.662        5.684
+Main_0.RS422_Rx1.Uart.Uart.bitpos[1]        VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      D       bitpos_13[1]           9.745        5.848
+Main_0.RS422_Rx1.Uart.Uart.bitpos[0]        VariableClockDivider2XPorts_work_main_architecture_main_0layer1_2|clko_i_inferred_clock     SLE      D       bitpos_13[0]           9.745        5.851
 ==================================================================================================================================================================================================
 
 
@@ -2815,9 +2814,9 @@ Path information for path number 1:
     + Clock delay at ending point:           0.000 (ideal)
     = Required time:                         9.745
 
-    - Propagation time:                      4.187
+    - Propagation time:                      4.178
     - Clock delay at starting point:         0.000 (ideal)
-    = Slack (non-critical) :                 5.558
+    = Slack (non-critical) :                 5.566
 
     Number of logic level(s):                4
     Starting point:                          Main_0.RS422_Rx1.Uart.Uart.bitpos[0] / Q
@@ -2829,22 +2828,22 @@ Instance / Net                                             Pin      Pin         
 Name                                              Type     Name     Dir     Delay     Time        Fan Out(s)
 ------------------------------------------------------------------------------------------------------------
 Main_0.RS422_Rx1.Uart.Uart.bitpos[0]              SLE      Q        Out     0.108     0.108 f     -         
-bitpos[0]                                         Net      -        -       1.110     -           12        
-Main_0.RS422_Rx1.Uart.Uart.RxProc\.un3_enable     CFG4     D        In      -         1.218 f     -         
-Main_0.RS422_Rx1.Uart.Uart.RxProc\.un3_enable     CFG4     Y        Out     0.317     1.536 r     -         
+bitpos[0]                                         Net      -        -       1.102     -           11        
+Main_0.RS422_Rx1.Uart.Uart.RxProc\.un3_enable     CFG4     D        In      -         1.210 f     -         
+Main_0.RS422_Rx1.Uart.Uart.RxProc\.un3_enable     CFG4     Y        Out     0.317     1.528 r     -         
 un3_enable                                        Net      -        -       0.745     -           3         
-Main_0.RS422_Rx1.Uart.Uart.samplecnt_0_sqmuxa     CFG3     B        In      -         2.281 r     -         
-Main_0.RS422_Rx1.Uart.Uart.samplecnt_0_sqmuxa     CFG3     Y        Out     0.165     2.446 r     -         
+Main_0.RS422_Rx1.Uart.Uart.samplecnt_0_sqmuxa     CFG3     B        In      -         2.273 r     -         
+Main_0.RS422_Rx1.Uart.Uart.samplecnt_0_sqmuxa     CFG3     Y        Out     0.165     2.437 r     -         
 samplecnt_0_sqmuxa                                Net      -        -       0.936     -           7         
-Main_0.RS422_Rx1.Uart.Uart.samplecnt_RNO_0[3]     CFG4     B        In      -         3.382 r     -         
-Main_0.RS422_Rx1.Uart.Uart.samplecnt_RNO_0[3]     CFG4     Y        Out     0.143     3.525 f     -         
+Main_0.RS422_Rx1.Uart.Uart.samplecnt_RNO_0[3]     CFG4     B        In      -         3.373 r     -         
+Main_0.RS422_Rx1.Uart.Uart.samplecnt_RNO_0[3]     CFG4     Y        Out     0.143     3.517 f     -         
 CO2_0                                             Net      -        -       0.248     -           1         
-Main_0.RS422_Rx1.Uart.Uart.samplecnt_RNO[3]       CFG3     B        In      -         3.774 f     -         
-Main_0.RS422_Rx1.Uart.Uart.samplecnt_RNO[3]       CFG3     Y        Out     0.165     3.938 r     -         
+Main_0.RS422_Rx1.Uart.Uart.samplecnt_RNO[3]       CFG3     B        In      -         3.765 f     -         
+Main_0.RS422_Rx1.Uart.Uart.samplecnt_RNO[3]       CFG3     Y        Out     0.165     3.930 r     -         
 samplecnt_RNO_0[3]                                Net      -        -       0.248     -           1         
-Main_0.RS422_Rx1.Uart.Uart.samplecnt[3]           SLE      D        In      -         4.187 r     -         
+Main_0.RS422_Rx1.Uart.Uart.samplecnt[3]           SLE      D        In      -         4.178 r     -         
 ============================================================================================================
-Total path delay (propagation time + setup) of 4.442 is 1.153(26.0%) logic and 3.289(74.0%) route.
+Total path delay (propagation time + setup) of 4.434 is 1.153(26.0%) logic and 3.280(74.0%) route.
 Path delay compensated for clock skew. Clock skew is added to clock-to-out value, and is subtracted from setup time value
 
 
@@ -3129,10 +3128,10 @@ Timing exceptions that could not be applied
 @W: MT447 :"/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/designer/FineSteeringMirror/synthesis.fdc":16:0:16:0|Timing constraint (through [get_pins { FineSteeringMirror_sb_0.SYSRESET_POR.POWER_ON_RESET_N }]) (false path) was not applied to the design because none of the '-through' objects specified by the constraint exist in the design 
 None
 
-Finished final timing analysis (Real Time elapsed 0h:00m:28s; CPU Time elapsed 0h:00m:28s; Memory used current: 416MB peak: 416MB)
+Finished final timing analysis (Real Time elapsed 0h:00m:18s; CPU Time elapsed 0h:00m:18s; Memory used current: 414MB peak: 414MB)
 
 
-Finished timing report (Real Time elapsed 0h:00m:28s; CPU Time elapsed 0h:00m:28s; Memory used current: 416MB peak: 416MB)
+Finished timing report (Real Time elapsed 0h:00m:18s; CPU Time elapsed 0h:00m:18s; Memory used current: 414MB peak: 414MB)
 
 ---------------------------------------
 Resource Usage Report for FineSteeringMirror 
@@ -3144,19 +3143,19 @@ CLKINT          24 uses
 MSS_010         1 use
 RCOSC_25_50MHZ  1 use
 XTLOSC          1 use
-CFG1           126 uses
-CFG2           527 uses
-CFG3           976 uses
-CFG4           1333 uses
+CFG1           122 uses
+CFG2           533 uses
+CFG3           1020 uses
+CFG4           1291 uses
 
 Carry cells:
-ARI1            1723 uses - used for arithmetic functions
-ARI1            193 uses - used for Wide-Mux implementation
-Total ARI1      1916 uses
+ARI1            1722 uses - used for arithmetic functions
+ARI1            195 uses - used for Wide-Mux implementation
+Total ARI1      1917 uses
 
 
 Sequential Cells: 
-SLE            3715 uses
+SLE            3714 uses
 
 DSP Blocks:    0 of 22 (0%)
 
@@ -3172,7 +3171,7 @@ Global Clock Buffers: 24
 RAM/ROM usage summary
 Total Block RAMs (RAM1K18) : 8 of 21 (38%)
 
-Total LUTs:    4878
+Total LUTs:    4883
 
 Extra resources required for RAM and MACC interface logic during P&R:
 
@@ -3180,14 +3179,14 @@ RAM64x18 Interface Logic : SLEs = 0; LUTs = 0;
 RAM1K18  Interface Logic : SLEs = 288; LUTs = 288;
 MACC     Interface Logic : SLEs = 0; LUTs = 0;
 
-Total number of SLEs after P&R:  3715 + 0 + 288 + 0 = 4003;
-Total number of LUTs after P&R:  4878 + 0 + 288 + 0 = 5166;
+Total number of SLEs after P&R:  3714 + 0 + 288 + 0 = 4002;
+Total number of LUTs after P&R:  4883 + 0 + 288 + 0 = 5171;
 
 Mapper successful!
 
-At Mapper Exit (Real Time elapsed 0h:00m:28s; CPU Time elapsed 0h:00m:28s; Memory used current: 416MB peak: 416MB)
+At Mapper Exit (Real Time elapsed 0h:00m:18s; CPU Time elapsed 0h:00m:18s; Memory used current: 414MB peak: 414MB)
 
-Process took 0h:00m:28s realtime, 0h:00m:28s cputime
-# Fri Dec 11 13:29:54 2026
+Process took 0h:00m:18s realtime, 0h:00m:18s cputime
+# Fri Dec 11 14:12:13 2026
 
 ###########################################################]
