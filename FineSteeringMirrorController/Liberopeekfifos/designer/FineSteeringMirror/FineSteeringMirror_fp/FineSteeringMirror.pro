@@ -1,6 +1,6 @@
 <project name="FineSteeringMirror" version="1.2">
     <ProjectDirectory>
-        /home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/designer/FineSteeringMirror/FineSteeringMirror_fp
+        /home/summer/projects/CGraph/firmware/FineSteeringMirrorTq144/Libero/designer/FineSteeringMirror/FineSteeringMirror_fp
     </ProjectDirectory>
     <View>
         ChainView
@@ -9,7 +9,7 @@
         M2S010
     </LiberoTargetDevice>
     <LogFile>
-        /home/summer/projects/CGraph/firmware/FineSteeringMirrorController/Liberopeekfifos/designer/FineSteeringMirror/FineSteeringMirror_fp/FineSteeringMirror.log
+        /home/summer/projects/CGraph/firmware/FineSteeringMirrorTq144/Libero/designer/FineSteeringMirror/FineSteeringMirror_fp/FineSteeringMirror.log
     </LogFile>
     <SerializationOption>
         Skip
@@ -17,14 +17,6 @@
     <ProgrammingInterface>
         JTAGMode
     </ProgrammingInterface>
-    <programmer status="enable" type="FlashPro6" revision="UndefRev" connection="UndefConn">
-        <name>
-            16B058E
-        </name>
-        <id>
-            16B058E
-        </id>
-    </programmer>
     <Servers>
     </Servers>
     <configuration>

@@ -67,12 +67,14 @@ entity PacketDecoder is
 	DacSetpointA : out std_logic_vector(23 downto 0);
 	DacSetpointB : out std_logic_vector(23 downto 0);
 	DacSetpointC : out std_logic_vector(23 downto 0);
+	DacSetpointD : out std_logic_vector(23 downto 0);
 	SetDacs : out std_logic;
 	
 	--Inputs
 	DacAReadback : in std_logic_vector(23 downto 0);
 	DacBReadback : in std_logic_vector(23 downto 0);
 	DacCReadback : in std_logic_vector(23 downto 0);
+	DacDReadback : in std_logic_vector(23 downto 0);
 	AdcSampleA : in std_logic_vector(47 downto 0);
 	AdcSampleB : in std_logic_vector(47 downto 0);
 	AdcSampleC : in std_logic_vector(47 downto 0);
@@ -220,26 +222,26 @@ architecture PacketDecoderImplemenatation of PacketDecoder is
 		PayloadField1 => ResponseGeneratorPayloadField1,
 		PayloadField2 => ResponseGeneratorPayloadField2,
 		PayloadField3 => ResponseGeneratorPayloadField3,
-		PayloadField4 => x"00",
-		PayloadField5 => x"00",
-		PayloadField6 => x"00",
-		PayloadField7 => x"00",
-		PayloadField8 => x"00",
-		PayloadField9 => x"00",
-		PayloadField10 => x"00",
-		PayloadField11 => x"00",
-		PayloadField12 => x"00",
-		PayloadField13 => x"00",
-		PayloadField14 => x"00",
-		PayloadField15 => x"00",
-		PayloadField16 => x"00",
-		PayloadField17 => x"00",
-		PayloadField18 => x"00",
-		PayloadField19 => x"00",
-		PayloadField20 => x"00",
-		PayloadField21 => x"00",
-		PayloadField22 => x"00",
-		PayloadField23 => x"00",
+		PayloadField4 => ResponseGeneratorPayloadField4,
+		PayloadField5 => ResponseGeneratorPayloadField5,
+		PayloadField6 => ResponseGeneratorPayloadField6,
+		PayloadField7 => ResponseGeneratorPayloadField7,
+		PayloadField8 => ResponseGeneratorPayloadField8,
+		PayloadField9 => ResponseGeneratorPayloadField9,
+		PayloadField10 => ResponseGeneratorPayloadField10,
+		PayloadField11 => ResponseGeneratorPayloadField11,
+		PayloadField12 => ResponseGeneratorPayloadField12,
+		PayloadField13 => ResponseGeneratorPayloadField13,
+		PayloadField14 => ResponseGeneratorPayloadField14,
+		PayloadField15 => ResponseGeneratorPayloadField15,
+		PayloadField16 => ResponseGeneratorPayloadField16,
+		PayloadField17 => ResponseGeneratorPayloadField17,
+		PayloadField18 => ResponseGeneratorPayloadField18,
+		PayloadField19 => ResponseGeneratorPayloadField19,
+		PayloadField20 => ResponseGeneratorPayloadField20,
+		PayloadField21 => ResponseGeneratorPayloadField21,
+		PayloadField22 => ResponseGeneratorPayloadField22,
+		PayloadField23 => ResponseGeneratorPayloadField23,
 		Done => NotTransmitting--,
 	);
 
@@ -317,40 +319,36 @@ architecture PacketDecoderImplemenatation of PacketDecoder is
 						
 					when ReadingDacs =>		
 					
-						if (PayloadLen >= x"000C") then
+						if (PayloadLen >= x"000C") then --we don't really care about 4th D/A channel r/n...don't bother checking it...
 							
-							--~ DacSetpointA <= PayloadField3 & PayloadField2 & PayloadField1 & PayloadField0;
-							--~ DacSetpointB <= PayloadField7 & PayloadField6 & PayloadField5 & PayloadField4;
-							--~ DacSetpointC <= PayloadField11 & PayloadField10 & PayloadField9 & PayloadField8;
 							DacSetpointA <= PayloadField2 & PayloadField1 & PayloadField0;
 							DacSetpointB <= PayloadField6 & PayloadField5 & PayloadField4;
 							DacSetpointC <= PayloadField10 & PayloadField9 & PayloadField8;
+							DacSetpointD <= PayloadField14 & PayloadField13 & PayloadField12;
 							SetDacs <= '1';
-							
-							ResponseGeneratorPayloadLen <= x"000C";
-							ResponseGeneratorPayloadField0 <= DacAReadback(7 downto 0);
-							ResponseGeneratorPayloadField1 <= DacAReadback(15 downto 8);
-							ResponseGeneratorPayloadField2 <= DacAReadback(23 downto 16);
-							ResponseGeneratorPayloadField3 <= x"00";
-							ResponseGeneratorPayloadField4 <= DacBReadback(7 downto 0);
-							ResponseGeneratorPayloadField5 <= DacBReadback(15 downto 8);
-							ResponseGeneratorPayloadField6 <= DacBReadback(23 downto 16);
-							ResponseGeneratorPayloadField7 <= x"00";
-							ResponseGeneratorPayloadField8 <= DacCReadback(7 downto 0);
-							ResponseGeneratorPayloadField9 <= DacCReadback(15 downto 8);
-							ResponseGeneratorPayloadField10 <= DacCReadback(23 downto 16);
-							ResponseGeneratorPayloadField11 <= x"00";
-							
-						else
-						
-							ResponseGeneratorPayloadLen <= x"0002";
-							ResponseGeneratorPayloadField0 <= PayloadLen(7 downto 0);
-							ResponseGeneratorPayloadField1 <= PayloadLen(15 downto 8);
-							
+
 						end if;
-						
+							
 						StartResponseGenerator <= '1';
 						ResponseGeneratorPayloadType <= PayloadTypeFSMDacs;
+						ResponseGeneratorPayloadLen <= x"0010";
+						
+						ResponseGeneratorPayloadField0 <= DacAReadback(7 downto 0);
+						ResponseGeneratorPayloadField1 <= DacAReadback(15 downto 8);
+						ResponseGeneratorPayloadField2 <= DacAReadback(23 downto 16);
+						ResponseGeneratorPayloadField3 <= x"00";
+						ResponseGeneratorPayloadField4 <= DacBReadback(7 downto 0);
+						ResponseGeneratorPayloadField5 <= DacBReadback(15 downto 8);
+						ResponseGeneratorPayloadField6 <= DacBReadback(23 downto 16);
+						ResponseGeneratorPayloadField7 <= x"00";
+						ResponseGeneratorPayloadField8 <= DacCReadback(7 downto 0);
+						ResponseGeneratorPayloadField9 <= DacCReadback(15 downto 8);
+						ResponseGeneratorPayloadField10 <= DacCReadback(23 downto 16);
+						ResponseGeneratorPayloadField11 <= x"00";
+						ResponseGeneratorPayloadField12 <= DacDReadback(7 downto 0);
+						ResponseGeneratorPayloadField13 <= DacDReadback(15 downto 8);
+						ResponseGeneratorPayloadField14 <= DacDReadback(23 downto 16);
+						ResponseGeneratorPayloadField15 <= x"00";
 						
 						NextState <= Idle;
 							

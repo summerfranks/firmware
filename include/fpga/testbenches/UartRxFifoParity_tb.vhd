@@ -44,11 +44,14 @@ architecture sim of UartRxFifoParity_tb is
         signal re_out : out std_logic;
         signal ack_in : in std_logic
     ) is
+        constant ACK_TIMEOUT_CLKS : natural := 64;
+        variable waited : natural := 0;
     begin
         wait until falling_edge(clk);
         re_out <= '1';
-        while (ack_in /= '1') loop
+        while (ack_in /= '1') and (waited < ACK_TIMEOUT_CLKS) loop --bounded: a missing ack fails below instead of hanging
             wait until falling_edge(clk);
+            waited := waited + 1;
         end loop;
         assert_equal(ack_in, '1', "FifoReadAck should be 1 when FIFO read is acknowledged");
         re_out <= '0';
@@ -71,6 +74,15 @@ begin
         wait for SAMPLE_CLK_PERIOD / 2;
         uclk <= '1';
         wait for SAMPLE_CLK_PERIOD / 2;
+    end process;
+
+    --Watchdog: if any wait in test_process never completes, fail and stop instead of simulating forever.
+    --A full passing run is roughly 4000 UART frames (~0.35 s at 115200 baud), so 2 s is a generous bound.
+    watchdog_process : process
+    begin
+        wait for 2 sec;
+        report "FAIL: watchdog - testbench did not finish within 2 s of simulated time (test: " & test_name_display & ")" severity error;
+        finish;
     end process;
 
     test_process : process

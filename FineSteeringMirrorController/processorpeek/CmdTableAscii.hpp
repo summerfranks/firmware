@@ -42,9 +42,17 @@ int8_t CirclesCommand(char const* Name, char const* Params, const size_t ParamsL
 int8_t GoXYCommand(char const* Name, char const* Params, const size_t ParamsLen, const void* Argument);
 int8_t UartCommand(char const* Name, char const* Params, const size_t ParamsLen, const void* Argument);
 int8_t BaudDividersCommand(char const* Name, char const* Params, const size_t ParamsLen, const void* Argument);
+int8_t ConfigAdcCommand(char const* Name, char const* Params, const size_t ParamsLen, const void* Argument);
 int8_t PrintBuffersCommand(char const* Name, char const* Params, const size_t ParamsLen, const void* Argument);
 int8_t MonitorSerialCommand(char const* Name, char const* Params, const size_t ParamsLen, const void* Argument);
+int8_t ControlRegisterCommand(char const* Name, char const* Params, const size_t ParamsLen, const void* Argument);
+int8_t SelectDacCommand(char const* Name, char const* Params, const size_t ParamsLen, const void* Argument);
+int8_t SelectOutputCommand(char const* Name, char const* Params, const size_t ParamsLen, const void* Argument);
+int8_t ClockDacCommand(char const* Name, char const* Params, const size_t ParamsLen, const void* Argument);
+int8_t ConfigDacCommand(char const* Name, char const* Params, const size_t ParamsLen, const void* Argument);
 
 ///The actual table (array) of commands for the system - links with CmdSystem.cpp.o
 extern const Cmd AsciiCmds[];
 extern const uint8_t NumAsciiCmds;
+
+

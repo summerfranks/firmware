@@ -13,6 +13,12 @@ COMMON_RTL_FILES := \
 	$(RTL_DIR)/CGraphTypes.vhd \
 	$(RTL_DIR)/CGraphDmTypes.vhd
 
+# RTL that has no testbench of its own but is instantiated by RTL that does. Only RTL with a matching
+# *_tb.vhd is analysed otherwise, and GHDL leaves a missing component unbound (just a -Wbinding
+# warning) so its outputs read 'U' in simulation.
+DEP_RTL_FILES := \
+	$(RTL_DIR)/PacketValidator.vhd
+
 TB_FILES := $(notdir $(wildcard $(TB_DIR)/*_tb.vhd))
 TB_NAMES := $(patsubst %_tb.vhd,%,$(TB_FILES))
 RTL_FILES := $(filter-out $(COMMON_RTL_FILES),$(patsubst %_tb.vhd,$(RTL_DIR)/%.vhd,$(TB_FILES)))
@@ -29,7 +35,7 @@ $(WORK_DIR):
 
 build: | $(WORK_DIR)
 	@ghdl -a $(GHDL_FLAGS) $(TB_DIR)/tb_utils_pkg.vhd
-	@for f in $(COMMON_RTL_FILES); do \
+	@for f in $(COMMON_RTL_FILES) $(DEP_RTL_FILES); do \
 		[ -f $$f ] && ghdl -a $(GHDL_FLAGS) $$f; \
 	done
 	@for f in $(RTL_FILES) $(TB_FILES:%=$(TB_DIR)/%); do \

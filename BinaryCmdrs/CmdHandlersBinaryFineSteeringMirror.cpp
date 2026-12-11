@@ -43,6 +43,8 @@ using namespace std;
 
 #include "CmdTableBinary.hpp"
 
+void ShowPacketRoundtrip();
+
 int8_t BinaryFSMDacsCommand(const uint32_t Name, char const* Params, const size_t ParamsLen, const void* Argument)
 {
 	if ( (NULL != Params) && (ParamsLen >= (3 * sizeof(uint32_t))) )
@@ -54,6 +56,8 @@ int8_t BinaryFSMDacsCommand(const uint32_t Name, char const* Params, const size_
 	{
 		printf("\nBinaryFSMDacsCommand: Short packet: %lu (exptected %lu bytes): ", (unsigned long)ParamsLen, (unsigned long)(3 * sizeof(uint32_t)));
 	}
+	
+	ShowPacketRoundtrip();
     return(ParamsLen);
 }
 
@@ -74,6 +78,8 @@ int8_t BinaryFSMAdcsCommand(const uint32_t Name, char const* Params, const size_
 	{
 		printf("\nBinaryFSMAdcsCommand: Short packet: %lu (exptected %lu bytes): ", (unsigned long)ParamsLen, (unsigned long)(3 * sizeof(AdcAccumulator)));
 	}
+	
+	ShowPacketRoundtrip();
     return(ParamsLen);
 }
 	
@@ -142,6 +148,8 @@ int8_t BinaryFSMTelemetryCommand(const uint32_t Name, char const* Params, const 
 	{
 		printf("\nBinaryFSMTelemetry: Short packet: %lu (exptected %lu bytes): ", (unsigned long)ParamsLen, (unsigned long)(sizeof(CGraphFSMTelemetryPayload)));
 	}
+	
+	ShowPacketRoundtrip();
     return(ParamsLen);
 }
 

@@ -204,7 +204,8 @@ int main(int argc, char *argv[])
 			#else
 			struct timespec fiftymilliseconds;
 			memset((char *)&fiftymilliseconds,0,sizeof(fiftymilliseconds));
-			fiftymilliseconds.tv_nsec = 50000000;
+			//~ fiftymilliseconds.tv_nsec = 50000000; //50ms
+			fiftymilliseconds.tv_nsec = 1000; //1us
 			nanosleep(&fiftymilliseconds, NULL);
 			#endif
 		}

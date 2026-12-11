@@ -28,8 +28,8 @@ extern CGraphFSMHardwareInterface* volatile FSM;
 
 #include "CmdTableBinary.hpp"
 
-//~ bool BISTModeEnabled = false;
-bool BISTModeEnabled = true;
+bool BISTModeEnabled = false;
+//~ bool BISTModeEnabled = true;
 const int MaxLoops = 1024;
 
 #include "uart/BinaryUart.hpp"
@@ -86,7 +86,7 @@ uart_pinout_fpga FPGAUartPinout3(&(FSM->UartStatusRegister3), &(FSM->UartFifo3),
 //~ uart_pinout_fpga FPGAUartPinoutUsb(&(FSM->UartStatusRegisterLab), &(FSM->UartFifoLab), &(FSM->UartFifoLabReadData), &(FSM->UartFifoLab), '$');
 
 //~ BinaryUart(struct IUart& pinout, struct IPacket& packet, const Cmd* cmds, const size_t numcmds, struct BinaryUartCallbacks& callbacks, const bool verbose = true, const uint64_t serialnum = InvalidSerialNumber);
-BinaryUart FpgaUartParser3(FPGAUartPinout1, FPGAUartProtocol, BinaryCmds, NumBinaryCmds, BinaryPacketCallbacks, false);
+BinaryUart FpgaUartParser3(FPGAUartPinout3, FPGAUartProtocol, BinaryCmds, NumBinaryCmds, BinaryPacketCallbacks, false);
 BinaryUart FpgaUartParser2(FPGAUartPinout2, FPGAUartProtocol, BinaryCmds, NumBinaryCmds, BinaryPacketCallbacks, false);
 //~ BinaryUart FpgaUartParser1(FPGAUartPinout1, FPGAUartProtocol, BinaryCmds, NumBinaryCmds, BinaryPacketCallbacks, false);
 //~ (ascii instead) BinaryUart FpgaUartParser0(FPGAUartPinout1, FPGAUartProtocol, BinaryCmds, NumBinaryCmds, BinaryPacketCallbacks, false);
@@ -237,7 +237,7 @@ int main(int argc, char *argv[])
 	//~ formatf("\nOffset of UartFifoUsb: 0x%.2lX, expected: 0x%.2lX.", (unsigned long)offsetof(CGraphFSMHardwareInterface, UartFifoLab), 164UL);
 	//~ formatf("\nOffset of UartFifoUsbReadData: 0x%.2lX, expected: 0x%.2lX.", (unsigned long)offsetof(CGraphFSMHardwareInterface, UartFifoLabReadData), 172UL);
 
-	//~ FpgaUartParser0.Init();
+	FpgaUartParser0.Init();
 	//~ FpgaUartParser1.Init();
 	FpgaUartParser2.Init();
 	FpgaUartParser3.Init();
@@ -247,6 +247,8 @@ int main(int argc, char *argv[])
 
     //~ DbgUartUsb.SetEcho(false);
     DbgUart485_0.SetEcho(false);
+	
+	//~ DbgUart485_0.Debug(true);
 	
 	//~ MonitorAdc.SetMonitor(true);
 	MonitorAdc.SetMonitor(false);

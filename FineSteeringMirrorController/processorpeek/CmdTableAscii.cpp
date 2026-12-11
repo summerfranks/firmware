@@ -108,11 +108,11 @@ const Cmd AsciiCmds[] =
         ScanMonitorAdcCommand
     ),
 	
-	Cmd(
-        "S",
-        ScanMonitorAdcHelp,
-        ScanMonitorAdcCommand
-    ),
+	//~ Cmd(
+        //~ "S",
+        //~ ScanMonitorAdcHelp,
+        //~ ScanMonitorAdcCommand
+    //~ ),
 	
 	Cmd(
         TestMonitorAdcCmdString,
@@ -120,11 +120,11 @@ const Cmd AsciiCmds[] =
         TestMonitorAdcCommand
     ),
 	
-	Cmd(
-        "T",
-        TestMonitorAdcHelp,
-        TestMonitorAdcCommand
-    ),
+	//~ Cmd(
+        //~ "T",
+        //~ TestMonitorAdcHelp,
+        //~ TestMonitorAdcCommand
+    //~ ),
 	
 	Cmd(
         CalibrateMonitorAdcCmdString,
@@ -141,12 +141,6 @@ const Cmd AsciiCmds[] =
 	Cmd(
         "CIRCLES",
         "\"Circles <radius:0...1.0,ratems:0...10k>\": Runs a self-test, moves actuator in a circle.",
-        CirclesCommand
-    ),
-	
-	Cmd(
-        "C",
-        "\"C(ircles).",
         CirclesCommand
     ),
 	
@@ -175,6 +169,12 @@ const Cmd AsciiCmds[] =
     ),
 	
 	Cmd(
+        "CONFIGADC",
+        "\"ConfigAdc\": <ClkDiv>, <NumAvg>: Set/query the sample clock divider and the number of samples for the A/D to average",
+        ConfigAdcCommand
+    ),
+	
+	Cmd(
         "PRINTBUFFERS",
         "\"PrintBuffers\": Dump current contents of parsers for debug...",
         PrintBuffersCommand
@@ -184,6 +184,42 @@ const Cmd AsciiCmds[] =
         "MONITORSERIAL",
         "\"MonitorSerial <0 | 1 | 2> <Y | N>\": Show/hide incoming serial bytes.",
         MonitorSerialCommand
+    ),
+	
+	Cmd(
+        "CONTROLREGISTER",
+        "\"ControlRegister <params>\": Set/Query control signals.",
+        ControlRegisterCommand
+    ),
+	
+	Cmd(
+        "CR",
+        "\"(CR)ControlRegister <params>\": Set/Query control signals.",
+        ControlRegisterCommand
+    ),
+	
+	Cmd(
+        "SELECTDAC",
+        "\"SelectDac <0/1>\": Which D/A to use for output.",
+        SelectDacCommand
+    ),
+	
+	Cmd(
+        "SELECTOUTPUT",
+        "\"SelectOutput <0/1>\": Which H/V driver amp to use for output.",
+        SelectOutputCommand
+    ),
+	
+	Cmd(
+        "CLOCKDAC",
+        "\"ClockDac <0 - 65535>\": Set/Query clock steering D/A.",
+        ClockDacCommand
+    ),
+	
+	Cmd(
+        "CONFIGDAC",
+        "\"ConfigDac <0 - 65535>\": Set/Query D/A dither clock divider (note: values < 100 will kill D/A SPI timing).",
+        ConfigDacCommand
     ),
 };
 

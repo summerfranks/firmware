@@ -416,11 +416,13 @@ begin
 			LastReadReq <= '0';			
 			LastWriteReq <= '0';		
 
+			--Various clock divider examples:
 			--~ Uart0ClkDivider_i <= std_logic_vector(to_unsigned(natural((real(102000000) / ( real(38400) * 16.0)) - 1.0), 8));
-			--~ Uart1ClkDivider_i <= std_logic_vector(to_unsigned(natural((real(102000000) / ( real(230400) * 16.0)) - 1.0), 8));
-			--~ Uart2ClkDivider_i <= std_logic_vector(to_unsigned(0, 8));	--"real fast"
-			--~ Uart3ClkDivider_i <= std_logic_vector(to_unsigned(0, 8));	--"real fast"
-			Uart0ClkDivider_i <= std_logic_vector(to_unsigned(natural((real(102000000) / ( real(115200) * 16.0)) - 1.0), 8));
+			--~ Uart0ClkDivider_i <= std_logic_vector(to_unsigned(natural((real(102000000) / ( real(230400) * 16.0)) - 1.0), 8));
+			--~ Uart0ClkDivider_i <= std_logic_vector(to_unsigned(0, 8));	--"real fast"
+			
+			--~ Uart0ClkDivider_i <= std_logic_vector(to_unsigned(natural((real(102000000) / ( real(115200) * 16.0)) - 1.0), 8));
+			Uart0ClkDivider_i <= std_logic_vector(to_unsigned(natural((real(102000000) / ( real(921600) * 16.0)) - 1.0), 8));
 			Uart1ClkDivider_i <= std_logic_vector(to_unsigned(natural((real(102000000) / ( real(115200) * 16.0)) - 1.0), 8));
 			Uart2ClkDivider_i <= std_logic_vector(to_unsigned(natural((real(102000000) / ( real(460800) * 16.0)) - 1.0), 8)); --the final divider here should be 14 (13.8) from the main clock; expect this to be screwed up the first time...
 			Uart3ClkDivider_i <= std_logic_vector(to_unsigned(natural((real(102000000) / ( real(921600) * 16.0)) - 1.0), 8)); --the final divider here should be 7 (6.9) from the main clock; expect this to be screwed up the first time...
@@ -505,28 +507,32 @@ begin
 							when DacASetpointAddr =>
 
 								--~ DataOut <= DacAReadback;
-								DataOut(23 downto 0) <= DacAReadback;
+								--~ DataOut(23 downto 0) <= DacAReadback;
+								DataOut(23 downto 0) <= DacASetpoint;
 								--DataOut(31 downto 24) <= x"58";
 								DataOut(31 downto 24) <= x"00";
 							
 							when DacBSetpointAddr =>
 
 								--~ DataOut <= DacBReadback;
-								DataOut(23 downto 0) <= DacBReadback;
+								--~ DataOut(23 downto 0) <= DacBReadback;
+								DataOut(23 downto 0) <= DacBSetpoint;
 								--DataOut(31 downto 24) <= x"58";
 								DataOut(31 downto 24) <= x"00";
 							
 							when DacCSetpointAddr =>
 
 								--~ DataOut <= DacCReadback;
-								DataOut(23 downto 0) <= DacCReadback;
+								--~ DataOut(23 downto 0) <= DacCReadback;
+								DataOut(23 downto 0) <= DacCSetpoint;
 								--DataOut(31 downto 24) <= x"58";
 								DataOut(31 downto 24) <= x"00";
 							
 							when DacDSetpointAddr =>
 
 								--~ DataOut <= DacDReadback;
-								DataOut(23 downto 0) <= DacDReadback;
+								--~ DataOut(23 downto 0) <= DacDReadback;
+								DataOut(23 downto 0) <= DacDSetpoint;
 								--DataOut(31 downto 24) <= x"58";
 								DataOut(31 downto 24) <= x"00";
 														

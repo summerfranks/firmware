@@ -1172,12 +1172,14 @@ architecture architecture_Main of Main is
 							DacSetpointA : out std_logic_vector(23 downto 0);
 							DacSetpointB : out std_logic_vector(23 downto 0);
 							DacSetpointC : out std_logic_vector(23 downto 0);
+							DacSetpointD : out std_logic_vector(23 downto 0);
 							SetDacs : out std_logic;
 	
 							--Inputs
 							DacAReadback : in std_logic_vector(23 downto 0);
 							DacBReadback : in std_logic_vector(23 downto 0);
 							DacCReadback : in std_logic_vector(23 downto 0);
+							DacDReadback : in std_logic_vector(23 downto 0);
 							AdcSampleA : in std_logic_vector(47 downto 0);
 							AdcSampleB : in std_logic_vector(47 downto 0);
 							AdcSampleC : in std_logic_vector(47 downto 0);
@@ -1272,12 +1274,14 @@ architecture architecture_Main of Main is
 			signal DacSetpointA_0 : std_logic_vector(23 downto 0);
 			signal DacSetpointB_0 : std_logic_vector(23 downto 0);
 			signal DacSetpointC_0 : std_logic_vector(23 downto 0);
+			signal DacSetpointD_0 : std_logic_vector(23 downto 0);
 			signal PacketDecoder0SetDacs : std_logic;	
 			signal LastPacketDecoder0SetDacs : std_logic;	
 			
 			signal DacSetpointA_RS : std_logic_vector(23 downto 0);
 			signal DacSetpointB_RS : std_logic_vector(23 downto 0);
 			signal DacSetpointC_RS : std_logic_vector(23 downto 0);
+			signal DacSetpointD_RS : std_logic_vector(23 downto 0);
 			signal RegisterSpaceSetDacs : std_logic;	
 			signal LastRegisterSpaceSetDacs : std_logic;	
 					
@@ -1698,7 +1702,7 @@ begin
 		DacASetpoint => DacSetpointA_RS,
 		DacBSetpoint => DacSetpointB_RS,
 		DacCSetpoint => DacSetpointC_RS,
-		DacDSetpoint => DacDSetpoint,
+		DacDSetpoint => DacSetpointD_RS,
 		WriteDacs => RegisterSpaceSetDacs,
 		DacAReadback => DacAReadback,
 		DacBReadback => DacBReadback,
@@ -2370,9 +2374,15 @@ begin
 		DacSetpointA => DacSetpointA_0,
 		DacSetpointB => DacSetpointB_0,
 		DacSetpointC => DacSetpointC_0,
-		DacAReadback => DacAReadback,
-		DacBReadback => DacBReadback,
-		DacCReadback => DacCReadback,
+		DacSetpointD => DacSetpointD_0,
+		--~ DacAReadback => DacAReadback,
+		--~ DacBReadback => DacBReadback,
+		--~ DacCReadback => DacCReadback,
+		--~ DacDReadback => DacDReadback,
+		DacAReadback => DacASetpoint,
+		DacBReadback => DacBSetpoint,
+		DacCReadback => DacCSetpoint,
+		DacDReadback => DacDSetpoint,
 		SetDacs => PacketDecoder0SetDacs,
 		AdcSampleA => AdcSampleToReadA,
 		AdcSampleB => AdcSampleToReadB,
@@ -2981,6 +2991,7 @@ begin
 					DacASetpoint <= DacSetpointA_0;
 					DacBSetpoint <= DacSetpointB_0;
 					DacCSetpoint <= DacSetpointC_0;
+					DacDSetpoint <= DacSetpointD_0;
 					
 					WriteDacs <= '1';
 					
@@ -2988,9 +2999,10 @@ begin
 				
 					if ( (LastRegisterSpaceSetDacs = '0') and (RegisterSpaceSetDacs = '1') ) then
 					
-						DacASetpoint <= DacSetpointA_0;
-						DacBSetpoint <= DacSetpointB_0;
-						DacCSetpoint <= DacSetpointC_0;
+						DacASetpoint <= DacSetpointA_RS;
+						DacBSetpoint <= DacSetpointB_RS;
+						DacCSetpoint <= DacSetpointC_RS;
+						DacDSetpoint <= DacSetpointD_RS;
 						
 						WriteDacs <= '1';
 						
