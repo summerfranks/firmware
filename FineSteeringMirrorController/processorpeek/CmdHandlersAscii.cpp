@@ -40,7 +40,7 @@ using namespace std;
 //~ #include <mcheck.h>
 //~ #include "dbg/memwatch.h"
 
-#include "uart/BinaryUart.hpp"
+#include "uart/BinaryUartFpgaParser.hpp"
 
 #include "uart/uart_pinout_fpga.hpp"
 

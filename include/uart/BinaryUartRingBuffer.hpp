@@ -35,7 +35,7 @@
  * commands within received packets.
  *
  **/
-struct BinaryUartRingBuffer// : IUartParser
+struct BinaryUartRingBuffer : IBinaryUart
 {
     //~ IUart& Pinout;										///< UART interface for data input.
     IArray& Data;

@@ -79,6 +79,7 @@ entity PacketDecoder is
 	AdcSampleB : in std_logic_vector(47 downto 0);
 	AdcSampleC : in std_logic_vector(47 downto 0);
 	AdcNumAccums : in std_logic_vector(15 downto 0);
+	AdcSamplesRead : out std_logic;
 	
 	Dbg1 : out std_logic;
 	Dbg2 : out std_logic;
@@ -274,6 +275,7 @@ architecture PacketDecoderImplemenatation of PacketDecoder is
 			DacSetpointB <= (others => '0');
 			DacSetpointC <= (others => '0');
 			SetDacs <= '0';
+			AdcSamplesRead <= '0';
 			
 		else
 		
@@ -294,6 +296,8 @@ architecture PacketDecoderImplemenatation of PacketDecoder is
 						StartResponseGenerator <= '0';
 						
 						SetDacs <= '0';
+					
+						AdcSamplesRead <= '0';
 					
 						if ( (LastPacketFound = '0') and (PacketFound = '1') ) then NextState <= WhichPacket; end if;
 						
@@ -384,6 +388,8 @@ architecture PacketDecoderImplemenatation of PacketDecoder is
 						ResponseGeneratorPayloadField21 <= AdcSampleC(47 downto 40);
 						ResponseGeneratorPayloadField22 <= AdcNumAccums(7 downto 0);
 						ResponseGeneratorPayloadField23 <= AdcNumAccums(15 downto 8);
+						
+						AdcSamplesRead <= '1';
 						
 						NextState <= Idle;
 

@@ -12,7 +12,8 @@
 
 #include "format/formatf.h"
 
-#include "uart/BinaryUart.hpp"
+#include "eeprom/CircularFifoFlattenedFpga.hpp"
+#include "uart/BinaryUartFpgaParser.hpp"
 
 #include "uart/uart_pinout_fpga.hpp"
 
@@ -32,11 +33,10 @@ const char* TerminalUartPrompt()
     return(prompt);
 }
 
-uart_pinout_fpga FPGAUartPinout0(&(FSM->UartStatusRegister0), &(FSM->UartFifo0), &(FSM->UartFifo0ReadData), &(FSM->UartFifo0), '~');
-uart_pinout_fpga FPGAUartPinout1(&(FSM->UartStatusRegister1), &(FSM->UartFifo1), &(FSM->UartFifo1ReadData), &(FSM->UartFifo1), '!');
+uart_pinout_fpga FPGAUartPinout0(&(FSM->UartStatusRegister0), &(FSM->UartFifo0), &(FSM->UartFifo0), &(FSM->UartFifo0), '~'); //this one is actually write-only, reads to this address don't do anything...
+uart_pinout_fpga FPGAUartPinout1(&(FSM->UartStatusRegister1), &(FSM->UartFifo1), &(FSM->UartFifo0), &(FSM->UartFifo1), '!'); //this one is actually write-only, reads to this address don't do anything...
 uart_pinout_fpga FPGAUartPinout2(&(FSM->UartStatusRegister2), &(FSM->UartFifo2), &(FSM->UartFifo2ReadData), &(FSM->UartFifo2), '@');
 uart_pinout_fpga FPGAUartPinout3(&(FSM->UartStatusRegister3), &(FSM->UartFifo3), &(FSM->UartFifo3ReadData), &(FSM->UartFifo3), '#');
-//~ uart_pinout_fpga FPGAUartPinoutUsb(&(FSM->UartStatusRegisterUsb), &(FSM->UartFifoUsb), &(FSM->UartFifoUsbReadData), &(FSM->UartFifoUsb), '$');
 
 struct FPGABinaryUartCallbacks : public BinaryUartCallbacks
 {
@@ -79,38 +79,34 @@ struct FPGABinaryUartCallbacks : public BinaryUartCallbacks
 
 CGraphPacket FPGAUartProtocol;
 
-//~ BinaryUart(struct IUart& pinout, struct IPacket& packet, const Cmd* cmds, const size_t numcmds, struct BinaryUartCallbacks& callbacks, const bool verbose = true, const uint64_t serialnum = InvalidSerialNumber);
+CircularFifoFlattenedFpga FifoFlattener0(&(FSM->Uart0RxFifoPeekPeekAddr), (uint8_t*)&(FSM->Uart0RxFifoPeekPeekData), &(FSM->Uart0RxFifoPeekReadAddr), &(FSM->Uart0RxFifoPeekWriteAddr), 4096, &(FSM->Uart0RxFifoPeekMultiPopAddr));
+BinaryUartFpgaParser FpgaUartParser0(FifoFlattener0, FPGAUartProtocol, FPGAUartPinout0, &(FSM->Uart0RxFifoPeekBusy), &(FSM->Uart0PacketFound), &(FSM->Uart0HeaderEndPos), &(FSM->Uart0PayloadType), &(FSM->Uart0PayloadLen), BinaryCmds, NumBinaryCmds, BinaryPacketCallbacks, false);
+CircularFifoFlattenedFpga FifoFlattener1(&(FSM->Uart1RxFifoPeekPeekAddr), (uint8_t*)&(FSM->Uart1RxFifoPeekPeekData), &(FSM->Uart1RxFifoPeekReadAddr), &(FSM->Uart1RxFifoPeekWriteAddr), 4096, &(FSM->Uart1RxFifoPeekMultiPopAddr));
+BinaryUartFpgaParser FpgaUartParser1(FifoFlattener1, FPGAUartProtocol, FPGAUartPinout1, &(FSM->Uart1RxFifoPeekBusy), &(FSM->Uart1PacketFound), &(FSM->Uart1HeaderEndPos), &(FSM->Uart1PayloadType), &(FSM->Uart1PayloadLen), BinaryCmds, NumBinaryCmds, BinaryPacketCallbacks, false);
 
-//~ (ascii instead) BinaryUart FpgaUartParser0(FPGAUartPinout0, FPGAUartProtocol, BinaryCmds, NumBinaryCmds, BinaryPacketCallbacks, false);
-BinaryUart FpgaUartParser1(FPGAUartPinout1, FPGAUartProtocol, BinaryCmds, NumBinaryCmds, BinaryPacketCallbacks, false);
-BinaryUart FpgaUartParser2(FPGAUartPinout2, FPGAUartProtocol, BinaryCmds, NumBinaryCmds, BinaryPacketCallbacks, false);
-BinaryUart FpgaUartParser3(FPGAUartPinout3, FPGAUartProtocol, BinaryCmds, NumBinaryCmds, BinaryPacketCallbacks, false);
-//~ (ascii instead) BinaryUart FpgaUartParserUsb(FPGAUartPinoutUsb, FPGAUartProtocol, BinaryCmds, NumBinaryCmds, BinaryPacketCallbacks, false);
-//~ TerminalUart<16, 4096> DbgUartUsb(FPGAUartPinoutUsb, AsciiCmds, NumAsciiCmds, &TerminalUartPrompt, NoRTS, NoPrefix, false);
-TerminalUart<16, 4096> DbgUart485_0(FPGAUartPinout0, AsciiCmds, NumAsciiCmds, &TerminalUartPrompt, NoRTS, NoPrefix, false);
+TerminalUart<16, 4096> DbgUart422_0(FPGAUartPinout0, AsciiCmds, NumAsciiCmds, &TerminalUartPrompt, NoRTS, NoPrefix, false);
+TerminalUart<16, 4096> DbgUart422_1(FPGAUartPinout0, AsciiCmds, NumAsciiCmds, &TerminalUartPrompt, NoRTS, NoPrefix, false);
 
 IUartParser* const UartParsers[] =
 {
+	&FpgaUartParser0,
 	&FpgaUartParser1,
-	&FpgaUartParser2,
-	&FpgaUartParser3,
-	//~ &DbgUartUsb,
-	&DbgUart485_0,	
+	&DbgUart422_0,
+	&DbgUart422_1,	
 };
 const uint8_t NumUartParsers = sizeof(UartParsers) / sizeof(UartParsers[0]);
 
-BinaryUart* const BinaryUartParsers[] =
+IBinaryUart* const BinaryUartParsers[] =
 {
+	&FpgaUartParser0,
 	&FpgaUartParser1,
-	&FpgaUartParser2,
-	&FpgaUartParser3,
 };
 const uint8_t NumBinaryUartParsers = sizeof(BinaryUartParsers) / sizeof(BinaryUartParsers[0]);
 
 TerminalUart<16, 4096>* const AsciiUartParsers[] =
 {
-	//~ &DbgUartUsb,
-	&DbgUart485_0,	
+	&DbgUart422_0,
+	&DbgUart422_1,	
 };
 const uint8_t NumAsciiUartParsers = sizeof(AsciiUartParsers) / sizeof(AsciiUartParsers[0]);
 
@@ -118,7 +114,10 @@ void ProcessAllUarts()
 {	
 	for (size_t i = 0; i < NumUartParsers; i++)
 	{
-		if (nullptr != UartParsers[i]) { UartParsers[i]->Process(); }
+		if (nullptr != UartParsers[i]) 
+		{ 
+			UartParsers[i]->Process(); 
+		}
 	}
 }
 
@@ -128,8 +127,8 @@ extern "C"
 	//It is also used in a similar fashion by the "formatf" library
 	int stdio_hook_putc(int c) 
 	{ 
-		FPGAUartPinout0.putcqq(c); 
-		//~ FPGAUartPinoutUsb.putcqq(c);
+		FPGAUartPinout2.putcqq(c); 
+		FPGAUartPinout3.putcqq(c); 
 		return(c);
 	}
 };

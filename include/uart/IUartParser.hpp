@@ -34,22 +34,23 @@
 class IUartParser
 {
 public:
-	IUartParser(class IUart& pinout) : Pinout(pinout) { }
+	//~ IUartParser(class IUart& pinout) : Pinout(pinout) { }
+	IUartParser() { }
 	virtual ~IUartParser() { }
 	
-	IUart& Pinout;
+	//~ IUart& Pinout;
 
 	virtual bool Process() = 0;
 	
-	void puts(const char* s, const size_t len)
-	{
-		for (size_t i = 0; i < len; i++)
-		{
-			if ('\0' == s[i]) { break; }
+	//~ void puts(const char* s, const size_t len)
+	//~ {
+		//~ for (size_t i = 0; i < len; i++)
+		//~ {
+			//~ if ('\0' == s[i]) { break; }
 			
-			Pinout.putcqq(s[i]);
-		}
-	}
+			//~ Pinout.putcqq(s[i]);
+		//~ }
+	//~ }
 };
 
 #endif // _IUartParser_H_

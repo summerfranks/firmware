@@ -30,6 +30,23 @@ extern "C" {
   	
 	void hard_fault_handler_c(ContextStateFrame* CSFrm)
 	{		
+		//~ struct ContextStateFrame
+		//~ {
+			//~ // a C struct to represent the register stacking upon a fault:
+
+			//~ uint32_t r0;
+			//~ uint32_t r1;
+			//~ uint32_t r2;
+			//~ uint32_t r3;
+			//~ uint32_t r12;
+			//~ uint32_t lr;
+			//~ uint32_t pc_return_addr;
+			//~ uint32_t xpsr;
+			
+			//~ void formatf() const { ::formatf("ContextStateFrame: r0=0x%.8lX, r1=0x%.8lX, r2=0x%.8lX, r3=0x%.8lX, r12=0x%.8lX, lr=0x%.8lX, pc_return_addr=0x%.8lX, xpsr=0x%.8lX", (unsigned long)r0, (unsigned long)r1, (unsigned long)r2, (unsigned long)r3, (unsigned long)r12, (unsigned long)lr, (unsigned long)pc_return_addr, (unsigned long)xpsr); }
+			
+		//~ } __attribute__((__packed__));
+
 		//~ formatf ("\n\n\n!HardFault!\n");
 
 		// If and only if a debugger is attached, execute a breakpoint
@@ -67,12 +84,49 @@ extern "C" {
 		CFSR->formatf();
 		formatf ("\n");
 		
-		//We're gonna wanna figure out how to send this out all uarts...should be a binary crash packet of some sort on the binary uarts...
-		//~ for (size_t i = 0; i < NumBinaryUartParsers; i++)
+		//~ struct CGraphHardFaultPayload
 		//~ {
-			//~ //void TxBinaryPacket(const uint16_t PayloadType, const uint32_t SerialNumber, const void* PayloadData, const size_t PayloadLen) const
-			//~ if (NULL != BinaryUartParsers[i]) { BinaryUartParsers[i]->TxBinaryPacket(CGraphPayloadTypeHardFault, 0, &Fault, sizeof(CGraphHardFaultPayload)); }
-		//~ }
+			//~ uint32_t R0;
+			//~ uint32_t R1;
+			//~ uint32_t R2;
+			//~ uint32_t R3;
+			//~ uint32_t R12;
+			//~ uint32_t LR;
+			//~ uint32_t PC;
+			//~ uint32_t PSR;
+			//~ uint32_t BFAR;
+			//~ uint32_t CFSR;
+			//~ uint32_t HFSR;
+			//~ uint32_t DFSR;
+			//~ uint32_t AFSR;
+
+			//~ void formatf() const
+			//~ {
+				//~ ::printf("CGraphHardFaultPayload: R0: 0x%lX, R1: %lu, R2: %lu, R3: %lu, R12: %lu, LR: %lu, PC: %lu, PSR: %lu, BFAR: %lu, CFSR: %lu, HFSR: %lu, DFSR: %lu, AFSR: %lu", (unsigned long) R0,	(unsigned long) R1,	(unsigned long) R2,	(unsigned long) R3,	(unsigned long) R12,	(unsigned long) LR,	(unsigned long) PC,	(unsigned long) PSR,	(unsigned long) BFAR,	(unsigned long) CFSR,	(unsigned long) HFSR,	(unsigned long) DFSR,	(unsigned long) AFSR);
+			//~ }
+		//~ };
+
+		CGraphHardFaultPayload Fault;
+		Fault.R0 = CSFrm->r0;
+		Fault.R1 = CSFrm->r1;
+		Fault.R2 = CSFrm->r2;
+		Fault.R3 = CSFrm->r3;
+		Fault.R12 = CSFrm->r12;
+		Fault.LR = CSFrm->lr;
+		Fault.PC = CSFrm->pc_return_addr;
+		Fault.PSR = CSFrm->xpsr;
+		Fault.BFAR = BFAR->all;
+		Fault.CFSR = CFSR->all;
+		Fault.HFSR = HFSR->all;
+		//~ Fault.DFSR = DFSR->all; //not declared...
+		//~ Fault.AFSR = AFSR->all; //not declared...
+
+		//We're gonna wanna figure out how to send this out all uarts...should be a binary crash packet of some sort on the binary uarts...
+		for (size_t i = 0; i < NumBinaryUartParsers; i++)
+		{
+			//void TxBinaryPacket(const uint16_t PayloadType, const uint32_t SerialNumber, const void* PayloadData, const size_t PayloadLen) const
+			if (NULL != BinaryUartParsers[i]) { BinaryUartParsers[i]->TxBinaryPacket(CGraphPayloadTypeHardFault, 0, &Fault, sizeof(CGraphHardFaultPayload)); }
+		}
 
 		//~ //while (1); //we really don't wanna lock up in flight!
 		//~ //while(1) { ProcessAllUarts(); }

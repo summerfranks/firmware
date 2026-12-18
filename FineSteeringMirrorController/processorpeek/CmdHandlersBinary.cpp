@@ -28,7 +28,7 @@
 #include <unordered_map>
 using namespace std;
 
-#include "uart/BinaryUart.hpp"
+#include "uart/BinaryUartFpgaParser.hpp"
 
 #include "cgraph/CGraphPacket.hpp"
 

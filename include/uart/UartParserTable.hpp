@@ -10,14 +10,14 @@
 
 #include "uart/IUartParser.hpp"
 
-#include "uart/BinaryUart.hpp"
+#include "uart/IBinaryUart.h"
 
 #include "uart/TerminalUart.hpp"
 
 extern IUartParser* const UartParsers[];
 extern const uint8_t NumUartParsers;
 
-extern BinaryUart* const BinaryUartParsers[];
+extern IBinaryUart* const BinaryUartParsers[];
 extern const uint8_t NumBinaryUartParsers;
 
 extern TerminalUart<16, 4096>* const AsciiUartParsers[];

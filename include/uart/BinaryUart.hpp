@@ -23,6 +23,7 @@
 #include "uart/IPacket.hpp"
 #include "uart/IUartParser.hpp"
 
+#include "IBinaryUart.h"
 #include "BinaryUart.h"
 
 /**
@@ -33,7 +34,7 @@
  * commands within received packets.
  *
  **/
-struct BinaryUart : IUartParser
+struct BinaryUart : IBinaryUart
 {
 	// Constants for initial values
 	static const uint16_t RxCountInit = 0; 				///< Initial count for received bytes.
@@ -53,7 +54,7 @@ struct BinaryUart : IUartParser
     uint8_t RxBuffer[RxBufferLenBytes]; 				///< Buffer to store received characters.
     uint16_t RxCount;									///< Number of bytes currently in RxBuffer.
 
-  //~ IUart& Pinout;										///< UART interface for data input.
+  IUart& Pinout;										///< UART interface for data input.
   IPacket& Packet;									///< Packet structure for defining headers, footers, etc.
   const BinaryCmd* Cmds;								///< Array of commands
   size_t NumCmds;
@@ -80,9 +81,9 @@ struct BinaryUart : IUartParser
      */
     BinaryUart(class IUart& pinout, class IPacket& packet, const BinaryCmd* cmds, const size_t numcmds, struct BinaryUartCallbacks& callbacks, const bool verbose = true, const uint64_t serialnum = InvalidSerialNumber)
         :
-		IUartParser(pinout),
+		IBinaryUart(),
 		RxCount(RxCountInit),
-        //~ Pinout(pinout),
+        Pinout(pinout),
 		Packet(packet),
         Cmds(cmds),
         NumCmds(numcmds),

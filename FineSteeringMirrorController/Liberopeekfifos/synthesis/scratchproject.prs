@@ -39,7 +39,6 @@ add_file -vhdl -lib work "/home/summer/projects/CGraph/firmware/include/fpga/Uar
 add_file -vhdl -lib work "/home/summer/projects/CGraph/firmware/include/fpga/UartRxFifoExtClkPeek.vhd"
 add_file -vhdl -lib work "/home/summer/projects/CGraph/firmware/include/fpga/VariableClockDivider2X.vhd"
 add_file -vhdl -lib work "/home/summer/projects/CGraph/firmware/include/fpga/ClockDivider2X.vhd"
-add_file -vhdl -lib work "/home/summer/projects/CGraph/firmware/include/fpga/crc_fifo.vhd"
 add_file -vhdl -lib work "/home/summer/projects/CGraph/firmware/include/fpga/OneShot.vhd"
 add_file -vhdl -lib work "/home/summer/projects/CGraph/firmware/FineSteeringMirrorController/fpgapeekfifos/RegisterSpace.vhd"
 add_file -vhdl -lib work "/home/summer/projects/CGraph/firmware/include/fpga/SpiMaster.vhd"

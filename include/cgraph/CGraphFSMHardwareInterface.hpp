@@ -180,49 +180,43 @@ struct CGraphFSMHardwareInterface
 	//~ CGraphBaudDividers BaudDividers; //112; rw
 	uint32_t BaudDividers; //112; rw
 	
-	uint32_t UartFifo0; //116; rw; send or read bytes from uart(s)
-	//~ UartStatusRegister UartStatusRegister0; //120; ro; what state are the uart(s) in?
+	uint32_t UartFifo0; //1116; rw; send or read bytes from uart(s)
 	uint32_t UartStatusRegister0; //120; ro; what state are the uart(s) in?
-	uint32_t UartFifo0ReadData; //124; ro
-    
-	uint32_t UartFifo1; //128; rw; send or read bytes from uart(s)
-	//~ UartStatusRegister UartStatusRegister1; //132; ro; what state are the uart(s) in?
-	uint32_t UartStatusRegister1; //120; ro; what state are the uart(s) in?
-	uint32_t UartFifo1ReadData; //136
-    
-	uint32_t UartFifo2; //140; rw; send or read bytes from uart(s)
-	//~ UartStatusRegister UartStatusRegister2; //144; ro; what state are the uart(s) in?
-	uint32_t UartStatusRegister2; //120; ro; what state are the uart(s) in?
-	uint32_t UartFifo2ReadData; //148
-    
-	uint32_t UartFifo3; //152; rw; send or read bytes from uart(s)
-	//~ UartStatusRegister UartStatusRegister3; //156; ro; what state are the uart(s) in?
-	uint32_t UartStatusRegister3; //120; ro; what state are the uart(s) in?
-	uint32_t UartFifo3ReadData; //160
-    
-	//~ uint32_t UartFifoLab; //rw; send or read bytes from uart(s)
-	//~ UartStatusRegister UartStatusRegisterLab; //ro; what state are the uart(s) in?
-	//~ uint32_t UartFifoLabReadData;
+	uint32_t Uart0RxFifoPeekReadAddr; //124
+	uint32_t Uart0RxFifoPeekWriteAddr; //128
+	uint32_t Uart0RxFifoPeekPeekAddr; //132
+	uint32_t Uart0RxFifoPeekPeekData; //136
+	uint32_t Uart0RxFifoPeekMultiPopAddr; //140
+	uint32_t Uart0RxFifoPeekBusy; //144
+	uint32_t Uart0PacketFound; //148
+	uint32_t Uart0HeaderEndPos; //152
+	uint32_t Uart0PayloadType; //156
+	uint32_t Uart0PayloadLen; //160
 
-	//~ uint32_t ExtSpiAddrOut; //
-	//~ uint32_t ExtSpiAddrIn; //
-	//~ uint32_t ExtSpiXfer; //
-	//~ uint32_t ExtSpiReadback; //
+	uint32_t UartFifo1; //164; rw; send or read bytes from uart(s)
+	uint32_t UartStatusRegister1; //168; ro; what state are the uart(s) in?
+	uint32_t Uart1RxFifoPeekReadAddr; //172
+	uint32_t Uart1RxFifoPeekWriteAddr; //176
+	uint32_t Uart1RxFifoPeekPeekAddr; //180
+	uint32_t Uart1RxFifoPeekPeekData; //184
+	uint32_t Uart1RxFifoPeekMultiPopAddr; //188
+	uint32_t Uart1RxFifoPeekBusy; //192
+	uint32_t Uart1PacketFound; //196
+	uint32_t Uart1HeaderEndPos; //200
+	uint32_t Uart1PayloadType; //204
+	uint32_t Uart1PayloadLen; //208
+
+	uint32_t UartFifo2; //212; rw; send or read bytes from uart(s)
+	uint32_t UartStatusRegister2; //216; ro; what state are the uart(s) in?
+	uint32_t UartFifo2ReadData; //220
+    
+	uint32_t UartFifo3; //224; rw; send or read bytes from uart(s)
+	uint32_t UartStatusRegister3; //228; ro; what state are the uart(s) in?
+	uint32_t UartFifo3ReadData; //232
 	
-	uint32_t Uart0RxFifoPeekReadAddr; //164
-	uint32_t Uart0RxFifoPeekWriteAddr; //168
-	uint32_t Uart0RxFifoPeekPeekAddr; //172
-	uint32_t Uart0RxFifoPeekPeekData; //176
-	uint32_t Uart0RxFifoPeekMultiPopAddr; //180
-	uint32_t Uart0CrcStartAddr; //184
-	uint32_t Uart0CrcEndAddr; //188
-	//~ CGraphCrcCurrentAddr Uart0CrcCurrentAddr; //192
-	uint32_t Uart0CrcCurrentAddr; //192
-	uint32_t Uart0Crc; //196
-	
-	uint32_t LatchAdcs; //200; wo; Transfers AdcAccumulators to read registers so reads are atomic across channels & datawords
-	//~ DacConfigRegister DacConfig; //204; rw; configure D/A's
-	uint32_t DacConfig; //204; rw; configure D/A's
+	uint32_t LatchAdcs; //236; wo; Transfers AdcAccumulators to read registers so reads are atomic across channels & datawords
+	//~ DacConfigRegister DacConfig; //240; rw; configure D/A's
+	uint32_t DacConfig; //240; rw; configure D/A's
 
 	static const uint32_t DacFullScale; //2^20 - 1
     static const double DacDriverFullScaleOutputVoltage; //150 Volts, don't get your fingers near this thing!

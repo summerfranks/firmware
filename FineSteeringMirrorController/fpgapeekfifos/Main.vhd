@@ -773,11 +773,6 @@ architecture architecture_Main of Main is
 							
 							--RS-422
 							Uart0FifoReset : out std_logic;
-							ReadUart0 : out std_logic;
-							Uart0RxFifoFull : in std_logic;
-							Uart0RxFifoEmpty : in std_logic;
-							Uart0RxFifoData : in std_logic_vector(7 downto 0);
-							Uart0RxFifoCount : in std_logic_vector(PeekRamDepth - 1 downto 0);
 							WriteUart0 : out std_logic;
 							Uart0TxFifoFull : in std_logic;
 							Uart0TxFifoEmpty : in std_logic;
@@ -790,42 +785,30 @@ architecture architecture_Main of Main is
 							Uart0RxFifoPeekPeekData : in std_logic_vector(7 downto 0);
 							Uart0RxFifoPeekMultiPopAddr : out std_logic_vector(PeekRamDepth - 1 downto 0);
 							Uart0RxFifoPeekMultiPopStrobe : out std_logic;		
-							Uart0CrcStartAddr : out std_logic_vector(PeekRamDepth - 1 downto 0);
-							Uart0CrcEndAddr : out std_logic_vector(PeekRamDepth - 1 downto 0);
-							Uart0CrcCurrentAddr : in std_logic_vector(PeekRamDepth - 1 downto 0);
-							Uart0DoCrc : out std_logic;
-							Uart0CrcDone : in std_logic;
-							Uart0Crc : in std_logic_vector(31 downto 0);
-							Uart0HeaderFound : in std_logic;
-							Uart0FooterFound : in std_logic;
+							Uart0RxFifoPeekBusy : in std_logic;		
+							Uart0PacketFound : in std_logic;
 							Uart0HeaderEndPos : in std_logic_vector(PeekRamDepth - 1 downto 0);
-							Uart0FooterEndPos : in std_logic_vector(PeekRamDepth - 1 downto 0);
 							Uart0PayloadType : in std_logic_vector(15 downto 0);
 							Uart0PayloadLen : in std_logic_vector(15 downto 0);
-							Uart0PacketCrc : in std_logic_vector(31 downto 0);
-							Uart0CalcCrc : in std_logic_vector(31 downto 0);
-							--~ HeaderFound : in std_logic;
-							--~ FooterFound : in std_logic;
-							--~ HeaderEndPos : in std_logic_vector(PeekRamDepth - 1 downto 0);
-							--~ FooterEndPos : in std_logic_vector(PeekRamDepth - 1 downto 0);
-							--~ PayloadType : in std_logic_vector(15 downto 0);
-							--~ PayloadLen : in std_logic_vector(15 downto 0);
-							--~ PacketCrc : in std_logic_vector(31 downto 0);
-							--~ CalcCrc : in std_logic_vector(31 downto 0);
-							--~ PacketFound : in std_logic;
-
+						
 							Uart1FifoReset : out std_logic;
-							ReadUart1 : out std_logic;
-							Uart1RxFifoFull : in std_logic;
-							Uart1RxFifoEmpty : in std_logic;
-							Uart1RxFifoData : in std_logic_vector(7 downto 0);
-							Uart1RxFifoCount : in std_logic_vector(PeekRamDepth - 1 downto 0);
 							WriteUart1 : out std_logic;
 							Uart1TxFifoFull : in std_logic;
 							Uart1TxFifoEmpty : in std_logic;
 							Uart1TxFifoData : out std_logic_vector(7 downto 0);
 							Uart1TxFifoCount : in std_logic_vector(PeekRamDepth - 1 downto 0);
 							Uart1ClkDivider : out std_logic_vector(7 downto 0);
+							Uart1RxFifoPeekReadAddr : in std_logic_vector(PeekRamDepth - 1 downto 0);
+							Uart1RxFifoPeekWriteAddr : in std_logic_vector(PeekRamDepth - 1 downto 0);
+							Uart1RxFifoPeekPeekAddr : out std_logic_vector(PeekRamDepth - 1 downto 0);
+							Uart1RxFifoPeekPeekData : in std_logic_vector(7 downto 0);
+							Uart1RxFifoPeekMultiPopAddr : out std_logic_vector(PeekRamDepth - 1 downto 0);
+							Uart1RxFifoPeekMultiPopStrobe : out std_logic;		
+							Uart1RxFifoPeekBusy : in std_logic;		
+							Uart1PacketFound : in std_logic;
+							Uart1HeaderEndPos : in std_logic_vector(PeekRamDepth - 1 downto 0);
+							Uart1PayloadType : in std_logic_vector(15 downto 0);
+							Uart1PayloadLen : in std_logic_vector(15 downto 0);
 							
 							Uart2FifoReset : out std_logic;
 							ReadUart2 : out std_logic;
@@ -1184,6 +1167,7 @@ architecture architecture_Main of Main is
 							AdcSampleB : in std_logic_vector(47 downto 0);
 							AdcSampleC : in std_logic_vector(47 downto 0);
 							AdcNumAccums : in std_logic_vector(15 downto 0);
+							AdcSamplesRead : out std_logic;
 
 							Dbg1 : out std_logic;
 							Dbg2 : out std_logic;
@@ -1278,6 +1262,13 @@ architecture architecture_Main of Main is
 			signal PacketDecoder0SetDacs : std_logic;	
 			signal LastPacketDecoder0SetDacs : std_logic;	
 			
+			signal DacSetpointA_1 : std_logic_vector(23 downto 0);
+			signal DacSetpointB_1 : std_logic_vector(23 downto 0);
+			signal DacSetpointC_1 : std_logic_vector(23 downto 0);
+			signal DacSetpointD_1 : std_logic_vector(23 downto 0);
+			signal PacketDecoder1SetDacs : std_logic;	
+			signal LastPacketDecoder1SetDacs : std_logic;	
+
 			signal DacSetpointA_RS : std_logic_vector(23 downto 0);
 			signal DacSetpointB_RS : std_logic_vector(23 downto 0);
 			signal DacSetpointC_RS : std_logic_vector(23 downto 0);
@@ -1332,6 +1323,9 @@ architecture architecture_Main of Main is
 			signal nCsAdcC_i : std_logic;	
 			signal nCsAdcD_i : std_logic;	
 			signal ReadAdcSample : std_logic;
+			signal AdcSamplesRead0 : std_logic;
+			signal AdcSamplesRead1 : std_logic;
+			signal ReadAdcSample_RS : std_logic;
 			signal AdcSampleToReadA : std_logic_vector(47 downto 0);	
 			signal AdcSampleToReadB : std_logic_vector(47 downto 0);	
 			signal AdcSampleToReadC : std_logic_vector(47 downto 0);	
@@ -1346,6 +1340,7 @@ architecture architecture_Main of Main is
 			signal AdcSamplesToAverage : std_logic_vector(15 downto 0);	
 			signal ControlAdcMaxAccums : std_logic_vector(15 downto 0);	
 			signal MonitorAdcMaxAccums : std_logic_vector(15 downto 0);	
+			
 
 		--Monitor A/D
 		
@@ -1374,12 +1369,6 @@ architecture architecture_Main of Main is
 		
 			signal Uart0FifoReset : std_logic;
 			signal Uart0FifoReset_i : std_logic;
-			signal ReadUart0 : std_logic;
-			signal Uart0RxFifoFull : std_logic;
-			signal Uart0RxFifoEmpty : std_logic;
-			signal Uart0RxFifoReadAck : std_logic;
-			signal Uart0RxFifoData : std_logic_vector(7 downto 0);
-			signal Uart0RxFifoCount : std_logic_vector(PeekRamDepth - 1 downto 0);
 			signal WriteUart0 : std_logic;
 			signal WriteUart0_i : std_logic;
 			signal Uart0DecoderWriteTxd : std_logic;
@@ -1395,7 +1384,6 @@ architecture architecture_Main of Main is
 			signal UartTxClk0 : std_logic;			
 			signal Txd0_i : std_logic;
 			signal Rxd0_i : std_logic;
-			signal UartRx0Dbg : std_logic;	
 			signal Uart0RxFifoPeekReadAddr : std_logic_vector(PeekRamDepth - 1 downto 0);
 			signal Uart0RxFifoPeekWriteAddr : std_logic_vector(PeekRamDepth - 1 downto 0);
 			signal Uart0RxFifoPeekPeekAddr_i : std_logic_vector(PeekRamDepth - 1 downto 0);
@@ -1404,12 +1392,15 @@ architecture architecture_Main of Main is
 			signal Uart0RxFifoPeekPeekData : std_logic_vector(7 downto 0);
 			signal Uart0RxFifoPeekMultiPopAddr : std_logic_vector(PeekRamDepth - 1 downto 0);
 			signal Uart0RxFifoPeekMultiPopStrobe : std_logic;
-			signal Uart0CrcStartAddr : std_logic_vector(PeekRamDepth - 1 downto 0);
-			signal Uart0CrcEndAddr : std_logic_vector(PeekRamDepth - 1 downto 0);
-			signal Uart0CrcCurrentAddr : std_logic_vector(PeekRamDepth - 1 downto 0);
-			signal Uart0DoCrc : std_logic;
-			signal Uart0CrcDone : std_logic;
-			signal Uart0Crc : std_logic_vector(31 downto 0);
+			signal Uart0HeaderFound : std_logic;
+			signal Uart0FooterFound : std_logic;
+			signal Uart0HeaderEndPos : std_logic_vector(PeekRamDepth - 1 downto 0);
+			signal Uart0FooterEndPos : std_logic_vector(PeekRamDepth - 1 downto 0);
+			signal Uart0PacketCrc : std_logic_vector(31 downto 0);
+			signal Uart0CalcCrc : std_logic_vector(31 downto 0);
+			signal Uart0PacketFound : std_logic;
+			signal Uart0RxFifoPeekAddrPacketDecoder : std_logic_vector(PeekRamDepth - 1 downto 0);
+			signal Uart0PacketDecoding : std_logic;
 			signal Uart0LastHeaderEnd : std_logic_vector(PeekRamDepth - 1 downto 0);
 			signal Uart0LastFooterEnd : std_logic_vector(PeekRamDepth - 1 downto 0);
 			signal Uart0HeaderFooterPayloadLenMatches : std_logic;
@@ -1431,39 +1422,62 @@ architecture architecture_Main of Main is
 			signal Uart0PayloadField13 : std_logic_vector(7 downto 0);
 			signal Uart0PayloadField14 : std_logic_vector(7 downto 0);
 			signal Uart0PayloadField15 : std_logic_vector(7 downto 0);
-			--~ signal Uart0HeaderFooterPayloadLenMatches : std_logic;
-			signal Uart0HeaderFound : std_logic;
-			signal Uart0FooterFound : std_logic;
-			signal Uart0HeaderEndPos : std_logic_vector(PeekRamDepth - 1 downto 0);
-			signal Uart0FooterEndPos : std_logic_vector(PeekRamDepth - 1 downto 0);
-			signal Uart0PacketCrc : std_logic_vector(31 downto 0);
-			signal Uart0CalcCrc : std_logic_vector(31 downto 0);
-			signal Uart0PacketFound : std_logic;
-			signal Uart0RxFifoPeekAddrPacketDecoder : std_logic_vector(PeekRamDepth - 1 downto 0);
-			signal Uart0PacketDecoding : std_logic;
 			
 			signal Uart1FifoReset : std_logic;
 			signal Uart1FifoReset_i : std_logic;
-			signal ReadUart1 : std_logic;
-			signal Uart1RxFifoFull : std_logic;
-			signal Uart1RxFifoEmpty : std_logic;
-			signal Uart1RxFifoReadAck : std_logic;
-			signal Uart1RxFifoData : std_logic_vector(7 downto 0);
-			signal Uart1RxFifoCount : std_logic_vector(PeekRamDepth - 1 downto 0);
 			signal WriteUart1 : std_logic;
+			signal Uart1DecoderWriteTxd : std_logic;
+			signal Uart1DecoderTransmitting : std_logic;
 			signal Uart1TxFifoFull : std_logic;
 			signal Uart1TxFifoEmpty : std_logic;
 			signal Uart1TxFifoData : std_logic_vector(7 downto 0);
+			signal Uart1DecoderTxdByte : std_logic_vector(7 downto 0);
 			signal Uart1TxFifoCount : std_logic_vector(PeekRamDepth - 1 downto 0);
 			signal Uart1ClkDivider : std_logic_vector(7 downto 0);
 			signal UartClk1 : std_logic;			
 			signal UartTxClk1 : std_logic;			
 			signal Txd1_i : std_logic;
 			signal Rxd1_i : std_logic;
-			signal UartRx1Dbg : std_logic;	
-			
 			signal WriteUart1_i : std_logic;	
 			signal Uart1TxFifoData_i : std_logic_vector(7 downto 0);
+			signal Uart1RxFifoPeekReadAddr : std_logic_vector(PeekRamDepth - 1 downto 0);
+			signal Uart1RxFifoPeekWriteAddr : std_logic_vector(PeekRamDepth - 1 downto 0);
+			signal Uart1RxFifoPeekPeekAddr_i : std_logic_vector(PeekRamDepth - 1 downto 0);
+			signal Uart1RxFifoPeekPeekAddrRegisterSpace : std_logic_vector(PeekRamDepth - 1 downto 0);
+			signal Uart1RxFifoPeekPeekAddrCrcer : std_logic_vector(PeekRamDepth - 1 downto 0);
+			signal Uart1RxFifoPeekPeekData : std_logic_vector(7 downto 0);
+			signal Uart1RxFifoPeekMultiPopAddr : std_logic_vector(PeekRamDepth - 1 downto 0);
+			signal Uart1RxFifoPeekMultiPopStrobe : std_logic;
+			signal Uart1HeaderFound : std_logic;
+			signal Uart1FooterFound : std_logic;
+			signal Uart1HeaderEndPos : std_logic_vector(PeekRamDepth - 1 downto 0);
+			signal Uart1FooterEndPos : std_logic_vector(PeekRamDepth - 1 downto 0);
+			signal Uart1PacketCrc : std_logic_vector(31 downto 0);
+			signal Uart1CalcCrc : std_logic_vector(31 downto 0);
+			signal Uart1PacketFound : std_logic;
+			signal Uart1RxFifoPeekAddrPacketDecoder : std_logic_vector(PeekRamDepth - 1 downto 0);
+			signal Uart1PacketDecoding : std_logic;
+			signal Uart1LastHeaderEnd : std_logic_vector(PeekRamDepth - 1 downto 0);
+			signal Uart1LastFooterEnd : std_logic_vector(PeekRamDepth - 1 downto 0);
+			signal Uart1HeaderFooterPayloadLenMatches : std_logic;
+			signal Uart1PayloadType : std_logic_vector(15 downto 0);
+			signal Uart1PayloadLen : std_logic_vector(15 downto 0);
+			signal Uart1PayloadField0 : std_logic_vector(7 downto 0);
+			signal Uart1PayloadField1 : std_logic_vector(7 downto 0);
+			signal Uart1PayloadField2 : std_logic_vector(7 downto 0);
+			signal Uart1PayloadField3 : std_logic_vector(7 downto 0);
+			signal Uart1PayloadField4 : std_logic_vector(7 downto 0);
+			signal Uart1PayloadField5 : std_logic_vector(7 downto 0);
+			signal Uart1PayloadField6 : std_logic_vector(7 downto 0);
+			signal Uart1PayloadField7 : std_logic_vector(7 downto 0);
+			signal Uart1PayloadField8 : std_logic_vector(7 downto 0);
+			signal Uart1PayloadField9 : std_logic_vector(7 downto 0);
+			signal Uart1PayloadField10 : std_logic_vector(7 downto 0);
+			signal Uart1PayloadField11 : std_logic_vector(7 downto 0);
+			signal Uart1PayloadField12 : std_logic_vector(7 downto 0);
+			signal Uart1PayloadField13 : std_logic_vector(7 downto 0);
+			signal Uart1PayloadField14 : std_logic_vector(7 downto 0);
+			signal Uart1PayloadField15 : std_logic_vector(7 downto 0);
 			
 			signal Uart2FifoReset : std_logic;
 			signal Uart2FifoReset_i : std_logic;
@@ -1715,7 +1729,7 @@ begin
 		DitherClkDiv => DitherClkDiv,
 		
 		--FSM A/D's
-		ReadAdcSample => ReadAdcSample,
+		ReadAdcSample => ReadAdcSample_RS,
 		AdcSampleToReadA => AdcSampleToReadA,
 		AdcSampleToReadB => AdcSampleToReadB,
 		AdcSampleToReadC => AdcSampleToReadC,
@@ -1744,11 +1758,6 @@ begin
 		
 		--RS-422
 		Uart0FifoReset => Uart0FifoReset,
-		ReadUart0 => ReadUart0,
-		Uart0RxFifoFull => Uart0RxFifoFull,
-		Uart0RxFifoEmpty => Uart0RxFifoEmpty,
-		Uart0RxFifoData => Uart0RxFifoData,
-		Uart0RxFifoCount => Uart0RxFifoCount,
 		WriteUart0 => WriteUart0,
 		Uart0TxFifoFull => Uart0TxFifoFull,
 		Uart0TxFifoEmpty => Uart0TxFifoEmpty,
@@ -1761,44 +1770,31 @@ begin
 		Uart0RxFifoPeekPeekData => Uart0RxFifoPeekPeekData,
 		Uart0RxFifoPeekMultiPopAddr => Uart0RxFifoPeekMultiPopAddr,
 		Uart0RxFifoPeekMultiPopStrobe => Uart0RxFifoPeekMultiPopStrobe,
-		Uart0CrcStartAddr => Uart0CrcStartAddr,
-		Uart0CrcEndAddr => Uart0CrcEndAddr,
-		Uart0CrcCurrentAddr => Uart0RxFifoPeekPeekAddrCrcer,
-		Uart0DoCrc => Uart0DoCrc,
-		Uart0CrcDone => Uart0CrcDone,
-		Uart0Crc => Uart0Crc,
-		Uart0HeaderFound => Uart0HeaderFound,
-		Uart0FooterFound => Uart0FooterFound,
+		Uart0RxFifoPeekBusy => Uart0DecoderTransmitting,
+		Uart0PacketFound => Uart0PacketFound,
 		Uart0HeaderEndPos => Uart0HeaderEndPos,
-		Uart0FooterEndPos => Uart0FooterEndPos,
 		Uart0PayloadType => Uart0PayloadType,
 		Uart0PayloadLen => Uart0PayloadLen,
-		Uart0PacketCrc => Uart0PacketCrc,
-		Uart0CalcCrc => Uart0CalcCrc,
-		
-		--~ HeaderFound => Uart0HeaderFound,
-		--~ FooterFound => Uart0FooterFound,
-		--~ HeaderEndPos => Uart0HeaderEndPos,
-		--~ FooterEndPos => Uart0FooterEndPos,
-		--~ PayloadType => Uart0PayloadType,
-		--~ PayloadLen => Uart0PayloadLen,
-		--~ PacketCrc => Uart0PacketCrc,
-		--~ CalcCrc => Uart0CalcCrc,
-		--~ PacketFound => Uart0PacketFound,
-		
+
 		Uart1FifoReset => Uart1FifoReset,
-		ReadUart1 => ReadUart1,
-		Uart1RxFifoFull => Uart1RxFifoFull,
-		Uart1RxFifoEmpty => Uart1RxFifoEmpty,
-		Uart1RxFifoData => Uart1RxFifoData,
-		Uart1RxFifoCount => Uart1RxFifoCount,
 		WriteUart1 => WriteUart1,
 		Uart1TxFifoFull => Uart1TxFifoFull,
 		Uart1TxFifoEmpty => Uart1TxFifoEmpty,
 		Uart1TxFifoData => Uart1TxFifoData,
 		Uart1TxFifoCount => Uart1TxFifoCount,
 		Uart1ClkDivider => Uart1ClkDivider,
-		
+		Uart1RxFifoPeekReadAddr => Uart1RxFifoPeekReadAddr,
+		Uart1RxFifoPeekWriteAddr => Uart1RxFifoPeekWriteAddr,
+		Uart1RxFifoPeekPeekAddr => Uart1RxFifoPeekPeekAddrRegisterSpace,
+		Uart1RxFifoPeekPeekData => Uart1RxFifoPeekPeekData,
+		Uart1RxFifoPeekMultiPopAddr => Uart1RxFifoPeekMultiPopAddr,
+		Uart1RxFifoPeekMultiPopStrobe => Uart1RxFifoPeekMultiPopStrobe,
+		Uart1RxFifoPeekBusy => Uart1DecoderTransmitting,
+		Uart1PacketFound => Uart1PacketFound,
+		Uart1HeaderEndPos => Uart1HeaderEndPos,
+		Uart1PayloadType => Uart1PayloadType,
+		Uart1PayloadLen => Uart1PayloadLen,
+
 		Uart2FifoReset => Uart2FifoReset,
 		ReadUart2 => ReadUart2,
 		Uart2RxFifoFull => Uart2RxFifoFull,
@@ -1884,12 +1880,6 @@ begin
 		MisoB => MosiDacMaxB_i,
 		MisoC => MosiDacMaxC_i,
 		MisoD => MosiDacMaxD_i,
-		--~ --Enable these to remove dither:
-		--~ WriteDac => WriteDacs,
-		--~ DacWriteOutA => DacASetpoint(31 downto 8),
-		--~ DacWriteOutB => DacBSetpoint(31 downto 8),
-		--~ DacWriteOutC => DacCSetpoint(31 downto 8),
-		--~ DacWriteOutD => DacDSetpoint(31 downto 8),
 		WriteDac => DacTriggerMax,
 		DacWriteOutA => DacASetpointMax_i,
 		DacWriteOutB => DacBSetpointMax_i,
@@ -2051,14 +2041,14 @@ begin
 		AdcSampleToReadC => AdcSampleToReadC,
 		--~ AdcSampleToReadD => AdcSampleToReadD,
 		AdcSampleNumAccums => AdcSampleNumAccums,
-		--~ TP1 => TP5,
-		--~ TP2 => TP6,
-		--~ TP3 => TP7,
-		--~ TP4 => TP8--,		
-		TP1 => open,
-		TP2 => open,
-		TP3 => open,
-		TP4 => open--,		
+		TP1 => TP5,
+		TP2 => TP6,
+		TP3 => TP7,
+		TP4 => TP8--,		
+		--~ TP1 => open,
+		--~ TP2 => open,
+		--~ TP3 => open,
+		--~ TP4 => open--,		
 	);
 
 	AdcSampleToReadD <= (others => '0');
@@ -2073,10 +2063,10 @@ begin
 	SckAdcs <= SckAdcs_i;
 		
 	--To test between fpga & A/D:
-	--~ TP1 <= TrigAdcs_i;
-	--~ TP2 <= nDrdyAdcA_i;
-	--~ TP3 <= nCsAdcA_i;
-	--~ TP4 <= SckAdcs_i;
+	TP1 <= TrigAdcs_i;
+	TP2 <= nDrdyAdcA_i;
+	TP3 <= nCsAdcA_i;
+	TP4 <= SckAdcs_i;
 	--~ TP5 <= MisoAdcA_i;
 	--~ TP6 <= MisoAdcB_i;
 	--~ TP7 <= MisoAdcC_i;
@@ -2182,53 +2172,6 @@ begin
 	Oe1 <= '1';
 	Oe2 <= '1';
 	Oe3 <= '1';
-	--~ Oe0 <= '0';
-	--~ Oe1 <= '0';
-	--~ Oe2 <= '0';
-	--~ Oe3 <= '0';
-	
-	--This is just to excercise the thing so it stays in the design...
-	--~ Ux1SelJmp <= '1' when ( (Rxd1 = '1') and (Rxd2 = '0') ) else '0' when ( (Rxd1 = '0') and (Rxd2 = '1') ) else 'Z';
-
-	--First, the _really_ boring loopback (hardware)
-	--~ Txd0 <= Rxd0;
-	
-	--~ --Second, the somewhat less boring loopback (firmware)	
-
-	--~ RS422_Rx1 : UartRx
-	--~ generic map (
-		--~ CLOCK_FREQHZ => BoardMasterClockFreq,
-		--~ --BAUDRATE => 12500000--;
-		--~ --BAUDRATE => 8000000--,
-		--~ --BAUDRATE => BoardMasterClockFreq / 16--, --9.216MHz
-		--~ BAUDRATE => 115200--,
-		
-	--~ )
-	--~ port map (						
-		--~ clk => MasterClk,
-		--~ rst => MasterReset,
-		--~ Rxd => Rxd1,
-		--~ UartClk => Uart1Clkx16,
-		--~ RxComplete => Uart1RxComplete,
-		--~ RxData => Uart1Data
-	--~ );
-	
-	--~ Uart1TxClockDivider : ClockDividerPorts generic map(CLOCK_DIVIDER => 16, DIVOUT_RST_STATE => '0') port map(clk => Uart1Clkx16, rst => MasterReset, div => Uart1Clk);
-	
-	--~ RS422_Tx1 : UartTx
-	--~ port map
-	--~ (
-		--~ clk => Uart1Clk,
-		--~ reset => MasterReset,
-		--~ Go => Uart1RxComplete,
-		--~ TxD => Txd1,
-		--~ --TxD => open,
-		--~ Busy => open,
-		--~ --Busy => Ux1SelJmp,
-		--~ Data => Uart1Data
-	--~ );
-
-	--Thirdly, the very NOT boring fifos (software)
 	
 	Uart0BitClockDiv : VariableClockDivider2XPorts
 	generic map
@@ -2266,23 +2209,21 @@ begin
 		clk => MasterClk,
 		uclk => UartClk0,
 		rst => Uart0FifoReset_i,
-		--~ BaudDivider => Uart0ClkDivider,
 		Rxd => Rxd0_i,
-		--~ Dbg1 => UartRx0Dbg,
-		--~ Dbg1 => TP1,
-		--~ Dbg2 => TP2,
-		--~ Dbg3 => TP3,
-		--~ RxComplete => TP4,
 		Dbg1 => open,
 		Dbg2 => open,
 		Dbg3 => open,
 		RxComplete => open,
-		ReadFifo => ReadUart0,
-		--~ HeaderFooterPayloadLenMatches => Uart0HeaderFooterPayloadLenMatches,
-		FifoFull => Uart0RxFifoFull,
-		FifoEmpty => Uart0RxFifoEmpty,
-		FifoReadData => Uart0RxFifoData,
-		FifoCount => Uart0RxFifoCount,
+		--~ ReadFifo => ReadUart0,
+		--~ FifoFull => Uart0RxFifoFull,
+		--~ FifoEmpty => Uart0RxFifoEmpty,
+		--~ FifoReadData => Uart0RxFifoData,
+		--~ FifoCount => Uart0RxFifoCount,
+		ReadFifo => open,
+		FifoFull => open,
+		FifoEmpty => open,
+		FifoReadData => open,
+		FifoCount => open,
 		FifoReadAck => open,
 		HeaderFound => Uart0HeaderFound,
 		FooterFound => Uart0FooterFound,
@@ -2317,28 +2258,6 @@ begin
 		FifoMultiPopStrobe => Uart0RxFifoPeekMultiPopStrobe--,
 	);
 	
-	RS422_Rx0_Crcer : CrcFifo
-	generic map
-	(
-		DEPTH_BITS => PeekRamDepth--,
-	)
-	port map
-	(
-		clk => MasterClk,
-		rst => Uart0FifoReset_i,
-		FifoStartAddr => Uart0CrcStartAddr,
-		FifoEndAddr => Uart0CrcEndAddr,
-		FifoPeekData => Uart0RxFifoPeekPeekData,
-		FifoPeekAddr => Uart0CrcCurrentAddr,
-		StartCrc => Uart0DoCrc,
-		Crc => Uart0Crc,
-		CrcComplete => Uart0CrcDone--,
-	);
-	-- !!May want to add Uart0CrcCurrentAddr functionality for debug...
-	
-	--This gonna get funky: if we're doing a crc, the crc core has acess to the fifo, otherwise the processor gets acess to the fifo...
-	--~ Uart0RxFifoPeekPeekAddr_i <= Uart0CrcCurrentAddr when (Uart0CrcDone = '0') else Uart0RxFifoPeekAddrPacketDecoder when (Uart0PacketDecoding = '1') else Uart0RxFifoPeekPeekAddrRegisterSpace;
-	--~ Uart0RxFifoPeekPeekAddr_i <= Uart0CrcCurrentAddr when (Uart0CrcDone = '0') else Uart0RxFifoPeekAddrPacketDecoder when (Uart0PacketDecoding = '1') else Uart0RxFifoPeekPeekAddrRegisterSpace;Uart0RxFifoPeekPeekAddr_i <= Uart0RxFifoPeekAddrPacketDecoder;
 	Uart0RxFifoPeekPeekAddr_i <= Uart0RxFifoPeekAddrPacketDecoder when (Uart0PacketDecoding = '1') else Uart0RxFifoPeekPeekAddrRegisterSpace;
 	
 	PacketDecoder0 : PacketDecoder
@@ -2388,6 +2307,7 @@ begin
 		AdcSampleB => AdcSampleToReadB,
 		AdcSampleC => AdcSampleToReadC,
 		AdcNumAccums => AdcSampleNumAccums,
+		AdcSamplesRead => AdcSamplesRead0,
 		Dbg1 => open,
 		Dbg2 => open,
 		Dbg3 => open--,
@@ -2494,39 +2414,116 @@ begin
 	
 	IBufRxd1 : IBufP3Ports port map(clk => UartClk, I => Rx1, O => Rxd1_i); --if you want to change the pin for this chip select, it's here
 	
-	RS422_Rx1 : UartRxFifoExtClk
-	generic map
-	(
-		--~ UART_CLOCK_FREQHZ => BoardMasterClockFreq,
-		FIFO_BITS => PeekRamDepth--,
-		--~ BAUD_DIVIDER_BITS => 8--,
-		--~ BAUDRATE => 12500000--,
-		--~ BAUDRATE => 8000000--,
-		--~ BAUDRATE => BoardMasterClockFreq / 16--, --9.216MHz
-		--~ BAUDRATE => BoardMasterClockFreq / 8192--,
-		--~ BAUDRATE => 921600--,
-		--~ BAUDRATE => 460800--, --calcs show 460k is the fastest standard baudrate with a clean divisor...
-	)
+	RS422_Rx1 : UartRxFifoExtClkPeek
 	port map
 	(
 		clk => MasterClk,
-		uclk => UartClk1,
+		uclk => UartClk0,
 		rst => Uart1FifoReset_i,
-		--~ BaudDivider => Uart1ClkDivider,
 		Rxd => Rxd1_i,
 		Dbg1 => open,
+		Dbg2 => open,
+		Dbg3 => open,
 		RxComplete => open,
-		RxByte => open,
-		--~ RxComplete => WriteUart1_i,
-		--~ RxByte => Uart1TxFifoData_i,
-		ReadFifo => ReadUart1,
-		FifoFull => Uart1RxFifoFull,
-		FifoEmpty => Uart1RxFifoEmpty,
-		FifoReadData => Uart1RxFifoData,
-		FifoCount => Uart1RxFifoCount,
-		FifoReadAck => open--,		
+		--~ ReadFifo => ReadUart1,
+		--~ FifoFull => Uart1RxFifoFull,
+		--~ FifoEmpty => Uart1RxFifoEmpty,
+		--~ FifoReadData => Uart1RxFifoData,
+		--~ FifoCount => Uart1RxFifoCount,
+		ReadFifo => open,
+		FifoFull => open,
+		FifoEmpty => open,
+		FifoReadData => open,
+		FifoCount => open,
+		FifoReadAck => open,
+		HeaderFound => Uart1HeaderFound,
+		FooterFound => Uart1FooterFound,
+		HeaderEndPos => Uart1HeaderEndPos,
+		FooterEndPos => Uart1FooterEndPos,
+		PayloadType => Uart1PayloadType,
+		PayloadLen => Uart1PayloadLen,
+		PayloadField0 => Uart1PayloadField0,
+		PayloadField1 => Uart1PayloadField1,
+		PayloadField2 => Uart1PayloadField2,
+		PayloadField3 => Uart1PayloadField3,
+		PayloadField4 => Uart1PayloadField4,
+		PayloadField5 => Uart1PayloadField5,
+		PayloadField6 => Uart1PayloadField6,
+		PayloadField7 => Uart1PayloadField7,
+		PayloadField8 => Uart1PayloadField8,
+		PayloadField9 => Uart1PayloadField9,
+		PayloadField10 => Uart1PayloadField10,
+		PayloadField11 => Uart1PayloadField11,
+		PayloadField12 => Uart1PayloadField12,
+		PayloadField13 => Uart1PayloadField13,
+		PayloadField14 => Uart1PayloadField14,
+		PayloadField15 => Uart1PayloadField15,
+		PacketCrc => Uart1PacketCrc,
+		CalcCrc => Uart1CalcCrc,
+		PacketFound => Uart1PacketFound,
+		FifoReadAddr => Uart1RxFifoPeekReadAddr,
+		FifoWriteAddr => Uart1RxFifoPeekWriteAddr,
+		FifoPeekAddr => Uart1RxFifoPeekPeekAddr_i,
+		FifoPeekData => Uart1RxFifoPeekPeekData,
+		FifoMultiPopAddr => Uart1RxFifoPeekMultiPopAddr,
+		FifoMultiPopStrobe => Uart1RxFifoPeekMultiPopStrobe--,
 	);
-		
+	
+	Uart1RxFifoPeekPeekAddr_i <= Uart1RxFifoPeekAddrPacketDecoder when (Uart1PacketDecoding = '1') else Uart1RxFifoPeekPeekAddrRegisterSpace;
+	
+	PacketDecoder1 : PacketDecoder
+	port map (
+		clk => MasterClk,
+		rst => Uart1FifoReset_i,
+		PeekRamAddress => Uart1RxFifoPeekAddrPacketDecoder,
+		PeekRamByteOut => Uart1RxFifoPeekPeekData,
+		TxdByte => Uart1DecoderTxdByte,
+		WriteTxd => Uart1DecoderWriteTxd, 
+		Transmitting => Uart1DecoderTransmitting,
+		Decoding => Uart1PacketDecoding,
+		PacketFound => Uart1PacketFound,
+		HeaderEndPos => Uart1HeaderEndPos,
+		PayloadType => Uart1PayloadType,
+		PayloadLen => Uart1PayloadLen,
+		PayloadField0 => Uart1PayloadField0,
+		PayloadField1 => Uart1PayloadField1,
+		PayloadField2 => Uart1PayloadField2,
+		PayloadField3 => Uart1PayloadField3,
+		PayloadField4 => Uart1PayloadField4,
+		PayloadField5 => Uart1PayloadField5,
+		PayloadField6 => Uart1PayloadField6,
+		PayloadField7 => Uart1PayloadField7,
+		PayloadField8 => Uart1PayloadField8,
+		PayloadField9 => Uart1PayloadField9,
+		PayloadField10 => Uart1PayloadField10,
+		PayloadField11 => Uart1PayloadField11,
+		PayloadField12 => Uart1PayloadField12,
+		PayloadField13 => Uart1PayloadField13,
+		PayloadField14 => Uart1PayloadField14,
+		PayloadField15 => Uart1PayloadField15,
+		DacSetpointA => DacSetpointA_1,
+		DacSetpointB => DacSetpointB_1,
+		DacSetpointC => DacSetpointC_1,
+		DacSetpointD => DacSetpointD_1,
+		--~ DacAReadback => DacAReadback,
+		--~ DacBReadback => DacBReadback,
+		--~ DacCReadback => DacCReadback,
+		--~ DacDReadback => DacDReadback,
+		DacAReadback => DacASetpoint,
+		DacBReadback => DacBSetpoint,
+		DacCReadback => DacCSetpoint,
+		DacDReadback => DacDSetpoint,
+		SetDacs => PacketDecoder1SetDacs,
+		AdcSampleA => AdcSampleToReadA,
+		AdcSampleB => AdcSampleToReadB,
+		AdcSampleC => AdcSampleToReadC,
+		AdcNumAccums => AdcSampleNumAccums,
+		AdcSamplesRead => AdcSamplesRead1,
+		Dbg1 => open,
+		Dbg2 => open,
+		Dbg3 => open--,
+	);
+	
 	RS422_Tx1 : UartTxFifoExtClk
 	generic map
 	(
@@ -2564,14 +2561,14 @@ begin
 	Uart1TxFifoData_i <= Uart1TxFifoData;
 	WriteUart1_i <= WriteUart1;
 	
-	TP1 <= Txd1_i;
-	TP2 <= '0';
-	TP3 <= Uart1TxFifoEmpty;
-	TP4 <= '0';
-	TP5 <= WriteUart1_i;
-	TP6 <= '0';
-	TP7 <= Uart1FifoReset_i;
-	TP8 <= '0';
+	--~ TP1 <= Txd1_i;
+	--~ TP2 <= '0';
+	--~ TP3 <= Uart1TxFifoEmpty;
+	--~ TP4 <= '0';
+	--~ TP5 <= WriteUart1_i;
+	--~ TP6 <= '0';
+	--~ TP7 <= Uart1FifoReset_i;
+	--~ TP8 <= '0';
 	
 	
 	--Mux master reset (boot) and user reset (datamapper)
@@ -2982,8 +2979,11 @@ begin
 		else
 		
 			if ( (MasterClk'event) and (MasterClk = '1') ) then
+			
+				ReadAdcSample <= AdcSamplesRead0 or AdcSamplesRead1 or ReadAdcSample_RS;
 				
 				LastPacketDecoder0SetDacs <= PacketDecoder0SetDacs;
+				LastPacketDecoder1SetDacs <= PacketDecoder1SetDacs;
 				LastRegisterSpaceSetDacs <= RegisterSpaceSetDacs;
 				
 				if ( (LastPacketDecoder0SetDacs = '0') and (PacketDecoder0SetDacs = '1') ) then
@@ -2996,22 +2996,35 @@ begin
 					WriteDacs <= '1';
 					
 				else
-				
-					if ( (LastRegisterSpaceSetDacs = '0') and (RegisterSpaceSetDacs = '1') ) then
 					
-						DacASetpoint <= DacSetpointA_RS;
-						DacBSetpoint <= DacSetpointB_RS;
-						DacCSetpoint <= DacSetpointC_RS;
-						DacDSetpoint <= DacSetpointD_RS;
+					if ( (LastPacketDecoder1SetDacs = '0') and (PacketDecoder1SetDacs = '1') ) then
+					
+						DacASetpoint <= DacSetpointA_1;
+						DacBSetpoint <= DacSetpointB_1;
+						DacCSetpoint <= DacSetpointC_1;
+						DacDSetpoint <= DacSetpointD_1;
 						
 						WriteDacs <= '1';
 						
 					else
 					
-						WriteDacs <= '0';
+						if ( (LastRegisterSpaceSetDacs = '0') and (RegisterSpaceSetDacs = '1') ) then
+						
+							DacASetpoint <= DacSetpointA_RS;
+							DacBSetpoint <= DacSetpointB_RS;
+							DacCSetpoint <= DacSetpointC_RS;
+							DacDSetpoint <= DacSetpointD_RS;
+							
+							WriteDacs <= '1';
+							
+						else
+						
+							WriteDacs <= '0';
+					
+						end if;
 				
 					end if;
-				
+					
 				end if;
 				
 			end if;

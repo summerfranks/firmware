@@ -111,6 +111,11 @@ void CGraphFSMMonitorAdc::Init()
 			formatf("\nMonitorAdc: Error initializing Adc: %u [0x%.2X].\n", AdcInit, AdcInit);
 		}
 	}
+	
+	//DEBUG
+	AdcFound = true;
+	//DEBUG
+	
 	if (AdcFound)
 	{
 		Adc.ClearScanChannels();
