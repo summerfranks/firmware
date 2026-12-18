@@ -30,7 +30,7 @@ RUN_MODE = RELEASE
 
 #~ OPT = 0
 #~ RUN_MODE = DEBUG
-#~ CFLAGS += -g
+CFLAGS += -g
 
 FLASH_TOOL = OPENOCD
 

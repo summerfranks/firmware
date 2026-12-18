@@ -180,7 +180,7 @@ struct CGraphFSMHardwareInterface
 	//~ CGraphBaudDividers BaudDividers; //112; rw
 	uint32_t BaudDividers; //112; rw
 	
-	uint32_t UartFifo0; //1116; rw; send or read bytes from uart(s)
+	uint32_t UartFifo0; //116; rw; send or read bytes from uart(s)
 	uint32_t UartStatusRegister0; //120; ro; what state are the uart(s) in?
 	uint32_t Uart0RxFifoPeekReadAddr; //124
 	uint32_t Uart0RxFifoPeekWriteAddr; //128

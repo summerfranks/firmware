@@ -160,36 +160,60 @@ int main(int argc, char *argv[])
 
     //~ if (argc > 2)
 
-	FPGAUartPinout1.putcqq('\n');
-	FPGAUartPinout1.putcqq('\n');
-	FPGAUartPinout1.putcqq('\n');
-	FPGAUartPinout1.putcqq('\n');
-	FPGAUartPinout1.putcqq('\n');
-	FPGAUartPinout1.putcqq('\n');
-	FPGAUartPinout1.putcqq('\n');
-	FPGAUartPinout1.putcqq('\n');
-	FPGAUartPinout1.putcqq('\n');
-	FPGAUartPinout1.putcqq('H');
-	FPGAUartPinout1.putcqq('e');
-	FPGAUartPinout1.putcqq('l');
-	FPGAUartPinout1.putcqq('l');
-	FPGAUartPinout1.putcqq('o');
-	FPGAUartPinout1.putcqq(' ');
-	FPGAUartPinout1.putcqq('E');
-    FPGAUartPinout1.putcqq('S');
-    FPGAUartPinout1.putcqq('C');
-    FPGAUartPinout1.putcqq('-');
-    FPGAUartPinout1.putcqq('F');
-    FPGAUartPinout1.putcqq('S');
-	FPGAUartPinout1.putcqq('M');
-	FPGAUartPinout1.putcqq('\n');
+	FPGAUartPinout2.putcqq('\n');
+	FPGAUartPinout2.putcqq('\n');
+	FPGAUartPinout2.putcqq('\n');
+	FPGAUartPinout2.putcqq('\n');
+	FPGAUartPinout2.putcqq('\n');
+	FPGAUartPinout2.putcqq('\n');
+	FPGAUartPinout2.putcqq('\n');
+	FPGAUartPinout2.putcqq('\n');
+	FPGAUartPinout2.putcqq('\n');
+	FPGAUartPinout2.putcqq('H');
+	FPGAUartPinout2.putcqq('e');
+	FPGAUartPinout2.putcqq('l');
+	FPGAUartPinout2.putcqq('l');
+	FPGAUartPinout2.putcqq('o');
+	FPGAUartPinout2.putcqq(' ');
+	FPGAUartPinout2.putcqq('E');
+    FPGAUartPinout2.putcqq('S');
+    FPGAUartPinout2.putcqq('C');
+    FPGAUartPinout2.putcqq('-');
+    FPGAUartPinout2.putcqq('F');
+    FPGAUartPinout2.putcqq('S');
+	FPGAUartPinout2.putcqq('M');
+	FPGAUartPinout2.putcqq('\n');
+
+	FPGAUartPinout3.putcqq('\n');
+	FPGAUartPinout3.putcqq('\n');
+	FPGAUartPinout3.putcqq('\n');
+	FPGAUartPinout3.putcqq('\n');
+	FPGAUartPinout3.putcqq('\n');
+	FPGAUartPinout3.putcqq('\n');
+	FPGAUartPinout3.putcqq('\n');
+	FPGAUartPinout3.putcqq('\n');
+	FPGAUartPinout3.putcqq('\n');
+	FPGAUartPinout3.putcqq('H');
+	FPGAUartPinout3.putcqq('e');
+	FPGAUartPinout3.putcqq('l');
+	FPGAUartPinout3.putcqq('l');
+	FPGAUartPinout3.putcqq('o');
+	FPGAUartPinout3.putcqq(' ');
+	FPGAUartPinout3.putcqq('E');
+    FPGAUartPinout3.putcqq('S');
+    FPGAUartPinout3.putcqq('C');
+    FPGAUartPinout3.putcqq('-');
+    FPGAUartPinout3.putcqq('F');
+    FPGAUartPinout3.putcqq('S');
+	FPGAUartPinout3.putcqq('M');
+	FPGAUartPinout3.putcqq('\n');
 
 	formatf("\n\nESC-FSM: v%s.b%s; Offset of ControlRegister: 0x%.2lX, expected: 0x%.2lX.", GITVERSION, BUILDNUM, (unsigned long)offsetof(CGraphFSMHardwareInterface, ControlRegister), 32UL);
 	
 	ShowBuildParameters();
 
-	//Debug: show offsets of register space in processor, so we can ensure they match the FPGA
-	//~ formatf("\nOffset of UartFifoUsb: 0x%.2lX, expected: 0x%.2lX.", (unsigned long)offsetof(CGraphFSMHardwareInterface, UartFifoLab), 164UL);
+	//~ //Debug: show offsets of last item(s) in register space / CGraphFSMHardwareInterface in processor, so we can ensure they match the FPGA. If this doesn't match, we're guaranteed a crash at some point in operation...
+	formatf("\nOffset of DacConfig in CGraphFSMHardwareInterface: 0x%.2lX, expected: 0x%.2lX.", (unsigned long)offsetof(CGraphFSMHardwareInterface, DacConfig), 240UL);
 	//~ formatf("\nOffset of UartFifoUsbReadData: 0x%.2lX, expected: 0x%.2lX.", (unsigned long)offsetof(CGraphFSMHardwareInterface, UartFifoLabReadData), 172UL);
 
 	//~ FpgaUartParser0.Init();

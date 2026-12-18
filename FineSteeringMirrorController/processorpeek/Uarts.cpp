@@ -34,7 +34,7 @@ const char* TerminalUartPrompt()
 }
 
 uart_pinout_fpga FPGAUartPinout0(&(FSM->UartStatusRegister0), &(FSM->UartFifo0), &(FSM->UartFifo0), &(FSM->UartFifo0), '~'); //this one is actually write-only, reads to this address don't do anything...
-uart_pinout_fpga FPGAUartPinout1(&(FSM->UartStatusRegister1), &(FSM->UartFifo1), &(FSM->UartFifo0), &(FSM->UartFifo1), '!'); //this one is actually write-only, reads to this address don't do anything...
+uart_pinout_fpga FPGAUartPinout1(&(FSM->UartStatusRegister1), &(FSM->UartFifo1), &(FSM->UartFifo1), &(FSM->UartFifo1), '!'); //this one is actually write-only, reads to this address don't do anything...
 uart_pinout_fpga FPGAUartPinout2(&(FSM->UartStatusRegister2), &(FSM->UartFifo2), &(FSM->UartFifo2ReadData), &(FSM->UartFifo2), '@');
 uart_pinout_fpga FPGAUartPinout3(&(FSM->UartStatusRegister3), &(FSM->UartFifo3), &(FSM->UartFifo3ReadData), &(FSM->UartFifo3), '#');
 
@@ -84,8 +84,8 @@ BinaryUartFpgaParser FpgaUartParser0(FifoFlattener0, FPGAUartProtocol, FPGAUartP
 CircularFifoFlattenedFpga FifoFlattener1(&(FSM->Uart1RxFifoPeekPeekAddr), (uint8_t*)&(FSM->Uart1RxFifoPeekPeekData), &(FSM->Uart1RxFifoPeekReadAddr), &(FSM->Uart1RxFifoPeekWriteAddr), 4096, &(FSM->Uart1RxFifoPeekMultiPopAddr));
 BinaryUartFpgaParser FpgaUartParser1(FifoFlattener1, FPGAUartProtocol, FPGAUartPinout1, &(FSM->Uart1RxFifoPeekBusy), &(FSM->Uart1PacketFound), &(FSM->Uart1HeaderEndPos), &(FSM->Uart1PayloadType), &(FSM->Uart1PayloadLen), BinaryCmds, NumBinaryCmds, BinaryPacketCallbacks, false);
 
-TerminalUart<16, 4096> DbgUart422_0(FPGAUartPinout0, AsciiCmds, NumAsciiCmds, &TerminalUartPrompt, NoRTS, NoPrefix, false);
-TerminalUart<16, 4096> DbgUart422_1(FPGAUartPinout0, AsciiCmds, NumAsciiCmds, &TerminalUartPrompt, NoRTS, NoPrefix, false);
+TerminalUart<16, 4096> DbgUart422_0(FPGAUartPinout2, AsciiCmds, NumAsciiCmds, &TerminalUartPrompt, NoRTS, NoPrefix, false);
+TerminalUart<16, 4096> DbgUart422_1(FPGAUartPinout3, AsciiCmds, NumAsciiCmds, &TerminalUartPrompt, NoRTS, NoPrefix, false);
 
 IUartParser* const UartParsers[] =
 {
