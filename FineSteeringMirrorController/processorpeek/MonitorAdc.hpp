@@ -36,16 +36,17 @@ struct PinoutMonitorAdc
     virtual ~PinoutMonitorAdc() { }
     static uint8_t GetAdcReadChannel()
     {
-        uint8_t val = *(((uint8_t*)FSM)+MonitorAdcFpgaAdcChannelAddr);
+        //~ uint8_t val = *(((uint8_t*)FSM)+MonitorAdcFpgaAdcChannelAddr);
+		uint8_t val = (uint8_t)(FSM->MonitorAdcReadChannel);
         return(val);
     }
     static void SetAdcReadChannel(const uint8_t val)
     {
-        *(((uint8_t*)FSM)+MonitorAdcFpgaAdcChannelAddr) = (uint8_t)val;
+        FSM->MonitorAdcReadChannel = val;
     }
     //~ old way to hopefully implement later: static void GetAdcSample(Ltc244xAccumulator& val) { val = *((Ltc244xAccumulator*)(((uint8_t*)FSM)+MonitorAdcFpgaAdcSampleAddr)); }
 
-    static const size_t spi_timeout = 100;
+    static const size_t spi_timeout = 1000;
 
     static bool busy()
     {
@@ -56,10 +57,7 @@ struct PinoutMonitorAdc
         size_t i = 0;
         for(i = 0; i < spi_timeout; i++)
         {
-            if (!busy())
-            {
-                break;
-            }
+            if (!busy()) { break; }
             delayus(1);
         }
         if (i >= spi_timeout - 2)
@@ -196,7 +194,8 @@ private:
     bool Monitor;
 
     //~ static const uint8_t GpioDirections = 0xEF; //0111:1111 - bit 7 is output
-    static const uint8_t GpioDirections = 0x00; //All outputs (unused should be outputs according to datasheet)
+    //~ static const uint8_t GpioDirections = 0x00; //All outputs (unused should be outputs according to datasheet)
+	static const uint8_t GpioDirections = 0x88; //All inputs, since we have multiple ones tied to start pin
     static const uint8_t StartPinMask = 0x80; //Gpio7
 
     //Adc0
@@ -314,6 +313,8 @@ public:
         Monitor = monitor;
     }
 
+	bool WasAdcFound() const { return(AdcFound); }
+	
     void Init();
     void Process();
 

@@ -1167,7 +1167,7 @@ architecture architecture_Main of Main is
 							AdcSampleB : in std_logic_vector(47 downto 0);
 							AdcSampleC : in std_logic_vector(47 downto 0);
 							AdcNumAccums : in std_logic_vector(15 downto 0);
-							AdcSamplesRead : out std_logic;
+							ReadAdcSample : out std_logic;
 
 							Dbg1 : out std_logic;
 							Dbg2 : out std_logic;
@@ -1323,8 +1323,8 @@ architecture architecture_Main of Main is
 			signal nCsAdcC_i : std_logic;	
 			signal nCsAdcD_i : std_logic;	
 			signal ReadAdcSample : std_logic;
-			signal AdcSamplesRead0 : std_logic;
-			signal AdcSamplesRead1 : std_logic;
+			signal ReadAdcSample0 : std_logic;
+			signal ReadAdcSample1 : std_logic;
 			signal ReadAdcSample_RS : std_logic;
 			signal AdcSampleToReadA : std_logic_vector(47 downto 0);	
 			signal AdcSampleToReadB : std_logic_vector(47 downto 0);	
@@ -2041,14 +2041,14 @@ begin
 		AdcSampleToReadC => AdcSampleToReadC,
 		--~ AdcSampleToReadD => AdcSampleToReadD,
 		AdcSampleNumAccums => AdcSampleNumAccums,
-		TP1 => TP5,
-		TP2 => TP6,
-		TP3 => TP7,
-		TP4 => TP8--,		
-		--~ TP1 => open,
-		--~ TP2 => open,
-		--~ TP3 => open,
-		--~ TP4 => open--,		
+		--~ TP1 => TP5,
+		--~ TP2 => TP6,
+		--~ TP3 => TP7,
+		--~ TP4 => TP8--,		
+		TP1 => open,
+		TP2 => open,
+		TP3 => open,
+		TP4 => open--,		
 	);
 
 	AdcSampleToReadD <= (others => '0');
@@ -2063,10 +2063,10 @@ begin
 	SckAdcs <= SckAdcs_i;
 		
 	--To test between fpga & A/D:
-	TP1 <= TrigAdcs_i;
-	TP2 <= nDrdyAdcA_i;
-	TP3 <= nCsAdcA_i;
-	TP4 <= SckAdcs_i;
+	--~ TP1 <= TrigAdcs_i;
+	--~ TP2 <= nDrdyAdcA_i;
+	--~ TP3 <= nCsAdcA_i;
+	--~ TP4 <= SckAdcs_i;
 	--~ TP5 <= MisoAdcA_i;
 	--~ TP6 <= MisoAdcB_i;
 	--~ TP7 <= MisoAdcC_i;
@@ -2120,8 +2120,8 @@ begin
 	generic map 
 	(
 		--~ CLOCK_DIVIDER => 16,
-		CLOCK_DIVIDER => 256,
-		--~ CLOCK_DIVIDER => 4096,
+		--~ CLOCK_DIVIDER => 256,
+		CLOCK_DIVIDER => 4096,
 		BIT_WIDTH => 8,
 		CPOL => '0',
 		CPHA => '0'--,
@@ -2151,19 +2151,19 @@ begin
 	SckMonAdcs <= SckMonitorAdc_i;
 	MosiMonAdcs <= MosiMonitorAdc_i;	
 	
-	--~ TrigMonAdcs <= '1'; --high for autoscan (we might use this as clk input later if we want power of 2 data rates...)
-	TrigMonAdcs <= '0'; --high for autoscan (we might use this as clk input later if we want power of 2 data rates...)
+	TrigMonAdcs <= '1'; --high for autoscan (we might use this as clk input later if we want power of 2 data rates...)
+	--~ TrigMonAdcs <= '0'; --high for autoscan (we might use this as clk input later if we want power of 2 data rates...)
 	
 	MonitorAdcReset_i <= MasterReset or MonitorAdcReset;
 	
-	--~ TP1 <= nCsMonitorAdc_i;
-	--~ TP2 <= SckMonitorAdc_i;
-	--~ TP3 <= MosiMonitorAdc_i;
-	--~ TP4 <= MisoMonitorAdc0_i;
-	--~ TP5 <= MisoMonitorAdc1_i;
-	--~ TP6 <= MonitorAdcSpiXferDone;
-	--~ TP7 <= MonitorAdcSpiDataIn(0);
-	--~ TP8 <= MonitorAdcSpiDataOut0(0);
+	TP1 <= nCsMonitorAdc_i;
+	TP2 <= SckMonitorAdc_i;
+	TP3 <= MosiMonitorAdc_i;
+	TP4 <= MisoMonitorAdc0_i;
+	TP5 <= MisoMonitorAdc1_i;
+	TP6 <= MonitorAdcSpiXferDone;
+	TP7 <= MonitorAdcSpiDataIn(0);
+	TP8 <= MonitorAdcSpiDataOut0(0);
 	
 	
 	----------------------------- RS-422 ----------------------------------
@@ -2219,7 +2219,7 @@ begin
 		--~ FifoEmpty => Uart0RxFifoEmpty,
 		--~ FifoReadData => Uart0RxFifoData,
 		--~ FifoCount => Uart0RxFifoCount,
-		ReadFifo => open,
+		ReadFifo => '0',
 		FifoFull => open,
 		FifoEmpty => open,
 		FifoReadData => open,
@@ -2307,7 +2307,7 @@ begin
 		AdcSampleB => AdcSampleToReadB,
 		AdcSampleC => AdcSampleToReadC,
 		AdcNumAccums => AdcSampleNumAccums,
-		AdcSamplesRead => AdcSamplesRead0,
+		ReadAdcSample => ReadAdcSample0,
 		Dbg1 => open,
 		Dbg2 => open,
 		Dbg3 => open--,
@@ -2430,7 +2430,7 @@ begin
 		--~ FifoEmpty => Uart1RxFifoEmpty,
 		--~ FifoReadData => Uart1RxFifoData,
 		--~ FifoCount => Uart1RxFifoCount,
-		ReadFifo => open,
+		ReadFifo => '0',
 		FifoFull => open,
 		FifoEmpty => open,
 		FifoReadData => open,
@@ -2518,7 +2518,7 @@ begin
 		AdcSampleB => AdcSampleToReadB,
 		AdcSampleC => AdcSampleToReadC,
 		AdcNumAccums => AdcSampleNumAccums,
-		AdcSamplesRead => AdcSamplesRead1,
+		ReadAdcSample => ReadAdcSample1,
 		Dbg1 => open,
 		Dbg2 => open,
 		Dbg3 => open--,
@@ -2556,11 +2556,11 @@ begin
 		Txd => Txd1_i--,
 		--~ Txd => open--,
 	);
+	
+	WriteUart1_i <= WriteUart1 when (Uart1DecoderTransmitting = '0') else Uart1DecoderWriteTxd;
+	Uart1TxFifoData_i <= Uart1TxFifoData when (Uart1DecoderTransmitting = '0') else Uart1DecoderTxdByte;
 	Tx1 <= Txd1_i;
-	
-	Uart1TxFifoData_i <= Uart1TxFifoData;
-	WriteUart1_i <= WriteUart1;
-	
+		
 	--~ TP1 <= Txd1_i;
 	--~ TP2 <= '0';
 	--~ TP3 <= Uart1TxFifoEmpty;
@@ -2980,7 +2980,7 @@ begin
 		
 			if ( (MasterClk'event) and (MasterClk = '1') ) then
 			
-				ReadAdcSample <= AdcSamplesRead0 or AdcSamplesRead1 or ReadAdcSample_RS;
+				ReadAdcSample <= ReadAdcSample0 or ReadAdcSample1 or ReadAdcSample_RS;
 				
 				LastPacketDecoder0SetDacs <= PacketDecoder0SetDacs;
 				LastPacketDecoder1SetDacs <= PacketDecoder1SetDacs;

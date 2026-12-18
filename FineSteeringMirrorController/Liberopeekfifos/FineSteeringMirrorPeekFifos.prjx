@@ -92,18 +92,18 @@ SIZE="1186"
 ENDFILE
 VALUE "${CGRAPH_FIRMWARE}/FineSteeringMirrorController/fpgapeekfifos/Main.vhd,hdl"
 STATE="utd"
-TIME="1796936675"
-SIZE="103471"
+TIME="1797611930"
+SIZE="105383"
 ENDFILE
 VALUE "${CGRAPH_FIRMWARE}/FineSteeringMirrorController/fpgapeekfifos/PacketDecoder.vhd,hdl"
 STATE="utd"
-TIME="1796080828"
-SIZE="14452"
+TIME="1797544732"
+SIZE="15105"
 ENDFILE
 VALUE "${CGRAPH_FIRMWARE}/FineSteeringMirrorController/fpgapeekfifos/RegisterSpace.vhd,hdl"
 STATE="utd"
-TIME="1796080828"
-SIZE="45497"
+TIME="1797544382"
+SIZE="44354"
 ENDFILE
 VALUE "${CGRAPH_FIRMWARE}/include/fpga/ads1258.vhd,hdl"
 STATE="utd"
@@ -717,14 +717,14 @@ ENDFILE
 VALUE "<project>/../fpgapeekfifos/Main.vhd,hdl"
 LINKFILEROOT "<project>/../fpgapeekfifos"
 STATE="utd"
-TIME="1796936675"
-SIZE="103471"
+TIME="1797611930"
+SIZE="105383"
 ENDFILE
 VALUE "<project>/../fpgapeekfifos/RegisterSpace.vhd,hdl"
 LINKFILEROOT "<project>/../fpgapeekfifos"
 STATE="utd"
-TIME="1796080828"
-SIZE="45497"
+TIME="1797544382"
+SIZE="44354"
 ENDFILE
 VALUE "<project>/component/Actel/DirectCore/CoreAPB3/4.1.100/CoreAPB3.cxf,actgen_cxf"
 STATE="utd"
@@ -1277,8 +1277,8 @@ PARENT="<project>/component/Actel/SmartFusion2MSS/MSS/1.1.500/MSS.cxf"
 ENDFILE
 VALUE "<project>/simulation/subsystem.bfm,sim"
 STATE="utd"
-TIME="1796782699"
-SIZE="625"
+TIME="1796840526"
+SIZE="780"
 PARENT="<project>/component/work/FineSteeringMirror/FineSteeringMirror.cxf"
 PARENT="<project>/component/work/FineSteeringMirror_sb/FineSteeringMirror_sb.cxf"
 ENDFILE
@@ -1301,23 +1301,18 @@ SIZE="252"
 ENDFILE
 VALUE "<project>/synthesis/FineSteeringMirror.so,so"
 STATE="utd"
-TIME="1796318178"
+TIME="1797544787"
 SIZE="287"
-ENDFILE
-VALUE "<project>/synthesis/FineSteeringMirror.vm,syn_vm"
-STATE="utd"
-TIME="1796940489"
-SIZE="2315161"
 ENDFILE
 VALUE "<project>/synthesis/FineSteeringMirror_syn.prj,prj"
 STATE="utd"
-TIME="1796318178"
-SIZE="8712"
+TIME="1797611948"
+SIZE="7874"
 ENDFILE
 VALUE "<project>/synthesis/FineSteeringMirror_vm.sdc,syn_sdc"
 STATE="utd"
-TIME="1796318178"
-SIZE="6326"
+TIME="1797544787"
+SIZE="6951"
 ENDFILE
 ENDLIST
 LIST UsedFile
@@ -1345,7 +1340,8 @@ VALUE "<project>/constraint/user_pnr.sdc,sdc"
 ENDLIST
 LIST ProjectState5.1
 LIST Impl1
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateSuccess
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateFailure
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.edn,syn_edn)=StateFailure
 LIST FlowOptions
 UsePhySynth=FALSE
 UseSynth=TRUE
@@ -1355,7 +1351,8 @@ Used_File_List
 ENDUsed_File_List
 ENDLIST
 LIST Impl2
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateSuccess
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateFailure
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.edn,syn_edn)=StateFailure
 LIST FlowOptions
 UsePhySynth=FALSE
 UseSynth=TRUE
@@ -1365,7 +1362,8 @@ Used_File_List
 ENDUsed_File_List
 ENDLIST
 LIST Impl3
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateSuccess
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateFailure
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.edn,syn_edn)=StateFailure
 LIST FlowOptions
 UsePhySynth=FALSE
 UseSynth=TRUE
@@ -1375,7 +1373,8 @@ Used_File_List
 ENDUsed_File_List
 ENDLIST
 LIST Impl4
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateSuccess
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateFailure
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.edn,syn_edn)=StateFailure
 LIST FlowOptions
 UsePhySynth=FALSE
 UseSynth=TRUE
@@ -1385,7 +1384,8 @@ Used_File_List
 ENDUsed_File_List
 ENDLIST
 LIST Impl5
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateSuccess
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateFailure
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.edn,syn_edn)=StateFailure
 LIST FlowOptions
 UsePhySynth=FALSE
 UseSynth=TRUE
@@ -1395,7 +1395,8 @@ Used_File_List
 ENDUsed_File_List
 ENDLIST
 LIST Impl6
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateSuccess
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateFailure
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.edn,syn_edn)=StateFailure
 LIST FlowOptions
 UsePhySynth=FALSE
 UseSynth=TRUE
@@ -1405,7 +1406,8 @@ Used_File_List
 ENDUsed_File_List
 ENDLIST
 LIST Impl7
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateSuccess
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateFailure
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.edn,syn_edn)=StateFailure
 LIST FlowOptions
 UsePhySynth=FALSE
 UseSynth=TRUE
@@ -1415,7 +1417,8 @@ Used_File_List
 ENDUsed_File_List
 ENDLIST
 LIST Impl8
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateSuccess
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateFailure
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.edn,syn_edn)=StateFailure
 LIST FlowOptions
 UsePhySynth=FALSE
 UseSynth=TRUE
@@ -1759,8 +1762,8 @@ NAME="Synplify Pro ME"
 FUNCTION="Synthesis"
 TOOL="Synplify Pro ME"
 LOCATION="/home/summer/microchip/Libero_SoC_v2023.2/SynplifyPro/bin/synplify_pro"
-PARAM="-licensetype synplifypro_actel -batch -log synplify.log"
-BATCH=1
+PARAM=""
+BATCH=0
 LICENSE=""
 IS32BIT="1"
 EndProfile
@@ -1786,7 +1789,8 @@ ENDLIST
 LIST ProjectState5.1
 LIST "FineSteeringMirror::work"
 LIST Impl1
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateSuccess
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateFailure
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.edn,syn_edn)=StateFailure
 LIST FlowOptions
 UsePhySynth=FALSE
 UseSynth=TRUE
@@ -1796,7 +1800,8 @@ Used_File_List
 ENDUsed_File_List
 ENDLIST
 LIST Impl2
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateSuccess
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateFailure
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.edn,syn_edn)=StateFailure
 LIST FlowOptions
 UsePhySynth=FALSE
 UseSynth=TRUE
@@ -1806,7 +1811,8 @@ Used_File_List
 ENDUsed_File_List
 ENDLIST
 LIST Impl3
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateSuccess
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateFailure
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.edn,syn_edn)=StateFailure
 LIST FlowOptions
 UsePhySynth=FALSE
 UseSynth=TRUE
@@ -1816,7 +1822,8 @@ Used_File_List
 ENDUsed_File_List
 ENDLIST
 LIST Impl4
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateSuccess
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateFailure
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.edn,syn_edn)=StateFailure
 LIST FlowOptions
 UsePhySynth=FALSE
 UseSynth=TRUE
@@ -1826,7 +1833,8 @@ Used_File_List
 ENDUsed_File_List
 ENDLIST
 LIST Impl5
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateSuccess
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateFailure
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.edn,syn_edn)=StateFailure
 LIST FlowOptions
 UsePhySynth=FALSE
 UseSynth=TRUE
@@ -1836,7 +1844,8 @@ Used_File_List
 ENDUsed_File_List
 ENDLIST
 LIST Impl6
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateSuccess
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateFailure
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.edn,syn_edn)=StateFailure
 LIST FlowOptions
 UsePhySynth=FALSE
 UseSynth=TRUE
@@ -1846,7 +1855,8 @@ Used_File_List
 ENDUsed_File_List
 ENDLIST
 LIST Impl7
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateSuccess
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateFailure
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.edn,syn_edn)=StateFailure
 LIST FlowOptions
 UsePhySynth=FALSE
 UseSynth=TRUE
@@ -1856,7 +1866,8 @@ Used_File_List
 ENDUsed_File_List
 ENDLIST
 LIST Impl8
-ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateSuccess
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.vm,syn_vm)=StateFailure
+ideSYNTHESIS(<project>/synthesis/FineSteeringMirror.edn,syn_edn)=StateFailure
 LIST FlowOptions
 UsePhySynth=FALSE
 UseSynth=TRUE
@@ -2043,12 +2054,8 @@ LIST UserCustomizedFileList
 ENDLIST
 LIST OpenedFileList
 ORIENTATION;HORIZONTAL
-Reports;Reports;0
-ReportsCurrentItem;Verify Timing:FineSteeringMirror_max_timing_multi_corner.xml
-Timing Report Explorer;Timing Report Explorer;0
-Constraint Manager;Constraint Manager;0
-SmartDesign;FineSteeringMirror;0
-ACTIVEVIEW;Reports
+StartPage;StartPage;0
+ACTIVEVIEW;StartPage
 ENDLIST
 LIST ModuleSubBlockList
 LIST "ads1258::work","${CGRAPH_FIRMWARE}/include/fpga/ads1258.vhd","FALSE","FALSE"
@@ -2079,18 +2086,14 @@ SUBBLOCK "CORESYSSERVICES_C0_CORESYSSERVICES_C0_0_CORESYSSERVICES::CORESYSSERVIC
 ENDLIST
 LIST "crc_byte::work","${CGRAPH_FIRMWARE}/include/fpga/crc_byte.vhd","FALSE","FALSE"
 ENDLIST
+LIST "CrcFifo::work","${CGRAPH_FIRMWARE}/include/fpga/crc_fifo.vhd","FALSE","FALSE"
+SUBBLOCK "CrcStream::work","${CGRAPH_FIRMWARE}/include/fpga/crc_stream.vhd","FALSE","FALSE"
+ENDLIST
 LIST "CrcStream::work","${CGRAPH_FIRMWARE}/include/fpga/crc_stream.vhd","FALSE","FALSE"
 SUBBLOCK "crc_byte::work","${CGRAPH_FIRMWARE}/include/fpga/crc_byte.vhd","FALSE","FALSE"
 ENDLIST
 LIST "DacDitherer::work","${CGRAPH_FIRMWARE}/include/fpga/DacDitherer.vhd","FALSE","FALSE"
 SUBBLOCK "VariableClockDividerPorts::work","${CGRAPH_FIRMWARE}/include/fpga/VariableClockDivider.vhd","FALSE","FALSE"
-ENDLIST
-LIST "DESIGN_FIRMWARE::work","component/work/DESIGN_FIRMWARE/DESIGN_FIRMWARE.cxf","TRUE","FALSE"
-SUBBLOCK "SmartFusion2_CMSIS::work","","FALSE","FALSE"
-SUBBLOCK "SmartFusion2_MSS_HPDMA_Driver::work","","FALSE","FALSE"
-SUBBLOCK "SmartFusion2_MSS_NVM_Driver::work","","FALSE","FALSE"
-SUBBLOCK "SmartFusion2_MSS_System_Services_Driver::work","","FALSE","FALSE"
-SUBBLOCK "SmartFusion2_MSS_Timer_Driver::work","","FALSE","FALSE"
 ENDLIST
 LIST "DmDacRamFlatPorts::work","${CGRAPH_FIRMWARE}/include/fpga/CGraphDmDacRamFlat.vhd","FALSE","FALSE"
 ENDLIST
@@ -2102,9 +2105,6 @@ LIST "ClockDividerPorts::work","${CGRAPH_FIRMWARE}/include/fpga/ClockDivider.vhd
 ENDLIST
 LIST "CoreResetP::work","component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp.v","FALSE","FALSE"
 SUBBLOCK "coreresetp_pcie_hotreset::work","component/Actel/DirectCore/CoreResetP/7.1.100/rtl/vlog/core/coreresetp_pcie_hotreset.v","FALSE","FALSE"
-ENDLIST
-LIST "CrcFifo::work","${CGRAPH_FIRMWARE}/include/fpga/crc_fifo.vhd","FALSE","FALSE"
-SUBBLOCK "CrcStream::work","${CGRAPH_FIRMWARE}/include/fpga/crc_stream.vhd","FALSE","FALSE"
 ENDLIST
 LIST "DacDitherer::work","${CGRAPH_FIRMWARE}/include/fpga/DacDitherer.vhd","FALSE","FALSE"
 SUBBLOCK "VariableClockDividerPorts::work","${CGRAPH_FIRMWARE}/include/fpga/VariableClockDivider.vhd","FALSE","FALSE"
@@ -2281,7 +2281,6 @@ SUBBLOCK "PacketDecoder::work","${CGRAPH_FIRMWARE}/FineSteeringMirrorController/
 SUBBLOCK "UartRxFifoExtClkPeek::work","${CGRAPH_FIRMWARE}/include/fpga/UartRxFifoExtClkPeek.vhd","FALSE","FALSE"
 SUBBLOCK "VariableClockDivider2XPorts::work","${CGRAPH_FIRMWARE}/include/fpga/VariableClockDivider2X.vhd","FALSE","FALSE"
 SUBBLOCK "ClockDivider2XPorts::work","${CGRAPH_FIRMWARE}/include/fpga/ClockDivider2X.vhd","FALSE","FALSE"
-SUBBLOCK "CrcFifo::work","${CGRAPH_FIRMWARE}/include/fpga/crc_fifo.vhd","FALSE","FALSE"
 SUBBLOCK "DacDitherer::work","${CGRAPH_FIRMWARE}/include/fpga/DacDitherer.vhd","FALSE","FALSE"
 SUBBLOCK "OneShotPorts::work","${CGRAPH_FIRMWARE}/include/fpga/OneShot.vhd","FALSE","FALSE"
 SUBBLOCK "RegisterSpacePorts::work","${CGRAPH_FIRMWARE}/FineSteeringMirrorController/fpgapeekfifos/RegisterSpace.vhd","FALSE","FALSE"
@@ -2337,16 +2336,6 @@ ENDLIST
 LIST "RCOSC_25_50MHZ_FAB::work","component/Actel/SgCore/OSC/2.0.101/osc_comps.v","FALSE","FALSE"
 ENDLIST
 LIST "RtcCounterPorts::work","${CGRAPH_FIRMWARE}/include/fpga/RtcCounter.vhd","FALSE","FALSE"
-ENDLIST
-LIST "SmartFusion2_CMSIS::work","","FALSE","FALSE"
-ENDLIST
-LIST "SmartFusion2_MSS_HPDMA_Driver::work","","FALSE","FALSE"
-ENDLIST
-LIST "SmartFusion2_MSS_NVM_Driver::work","","FALSE","FALSE"
-ENDLIST
-LIST "SmartFusion2_MSS_System_Services_Driver::work","","FALSE","FALSE"
-ENDLIST
-LIST "SmartFusion2_MSS_Timer_Driver::work","","FALSE","FALSE"
 ENDLIST
 LIST "SpiDacTrioPorts::work","${CGRAPH_FIRMWARE}/include/fpga/SpiDacTrio.vhd","FALSE","FALSE"
 SUBBLOCK "SpiMasterTrioPorts::work","${CGRAPH_FIRMWARE}/include/fpga/SpiMasterTrio.vhd","FALSE","FALSE"

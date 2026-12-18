@@ -25,31 +25,34 @@ void CircularFifoFlattenedFpga::PopMany(const size_t LastReadAddrToPop)
 	*PopRegister = LastReadAddrToPop;
 }
 
+//StartOffset is an absolute FPGA ring address (the same addresses the FPGA reports: HeaderEndPos, ReadAddr, WriteAddr...,
+//and the same addressing operator[] and peek() use), *not* an offset from the read position.
+//Copies at most the bytes that are actually in the buffer between StartOffset and the write position; if StartOffset is not
+//inside the live data (already popped, or not written yet), nothing is copied. On return NumToCopy is the number copied.
 size_t CircularFifoFlattenedFpga::CopyToFlatBuffer(const size_t StartOffset, size_t& NumToCopy, uint8_t* const Buffer, const size_t BufferMaxLen) const
 {
-	if ( NumToCopy > BufferMaxLen) { NumToCopy = BufferMaxLen - 1; }
-	size_t depth = Depth();
-	if ( NumToCopy > depth) { NumToCopy = depth - 1; }
-	
-	if ( (nullptr == WriteOffset) || (nullptr == ReadOffset) ) { return(0); }
+	if ( (nullptr == WriteOffset) || (nullptr == ReadOffset) || (nullptr == DataOffset) || (nullptr == Data) || (nullptr == Buffer) || (0 == Len) ) { NumToCopy = 0; return(0); }
 
 	size_t w,r;
 	w = *WriteOffset;
-	if ( (w > Len) || (w < 0) ) { w = 0; }
+	if (w >= Len) { w = 0; }
 	r = *ReadOffset;
-	if ( (r > Len) || (r < 0) ) { r = 0; }
+	if (r >= Len) { r = 0; }
+
+	const size_t start = StartOffset % Len;
+	const size_t depth = (w + Len - r) % Len;				//bytes in the buffer
+	const size_t startfromread = (start + Len - r) % Len;	//where start sits inside the live data
+	if (startfromread >= depth) { NumToCopy = 0; return(0); } //start is not inside the live data
 	
-	long d = w - r;
-	if (d < 0) { d += Len; }
-	if (d > (long)Len) { d = Len; }
+	const size_t available = depth - startfromread;		//bytes from start up to the write position
+	if (NumToCopy > available) { NumToCopy = available; }
+	if (NumToCopy > BufferMaxLen) { NumToCopy = BufferMaxLen; }
 
 	size_t i = 0;
 	for (i = 0; i < NumToCopy; i++)
 	{
-		size_t offset = i + r + StartOffset;
-		if (offset >= Len) { offset -= Len; }		
 		//!The data is not a C/C++ array! It is two addresses in the Fpga registers, one for the address of the data and one for the actual data
-		*DataOffset = offset;
+		*DataOffset = (start + i) % Len;
 		Buffer[i] = *Data;
 	}
 	return(i);

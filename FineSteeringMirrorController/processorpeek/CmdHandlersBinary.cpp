@@ -28,6 +28,8 @@
 #include <unordered_map>
 using namespace std;
 
+#include "format/formatf.h"
+
 #include "uart/BinaryUartFpgaParser.hpp"
 
 #include "cgraph/CGraphPacket.hpp"
@@ -55,30 +57,31 @@ int8_t BinaryVersionCommand(const uint32_t Name, char const* Params, const size_
 		Version.SerialNum = FSM->DeviceSerialNumber; 
 		Version.FPGAFirmwareBuildNum = FSM->FpgaFirmwareBuildNumber; 
 	}
-    printf("\nBinaryVersionCommand: Sending response (%u bytes): ", sizeof(CGraphVersionPayload));
+    formatf("\nBinaryVersionCommand: Sending response (%u bytes): ", sizeof(CGraphVersionPayload));
     Version.formatf();
-    printf("\n");
+    formatf("\n");
     TxBinaryPacket(Argument, CGraphPayloadTypeVersion, 0, &Version, sizeof(CGraphVersionPayload));
     return(ParamsLen);
 }
 
 int8_t BinaryFSMDacsCommand(const uint32_t Name, char const* Params, const size_t ParamsLen, const void* Argument)
 {
-	if (ParamsLen >= (3 * sizeof(uint32_t)))
-	{
-		const uint32_t* DacSetpoints = (const uint32_t*)Params;
-		printf("\nBinaryFSMDacsCommand Setting to (0x%lX, 0x%lX, 0x%lX).\n\n", (unsigned long)DacSetpoints[0], (unsigned long)DacSetpoints[1], (unsigned long)DacSetpoints[2]);
-		FSM->DacASetpoint = DacSetpoints[0];
-		FSM->DacBSetpoint = DacSetpoints[1];
-		FSM->DacCSetpoint = DacSetpoints[2];		
-	}
+	//~ if (ParamsLen >= (3 * sizeof(uint32_t)))
+	//~ {
+		//~ const uint32_t* DacSetpoints = (const uint32_t*)Params;
+		//~ formatf("\nBinaryFSMDacsCommand Setting to (0x%lX, 0x%lX, 0x%lX).\n\n", (unsigned long)DacSetpoints[0], (unsigned long)DacSetpoints[1], (unsigned long)DacSetpoints[2]);
+		//~ FSM->DacASetpoint = DacSetpoints[0];
+		//~ FSM->DacBSetpoint = DacSetpoints[1];
+		//~ FSM->DacCSetpoint = DacSetpoints[2];		
+	//~ }
 	uint32_t DacSetpoints[3];
 	DacSetpoints[0] = FSM->DacASetpoint;
 	DacSetpoints[1] = FSM->DacBSetpoint;
 	DacSetpoints[2] = FSM->DacCSetpoint;	
-	printf("\nBinaryFSMDacsCommand  Replying (0x%lX, 0x%lX, 0x%lX)...\n\n", (unsigned long)DacSetpoints[0], (unsigned long)DacSetpoints[1], (unsigned long)DacSetpoints[2]);
-	TxBinaryPacket(Argument, CGraphPayloadTypeFSMDacs, 0, DacSetpoints, 3 * sizeof(uint32_t));
+	//~ formatf("\nBinaryFSMDacsCommand  Replying (0x%lX, 0x%lX, 0x%lX)...\n\n", (unsigned long)DacSetpoints[0], (unsigned long)DacSetpoints[1], (unsigned long)DacSetpoints[2]);
+	//~ TxBinaryPacket(Argument, CGraphPayloadTypeFSMDacs, 0, DacSetpoints, 3 * sizeof(uint32_t));
 
+	formatf("\nBinaryFSMDacsCommand: Now Handled by FPGA. (0x%lX, 0x%lX, 0x%lX)...\n\n", (unsigned long)DacSetpoints[0], (unsigned long)DacSetpoints[1], (unsigned long)DacSetpoints[2]);
     return(ParamsLen);
 }
 
@@ -86,21 +89,23 @@ int8_t BinaryFSMAdcsCommand(const uint32_t Name, char const* Params, const size_
 {
 	AdcAccumulator AdcVals[3];	
 	//Prepare for atomic read of samples (do as an 8-bit pointer so the processor doesn't crash !#@$%#!):
-	*((uint8_t*)&(FSM->LatchAdcs)) = 1;
+	//~ *((uint8_t*)&(FSM->LatchAdcs)) = 1;
 	AdcVals[0].Samples = FSM->AdcAAccumulator;
 	AdcVals[0].SetHiWord(FSM->AdcAAccumulatorHiandNumAccums);
 	AdcVals[1].Samples = FSM->AdcBAccumulator;
 	AdcVals[1].SetHiWord(FSM->AdcBAccumulatorHiandNumAccums);
 	AdcVals[2].Samples = FSM->AdcCAccumulator;	
 	AdcVals[2].SetHiWord(FSM->AdcCAccumulatorHiandNumAccums);
-	printf("\nBinaryFSMAdcsCommand  Replying (%d, %d, %d)...\n\n", AdcVals[0].Samples, AdcVals[1].Samples, AdcVals[2].Samples);
-	TxBinaryPacket(Argument, CGraphPayloadTypeFSMAdcs, 0, AdcVals, 3 * sizeof(AdcAccumulator));
+	//~ formatf("\nBinaryFSMAdcsCommand  Replying (%d, %d, %d)...\n\n", AdcVals[0].Samples, AdcVals[1].Samples, AdcVals[2].Samples);
+	//~ TxBinaryPacket(Argument, CGraphPayloadTypeFSMAdcs, 0, AdcVals, 3 * sizeof(AdcAccumulator));
+	
+	formatf("\nBinaryFSMAdcsCommand: Now handled by FPGA. (%d, %d, %d)...\n\n", AdcVals[0].Samples, AdcVals[1].Samples, AdcVals[2].Samples);
     return(ParamsLen);
 }
 	
 int8_t BinaryFSMAdcsFloatingPointCommand(const uint32_t Name, char const* Params, const size_t ParamsLen, const void* Argument)
 {
-	printf("\nBinaryFSMAdcsCommand processing(%u)...\n\n", ParamsLen);
+	formatf("\nBinaryFSMAdcsCommand processing(%u)...\n\n", ParamsLen);
 	
 	double AdcVals[3];
 	//Prepare for atomic read of samples (do as an 8-bit pointer so the processor doesn't crash !#@$%#!):
@@ -118,7 +123,7 @@ int8_t BinaryFSMAdcsFloatingPointCommand(const uint32_t Name, char const* Params
 	AdcVals[0] = (4.096 * (((double)A.Samples - 0) / (double)A.NumAccums)) / 8388608.0;
 	AdcVals[1] = (4.096 * (((double)B.Samples - 0) / (double)B.NumAccums)) / 8388608.0;
 	AdcVals[2] = (4.096 * (((double)C.Samples - 0) / (double)C.NumAccums)) / 8388608.0;
-	printf("\nBinaryFSMAdcsFloatingPointCommand  Replying (%lf, %lf, %lf)...\n\n", AdcVals[0], AdcVals[1], AdcVals[2]);
+	formatf("\nBinaryFSMAdcsFloatingPointCommand  Replying (%lf, %lf, %lf)...\n\n", AdcVals[0], AdcVals[1], AdcVals[2]);
 	TxBinaryPacket(Argument, CGraphPayloadTypeFSMAdcsFloatingPoint, 0, AdcVals, 3 * sizeof(double));
 
     return(ParamsLen);
@@ -141,7 +146,7 @@ int8_t BinaryFSMDacsFloatingPointCommand(const uint32_t Name, char const* Params
 		B = (VB * (double)(0x00FFFFFFUL) * 60.0) / 4.096;
 		C = (VC * (double)(0x00FFFFFFUL) * 60.0) / 4.096;
 		
-		printf("\n\nBinaryFSMDacsCommand: Setting to: %3.1lf (%lx), %3.1lf (%lx), %3.1lf (%lx).\n", VA, A, VB, B, VC, C);
+		formatf("\n\nBinaryFSMDacsCommand: Setting to: %3.1lf (%lx), %3.1lf (%lx), %3.1lf (%lx).\n", VA, A, VB, B, VC, C);
 		
 		FSM->DacASetpoint = DacSetpoints[0];
 		FSM->DacBSetpoint = DacSetpoints[1];
@@ -162,7 +167,7 @@ int8_t BinaryFSMDacsFloatingPointCommand(const uint32_t Name, char const* Params
 	DacSetpoints[1] = VB;
 	DacSetpoints[2] = VC;	
 	
-	printf("\n\nBinaryFSMDacsCommand: Replying: %3.1lf (%lx), %3.1lf (%lx), %3.1lf (%lx).\n", VA, A, VB, B, VC, C);
+	formatf("\n\nBinaryFSMDacsCommand: Replying: %3.1lf (%lx), %3.1lf (%lx), %3.1lf (%lx).\n", VA, A, VB, B, VC, C);
 	TxBinaryPacket(Argument, CGraphPayloadTypeFSMDacsFloatingPoint, 0, DacSetpoints, 3 * sizeof(double));
 
     return(ParamsLen);
@@ -209,7 +214,7 @@ int8_t BinaryFSMStatusCommand(const uint32_t Name, char const* Params, const siz
 	Status.N20V = MonitorAdc.GetN20V();
 	Status.P125V = MonitorAdc.GetP125V();
 
-	printf("\n\nBinaryFSMStatusCommand: CurrentValues:\n\n");
+	formatf("\n\nBinaryFSMStatusCommand: CurrentValues:\n\n");
 	
 	formatf("IHV: %3.6lf V\n", Status.IHV);
 	formatf("INV: %3.6lf V\n", Status.INV);
@@ -248,7 +253,7 @@ int8_t BinaryFSMStatusCommand(const uint32_t Name, char const* Params, const siz
 	formatf("N20V: %3.6lf V\n", Status.N20V);
 	formatf("P125V: %3.6lf V\n", Status.P125V);
 	
-	printf("\nBinaryFSMStatusCommand: Replying...\n");
+	formatf("\nBinaryFSMStatusCommand: Replying...\n");
 	TxBinaryPacket(Argument, CGraphPayloadTypeFSMTelemetry, 0, &Status, sizeof(CGraphFSMTelemetryPayload));
 
 	return(ParamsLen);
@@ -259,15 +264,15 @@ int8_t BinaryFSMHardwareConfigCommand(const uint32_t Name, char const* Params, c
 	if (ParamsLen >= sizeof(CGraphFSMHardwareControlRegister))
 	{
 		const CGraphFSMHardwareControlRegister* val = (const CGraphFSMHardwareControlRegister*)Params;
-		printf("\nBinaryFSMHardwareConfigCommand Setting to:");
+		formatf("\nBinaryFSMHardwareConfigCommand Setting to:");
 		val->formatf();
-		printf(".\n\n");
+		formatf(".\n\n");
 		FSM->ControlRegister = (*val).all;
 	}
 	CGraphFSMHardwareControlRegister read = FSM->ControlRegister;
-	printf("\nBinaryFSMHardwareConfigCommand Replying:");
+	formatf("\nBinaryFSMHardwareConfigCommand Replying:");
 	read.formatf();
-	printf(".\n\n");	
+	formatf(".\n\n");	
 	TxBinaryPacket(Argument, CGraphPayloadTypeFSMHardwareConfigRegister, 0, &read, sizeof(CGraphFSMHardwareControlRegister));
     return(ParamsLen);
 }
@@ -277,15 +282,15 @@ int8_t BinaryFSMAdcConfigCommand(const uint32_t Name, char const* Params, const 
 	if (ParamsLen >= sizeof(AdcConfigRegister))
 	{
 		const AdcConfigRegister* val = (const AdcConfigRegister*)Params;
-		printf("\nBinaryFSMAdcConfigCommand Setting to:");
+		formatf("\nBinaryFSMAdcConfigCommand Setting to:");
 		val->formatf();
-		printf(".\n\n");
+		formatf(".\n\n");
 		FSM->AdcConfig = (*val).all;
 	}
 	AdcConfigRegister read = FSM->AdcConfig;
-	printf("\nBinaryFSMAdcConfigCommand Replying:");
+	formatf("\nBinaryFSMAdcConfigCommand Replying:");
 	read.formatf();
-	printf(".\n\n");	
+	formatf(".\n\n");	
 	TxBinaryPacket(Argument, CGraphPayloadTypeFSMAdcConfigRegister, 0, &read, sizeof(AdcConfigRegister));
     return(ParamsLen);
 }
@@ -295,15 +300,15 @@ int8_t BinaryFSMAccumConfigCommand(const uint32_t Name, char const* Params, cons
 	if (ParamsLen >= sizeof(AccumulatorConfigRegister))
 	{
 		const AccumulatorConfigRegister* val = (const AccumulatorConfigRegister*)Params;
-		printf("\nBinaryFSMAccumConfigCommand Setting to:");
+		formatf("\nBinaryFSMAccumConfigCommand Setting to:");
 		val->formatf();
-		printf(".\n\n");
+		formatf(".\n\n");
 		FSM->AccumConfig = (*val).all;
 	}
 	AccumulatorConfigRegister read = FSM->AccumConfig;
-	printf("\nBinaryFSMAccumConfigCommand Replying:");
+	formatf("\nBinaryFSMAccumConfigCommand Replying:");
 	read.formatf();
-	printf(".\n\n");	
+	formatf(".\n\n");	
 	TxBinaryPacket(Argument, CGraphPayloadTypeFSMAccumulatorConfigRegister, 0, &read, sizeof(AccumulatorConfigRegister));
     return(ParamsLen);
 }
@@ -313,15 +318,15 @@ int8_t BinaryFSMDacConfigCommand(const uint32_t Name, char const* Params, const 
 	if (ParamsLen >= sizeof(DacConfigRegister))
 	{
 		const DacConfigRegister* val = (const DacConfigRegister*)Params;
-		printf("\nBinaryFSMDacConfigCommand Setting to:");
+		formatf("\nBinaryFSMDacConfigCommand Setting to:");
 		val->formatf();
-		printf(".\n\n");
+		formatf(".\n\n");
 		FSM->DacConfig = (*val).all;
 	}
 	DacConfigRegister read = FSM->DacConfig;
-	printf("\nBinaryFSMDacConfigCommand Replying:");
+	formatf("\nBinaryFSMDacConfigCommand Replying:");
 	read.formatf();
-	printf(".\n\n");	
+	formatf(".\n\n");	
 	TxBinaryPacket(Argument, CGraphPayloadTypeFSMDacConfigRegister, 0, &read, sizeof(DacConfigRegister));
     return(ParamsLen);
 }

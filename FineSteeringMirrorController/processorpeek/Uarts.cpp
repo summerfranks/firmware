@@ -79,9 +79,9 @@ struct FPGABinaryUartCallbacks : public BinaryUartCallbacks
 
 CGraphPacket FPGAUartProtocol;
 
-CircularFifoFlattenedFpga FifoFlattener0(&(FSM->Uart0RxFifoPeekPeekAddr), (uint8_t*)&(FSM->Uart0RxFifoPeekPeekData), &(FSM->Uart0RxFifoPeekReadAddr), &(FSM->Uart0RxFifoPeekWriteAddr), 4096, &(FSM->Uart0RxFifoPeekMultiPopAddr));
+CircularFifoFlattenedFpga FifoFlattener0(&(FSM->Uart0RxFifoPeekPeekAddr), (uint8_t*)&(FSM->Uart0RxFifoPeekPeekData), &(FSM->Uart0RxFifoPeekReadAddr), &(FSM->Uart0RxFifoPeekWriteAddr), 2048, &(FSM->Uart0RxFifoPeekMultiPopAddr));
 BinaryUartFpgaParser FpgaUartParser0(FifoFlattener0, FPGAUartProtocol, FPGAUartPinout0, &(FSM->Uart0RxFifoPeekBusy), &(FSM->Uart0PacketFound), &(FSM->Uart0HeaderEndPos), &(FSM->Uart0PayloadType), &(FSM->Uart0PayloadLen), BinaryCmds, NumBinaryCmds, BinaryPacketCallbacks, false);
-CircularFifoFlattenedFpga FifoFlattener1(&(FSM->Uart1RxFifoPeekPeekAddr), (uint8_t*)&(FSM->Uart1RxFifoPeekPeekData), &(FSM->Uart1RxFifoPeekReadAddr), &(FSM->Uart1RxFifoPeekWriteAddr), 4096, &(FSM->Uart1RxFifoPeekMultiPopAddr));
+CircularFifoFlattenedFpga FifoFlattener1(&(FSM->Uart1RxFifoPeekPeekAddr), (uint8_t*)&(FSM->Uart1RxFifoPeekPeekData), &(FSM->Uart1RxFifoPeekReadAddr), &(FSM->Uart1RxFifoPeekWriteAddr), 2048, &(FSM->Uart1RxFifoPeekMultiPopAddr));
 BinaryUartFpgaParser FpgaUartParser1(FifoFlattener1, FPGAUartProtocol, FPGAUartPinout1, &(FSM->Uart1RxFifoPeekBusy), &(FSM->Uart1PacketFound), &(FSM->Uart1HeaderEndPos), &(FSM->Uart1PayloadType), &(FSM->Uart1PayloadLen), BinaryCmds, NumBinaryCmds, BinaryPacketCallbacks, false);
 
 TerminalUart<16, 4096> DbgUart422_0(FPGAUartPinout2, AsciiCmds, NumAsciiCmds, &TerminalUartPrompt, NoRTS, NoPrefix, false);

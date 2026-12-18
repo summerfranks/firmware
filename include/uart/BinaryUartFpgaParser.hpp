@@ -51,9 +51,11 @@ struct BinaryUartFpgaParser : IBinaryUart
     size_t NumCmds;
     BinaryUartCallbacks& Callbacks;
     bool debug;
-    uint64_t SerialNum;									///< Serial number for validating received packets.
+    uint64_t SerialNum;								///< Serial number for validating received packets.
+	size_t LastHeaderEndPos;
  	static const uint64_t InvalidSerialNumber = 0xFFFFFFFFFFFFFFFFULL;
-	static const size_t TxBufferLenBytes = 4096;
+	static const size_t TxBufferLenBytes = 2048;		///< Largest packet we build; matches the FPGA ring size
+	static const size_t MaxPacketLen = 2048;			///< No received packet can exceed the FPGA ring size (2^PeekRamDepth)
 	//~ uint8_t TxBuffer[TxBufferLenBytes];
 
     /**
@@ -81,10 +83,11 @@ struct BinaryUartFpgaParser : IBinaryUart
         Cmds(cmds),
         NumCmds(numcmds),
         Callbacks(callbacks),
-        debug(false),
-        //~ debug(true),
+        //~ debug(false),
+        debug(true),
         //~ Argument(argument),
-        SerialNum(serialnum)//,
+        SerialNum(serialnum),
+		LastHeaderEndPos((size_t)-1)//,
     {
 
     }
@@ -110,8 +113,25 @@ struct BinaryUartFpgaParser : IBinaryUart
 		Packet.Debug(true);
 
 		// Validate packet
-		if (*PacketFound)
+		if ( (*PacketFound) && (*HeaderEndPos != LastHeaderEndPos) )
 		{
+			// Snapshot the packet registers once: the FPGA moves them to the next packet as soon as its header arrives,
+			// which can happen while a (slow) command handler below is still running.
+			const size_t RingBufferLength = Data.MaxDepth();								// FPGA ring size (2^PeekRamDepth)
+			const size_t HeaderEndAddress = *HeaderEndPos;								// FPGA address of the last start-token byte
+			const size_t PayloadLength = *PayloadLen;
+			const uint32_t PayloadTypeValue = *PayloadType;
+			const size_t PacketStartAddress = (HeaderEndAddress - 3) % RingBufferLength;			// FPGA address of the first start-token byte
+			const size_t PayloadStartAddress = (HeaderEndAddress + 5) % RingBufferLength;					// skip PayloadType (2) + PayloadLen (2)
+			const size_t PacketEndAddress = (PacketStartAddress + Packet.HeaderLen() + PayloadLength + Packet.FooterLen()) % RingBufferLength; // first byte after the footer
+			
+			LastHeaderEndPos = HeaderEndAddress;
+			
+			if (debug)
+			{
+				::formatf("\n\nBinaryUartFpgaParser: PacketFound(0x%.4lX)!\n", (unsigned long)PayloadTypeValue);
+			}
+
 			// Confirm that the serial number matches or is a broadcast
 			//~ if ( (SerialNum == InvalidSerialNumber) || (Packet.IsBroadcastSerialNum(Data, (*HeaderEndPos - 3), PacketEndPos)) || (SerialNum == Packet.SerialNum(Data, (*HeaderEndPos - 3), PacketEndPos)) )
 			{
@@ -126,7 +146,7 @@ struct BinaryUartFpgaParser : IBinaryUart
 				for (size_t i = 0; i < NumCmds; i++)
 				{
 					// Check if command in buffer matches the defined command name
-					if (*PayloadType == Cmds[i].Name)
+					if (PayloadTypeValue == Cmds[i].Name)
 					{
 						//strip the part of the line with the arguments to this command (chars following command) for compatibility with the  parsing code, the "params" officially start with the s/n
 						
@@ -134,16 +154,15 @@ struct BinaryUartFpgaParser : IBinaryUart
 						//(but we're supposed to just be passing the address of the data in the buffer back to the fpga to copy it to the d/a's, not playing with the data)
 						//~ int warning_fix_copy_to_safe_buffer = 37;
 						//~ const char* Params = (char*)(&(Data[(*HeaderEndPos - 3) + HeaderLen]));
-						const size_t TwiceMaxPacketLen = 8192;
+						const size_t TwiceMaxPacketLen = MaxPacketLen; // (name kept; one packet always fits)
 						uint8_t Params[TwiceMaxPacketLen];
-						size_t PayloadStartPos = *HeaderEndPos + 1;
-						size_t Len = *PayloadLen;
-						Data.CopyToFlatBuffer(PayloadStartPos, Len, Params, TwiceMaxPacketLen);
+						size_t Len = PayloadLength;
+						Data.CopyToFlatBuffer(PayloadStartAddress, Len, Params, TwiceMaxPacketLen); // absolute FPGA ring address
 						
 						// Execute the command's response function
 						// We already figured out the payload length, so we don't need to call Packet.PayloadLen
 						// to get it again.  Comment out and use simpler Cmds[i].Respons(...) below
-						Cmds[i].Response(Cmds[i].Name, (char*)Params, *PayloadLen, (void*)this);
+						Cmds[i].Response(Cmds[i].Name, (char*)Params, PayloadLength, (void*)this);
 						CmdFound = true;
 						//~ Processed = true;
 					}
@@ -155,13 +174,13 @@ struct BinaryUartFpgaParser : IBinaryUart
 					//~ if (debug) { ::formatf("\n\nBinaryUartFpgaParser: Unmatched command 0x%.8lX!\n", PacketHeader->PayloadTypeToken); }
 					if (debug)
 					{
-						::formatf("\n\nBinaryUartFpgaParser: Unmatched command 0x%.8lX! NumCmds: %lu\n", *PayloadType, (unsigned long)NumCmds);
+						::formatf("\n\nBinaryUartFpgaParser: Unmatched command 0x%.8lX! NumCmds: %lu\n", (unsigned long)PayloadTypeValue, (unsigned long)NumCmds);
 					}
 
-					const size_t TwiceMaxPacketLen = 8192;
+					const size_t TwiceMaxPacketLen = MaxPacketLen; // (name kept; one packet always fits)
 					uint8_t Pkt[TwiceMaxPacketLen];					
-					size_t PktLen = Packet.HeaderLen() + *PayloadLen + Packet.FooterLen();
-					Data.CopyToFlatBuffer((*HeaderEndPos - 3), PktLen, Pkt, TwiceMaxPacketLen);									
+					size_t PktLen = Packet.HeaderLen() + PayloadLength + Packet.FooterLen();
+					Data.CopyToFlatBuffer(PacketStartAddress, PktLen, Pkt, TwiceMaxPacketLen); // absolute FPGA ring address									
 					Callbacks.UnHandledPacket((IPacket*)(Pkt), PktLen);
 				}
 				else
@@ -198,6 +217,9 @@ struct BinaryUartFpgaParser : IBinaryUart
 			//~ Data.CopyToFlatBuffer((*HeaderEndPos - 3), PktLen, PacketBuf, TwiceMaxPacketLen);									
 			//~ Callbacks.EveryPacket((IPacket*)(PacketBuf), PacketEndPos - (*HeaderEndPos - 3));
 			
+			// Release the packet (and anything before it) so the FPGA ring buffer never fills up. The FPGA sets its
+			// start address to the value written, so pop to the first byte after the footer.
+			Data.PopMany(PacketEndAddress);
 		}
 			
 		return(true); //We just want to know if there's chars in the buffer to put threads to sleep or not...
@@ -218,21 +240,26 @@ struct BinaryUartFpgaParser : IBinaryUart
 	{
 		uint8_t TxBuffer[TxBufferLenBytes]; ///< Temporary buffer to hold the constructed packet
 		size_t PktLen = Packet.MakePacket(TxBuffer, TxBufferLenBytes, PayloadData, TxPayloadType, PayloadLength); ///< Build packet
-
+		if ( (0 == PktLen) && (debug)) { ::formatf("\n\nBinaryUartFpgaParser::TxBinaryPacket() Makepacket returned zero!"); }
+		
 		// Transmit each byte of the packet through the UART pinout
-		//for (size_t i = 0; i < PktLen; i++)
-		//{
-			//Pinout.putcqq(TxBuffer[i]);
-		//}
-		if (!(*FifoPeekBusy))
+		for (size_t i = 0; i < PktLen; i++)
 		{
-			Pinout.puts(TxBuffer, PktLen);
+			const size_t maxtxto = 100;
+			size_t j = 0;
+			for(j = 0; j < maxtxto; j++) { if (!(*FifoPeekBusy)) { break; } } 
+			if ( (j >= maxtxto) && (debug)) { ::formatf("\n\nBinaryUartFpgaParser::TxBinaryPacket() timeout!"); }
+			Pinout.putcqq(TxBuffer[i]);
 		}
+		//~ if (!(*FifoPeekBusy))
+		//~ {
+			//~ Pinout.puts(TxBuffer, PktLen);
+		//~ }
 
 		// Debug output: log the packet type, length, and contents in hex format
 		if (debug)
 		{
-			::formatf("\n\nBinaryUartFpgaParser: Sending packet(%u, %u): ", TxPayloadType, PayloadLength);
+			::formatf("\n\nBinaryUartFpgaParser: Sending packet(0x%.4X, %u, %u): ", TxPayloadType, PayloadLength, PktLen);
 			for(size_t i = 0; i < PktLen; i++)
 			{
 				printf("%.2X:", TxBuffer[i]);

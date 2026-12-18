@@ -182,7 +182,7 @@ struct BinaryUartRingBuffer : IBinaryUart
 									//(but we're supposed to just be passing the address of the data in the buffer back to the fpga to copy it to the d/a's, not playing with the data)
 									//~ int warning_fix_copy_to_safe_buffer = 37;
 									//~ const char* Params = (char*)(&(Data[PacketStartPos + HeaderLen]));
-									const size_t TwiceMaxPacketLen = 16384;
+									const size_t TwiceMaxPacketLen = 2048; // one packet always fits in the 2048-byte FPGA ring
 									uint8_t Params[TwiceMaxPacketLen];
 									size_t PayloadStartPos = PacketStartPos + HeaderLen;
 									Data.CopyToFlatBuffer(PayloadStartPos, PayloadLen, Params, TwiceMaxPacketLen);
@@ -205,7 +205,7 @@ struct BinaryUartRingBuffer : IBinaryUart
 									::formatf("\n\nBinaryUartRingBuffer: Unmatched command 0x%.8lX! NumCmds: %lu\n", Packet.PayloadType(Data, PacketStartPos, PacketEndPos), (unsigned long)NumCmds);
 								}
 
-								const size_t TwiceMaxPacketLen = 16384;
+								const size_t TwiceMaxPacketLen = 2048; // one packet always fits in the 2048-byte FPGA ring
 								uint8_t Pkt[TwiceMaxPacketLen];					
 								size_t PktLen =  PacketEndPos - PacketStartPos;
 								Data.CopyToFlatBuffer(PacketStartPos, PktLen, Pkt, TwiceMaxPacketLen);									
@@ -239,7 +239,7 @@ struct BinaryUartRingBuffer : IBinaryUart
 
 						//This is hugely wasteful in the real-time case...
 						//~ // Notify that every packet is processed, even if unmatched
-						//~ const size_t TwiceMaxPacketLen = 16384;
+						//~ const size_t TwiceMaxPacketLen = 2048; // one packet always fits in the 2048-byte FPGA ring
 						//~ uint8_t PacketBuf[TwiceMaxPacketLen];					
 						//~ size_t PktLen =  PacketEndPos - PacketStartPos;
 						//~ Data.CopyToFlatBuffer(PacketStartPos, PktLen, PacketBuf, TwiceMaxPacketLen);									
@@ -269,7 +269,7 @@ struct BinaryUartRingBuffer : IBinaryUart
 					}
 
 					//~ // Notify that every packet is processed, even if unmatched
-					//~ const size_t TwiceMaxPacketLen = 16384;
+					//~ const size_t TwiceMaxPacketLen = 2048; // one packet always fits in the 2048-byte FPGA ring
 					//~ uint8_t PacketBuf[TwiceMaxPacketLen];					
 					//~ size_t PktLen =  PacketEndPos - PacketStartPos;
 					//~ Data.CopyToFlatBuffer(PacketStartPos, PktLen, PacketBuf, TwiceMaxPacketLen);									

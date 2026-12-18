@@ -240,6 +240,9 @@ int main(int argc, char *argv[])
 		
 		Process();
 		
+		//~ if (!MonitorAdc.WasAdcFound()) { MonitorAdc.Init(); }
+		//~ MonitorAdc.Init();
+		
 		if (BISTModeEnabled)
 		{
 			//How are we testing Circuit Breakers & Faults?

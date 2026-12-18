@@ -90,7 +90,7 @@ BinaryUart FpgaUartParser1(FPGAUartPinout1, FPGAUartProtocol, BinaryCmds, NumBin
 //~ (ascii instead) BinaryUart FpgaUartParserUsb(FPGAUartPinoutUsb, FPGAUartProtocol, BinaryCmds, NumBinaryCmds, BinaryPacketCallbacks, false);
 
 FpgaRingBufferCrcer FpgaCrc0(&(FW->Uart0CrcStartAddr), &(FW->Uart0CrcEndAddr), &(FW->Uart0CrcCurrentAddr), &(FW->Uart0Crc));
-CircularFifoFlattenedFpga FifoFlattener(&(FW->Uart0RxFifoPeekPeekAddr), (uint8_t*)&(FW->Uart0RxFifoPeekPeekData), &(FW->Uart0RxFifoPeekReadAddr), &(FW->Uart0RxFifoPeekWriteAddr), 1024, &(FW->Uart0RxFifoPeekMultiPopAddr));
+CircularFifoFlattenedFpga FifoFlattener(&(FW->Uart0RxFifoPeekPeekAddr), (uint8_t*)&(FW->Uart0RxFifoPeekPeekData), &(FW->Uart0RxFifoPeekReadAddr), &(FW->Uart0RxFifoPeekWriteAddr), 2048, &(FW->Uart0RxFifoPeekMultiPopAddr)); //2048 = 2^PeekRamDepth (CGraphTypes.vhd)
 BinaryUartRingBuffer FpgaUartParser0(FifoFlattener, FpgaCrc0, FPGAUartProtocol, FPGAUartPinout0, BinaryCmds, NumBinaryCmds, BinaryPacketCallbacks, false);
 
 #include "uart/TerminalUart.hpp"

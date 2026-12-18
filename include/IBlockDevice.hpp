@@ -34,5 +34,6 @@ public:
 	IBlockDevice() { }
 	virtual ~IBlockDevice() { }	
 	
+	virtual char putcqq(char c) = 0;
 	virtual void puts(uint8_t const* s, const size_t len) = 0;
 };

@@ -29,6 +29,12 @@ library work;
 use work.CGraphTypes.all;
 
 entity PeekRingBuffer is
+  generic (
+	-- true: a write into a full buffer is accepted and drops the oldest byte (DataStartAddress advances by one),
+	-- so the buffer keeps receiving even if nothing pops. If the dropped byte is the first byte of the packet being
+	-- tracked, that packet is invalidated (PacketFound clears). false: a write into a full buffer is ignored.
+	OVERWRITE_WHEN_FULL : boolean := true--;
+  );
   port (
     clk : in std_logic;
     rst : in std_logic;
@@ -167,6 +173,10 @@ architecture PeekRingBufferImplemenatation of PeekRingBuffer is
 	signal LastWriteReq : std_logic;
 	signal PopAccepted : std_logic;
 	signal PopInvalidatesParser : std_logic;
+	signal PopFreesSpace : std_logic;
+	signal Overwrite : std_logic;
+	signal OverwriteInvalidatesParser : std_logic;
+	signal StartInvalidatesParser : std_logic;
 	signal WriteAccepted : std_logic;
 	signal Full_i : std_logic;
 
@@ -343,10 +353,16 @@ architecture PeekRingBufferImplemenatation of PeekRingBuffer is
 	--~ PopAccepted <= PopReq and not LastPopReq;
 	PopInvalidatesParser <= '1' when PopAccepted = '1' and (unsigned(PopAddress) - unsigned(DataStartAddress_i) > (unsigned(HeaderEndPos) - to_unsigned(3, PeekRamDepth)) - unsigned(DataStartAddress_i)) else '0';
 	Full_i <= '1' when unsigned(WriteAddress) + 1 = unsigned(DataStartAddress_i) else '0';
-	-- A full buffer can accept a write only if this pop actually frees space.
-	WriteAccepted <= WriteReq and not LastWriteReq when Full_i = '0' or (PopAccepted = '1' and PopAddress /= DataStartAddress_i) else '0'; -- peekringbuffer's rising edge write req
+	PopFreesSpace <= '1' when (PopAccepted = '1') and (PopAddress /= DataStartAddress_i) else '0';
+	-- A write into a full buffer that no pop is freeing space for: with OVERWRITE_WHEN_FULL it drops the oldest byte.
+	Overwrite <= '1' when OVERWRITE_WHEN_FULL and (WriteReq = '1') and (LastWriteReq = '0') and (Full_i = '1') and (PopFreesSpace = '0') else '0';
+	-- Without OVERWRITE_WHEN_FULL, a full buffer can accept a write only if this pop actually frees space.
+	WriteAccepted <= WriteReq and not LastWriteReq when (Full_i = '0') or (PopFreesSpace = '1') or OVERWRITE_WHEN_FULL else '0'; -- peekringbuffer's rising edge write req
+	-- Dropping the first byte (HeaderEndPos - 3) of the packet being tracked invalidates it, like a pop past it does.
+	OverwriteInvalidatesParser <= '1' when (Overwrite = '1') and (unsigned(DataStartAddress_i) = unsigned(HeaderEndPos) - to_unsigned(3, PeekRamDepth)) else '0';
+	StartInvalidatesParser <= PopInvalidatesParser or OverwriteInvalidatesParser;
 	--~ CrcRst <= HeaderFound and (not(LastHeaderFound)) and (not(HeaderValid)); -- rising header found without current active header
-	ValidatorRst <= rst or CrcRst or PopInvalidatesParser; -- rst, new header, or pop invalidates the current packet.
+	ValidatorRst <= rst or CrcRst or StartInvalidatesParser; -- rst, new header, or a pop/overwrite invalidates the current packet.
 
 	Dbg1 <= LatchCrc;
 	Dbg2 <= LatchPayloadType;
@@ -442,12 +458,13 @@ architecture PeekRingBufferImplemenatation of PeekRingBuffer is
 		--CrcRst <= HeaderFound and (not(LastHeaderFound)) and (not(HeaderValid)); -- rising header found without current active header
 		if ( (HeaderFound = '1') and (LastHeaderFound = '0') and (HeaderValid = '0') ) then CrcRst <= '1'; else CrcRst <= '0'; end if;
 	  
-	    if PopAccepted = '1' then
-		
+	    if Overwrite = '1' then --full and nothing freed space: drop the oldest byte (any pop this cycle was a no-op)
+			DataStartAddress_i <= std_logic_vector(unsigned(DataStartAddress_i) + 1);
+		elsif PopAccepted = '1' then
 			DataStartAddress_i <= PopAddress;
 		end if;
-
-	    if PopInvalidatesParser = '1' then
+		
+	    if StartInvalidatesParser = '1' then
 
 			HeaderValid <= '0';
 			HeaderEndPos <= (others => '0');

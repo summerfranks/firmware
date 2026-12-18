@@ -401,7 +401,7 @@ public:
         }
         
 		//~ //Move fpga data to flat buffer to do crc:
-		const size_t TwiceMaxPacketLen = 16384;
+		const size_t TwiceMaxPacketLen = 2048; // one packet always fits in the 2048-byte FPGA ring
 		uint8_t CRCBuf[TwiceMaxPacketLen];
 		size_t crclen =  (sizeof(CGraphPacketHeader) - sizeof(CGraphMagikPacketStartToken)) + payloadlen;
 		Buffer.CopyToFlatBuffer(PacketStartPos + sizeof(CGraphMagikPacketStartToken), crclen, CRCBuf, TwiceMaxPacketLen);

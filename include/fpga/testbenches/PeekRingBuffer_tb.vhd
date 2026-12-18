@@ -1,5 +1,6 @@
 --! \brief Testbench for PeekRingBuffer.vhd
---! Exercises basic write/peek/pop interactions, including boundary conditions at empty/full and wrap.
+--! Exercises basic write/peek/pop interactions, including boundary conditions at empty/full and wrap,
+--! overwrite-when-full (drop oldest) and the OVERWRITE_WHEN_FULL => false behaviour (writes into a full buffer ignored).
 --! Also checks full-packet parsing: header/footer positions, PayloadType/PayloadLen/payload field latching,
 --! and CRC validation (PacketFound only for a packet whose CRC-32/BZIP2 over PayloadType..payload matches).
     
@@ -51,6 +52,11 @@ architecture sim of PeekRingBuffer_tb is
     signal Empty                       : std_logic;
     signal Full                        : std_logic;
     signal Count                       : std_logic_vector(PeekRamDepth - 1 downto 0);
+    -- second DUT, OVERWRITE_WHEN_FULL => false (same inputs): writes into a full buffer are ignored
+    signal DataEndAddressNoOv          : std_logic_vector(PeekRamDepth - 1 downto 0);
+    signal DataStartAddressNoOv        : std_logic_vector(PeekRamDepth - 1 downto 0);
+    signal FullNoOv                    : std_logic;
+    signal CountNoOv                   : std_logic_vector(PeekRamDepth - 1 downto 0);
 
     signal test_name_display : string(1 to 80);
 
@@ -198,15 +204,69 @@ begin
         assert_equal(Count, std_logic_vector(to_unsigned(1, PeekRamDepth)), "Count is 1 when WriteAddress wraps at depth");
 
 
-        set_test_name(test_name_display, "Write into a full buffer is dropped");
+        set_test_name(test_name_display, "Write into a full buffer overwrites the oldest byte");
         reset_dut(clk, rst);
-        for i in 0 to DEPTH - 1 loop -- one more than fits: the last write must not overwrite the oldest byte
+        for i in 0 to DEPTH - 2 loop -- fill: addresses 0..DEPTH-2
+            write_strobe(ByteIn, WriteReq, std_logic_vector(to_unsigned(i mod 256, 8)));
+        end loop;
+        assert_equal(Full, '1', "Full before the extra write");
+        write_strobe(ByteIn, WriteReq, x"AA"); -- one more than fits: lands at DEPTH-1 and drops the byte at address 0
+        assert_equal(DataEndAddress, std_logic_vector(to_unsigned(0, PeekRamDepth)), "Write pointer wraps to 0");
+        assert_equal(DataStartAddress, std_logic_vector(to_unsigned(1, PeekRamDepth)), "Start advances past the dropped oldest byte");
+        assert_equal(Full, '1', "Still full after overwriting");
+        assert_equal(Empty, '0', "Not empty after overwriting");
+        assert_equal(Count, std_logic_vector(to_unsigned(DEPTH - 1, PeekRamDepth)), "Count stays DEPTH - 1 when overwriting");
+        PeekAddress <= std_logic_vector(to_unsigned(DEPTH - 1, PeekRamDepth));
+        wait until falling_edge(clk);
+        wait until falling_edge(clk);
+        assert_equal(ByteOut, x"AA", "The new byte is stored at DEPTH - 1");
+        PeekAddress <= std_logic_vector(to_unsigned(1, PeekRamDepth));
+        wait until falling_edge(clk);
+        wait until falling_edge(clk);
+        assert_equal(ByteOut, x"01", "The oldest remaining byte (address 1) is untouched");
+        write_strobe(ByteIn, WriteReq, x"BB"); -- keeps going: lands at 0, drops address 1
+        assert_equal(DataEndAddress, std_logic_vector(to_unsigned(1, PeekRamDepth)), "Second overwrite: write pointer at 1");
+        assert_equal(DataStartAddress, std_logic_vector(to_unsigned(2, PeekRamDepth)), "Second overwrite: start at 2");
+        -- the OVERWRITE_WHEN_FULL => false DUT saw the same writes and ignored both extra ones
+        assert_equal(DataEndAddressNoOv, std_logic_vector(to_unsigned(DEPTH - 1, PeekRamDepth)), "No-overwrite DUT: write pointer stays at DEPTH - 1 when full");
+        assert_equal(DataStartAddressNoOv, std_logic_vector(to_unsigned(0, PeekRamDepth)), "No-overwrite DUT: start does not move");
+        assert_equal(FullNoOv, '1', "No-overwrite DUT: still full");
+        assert_equal(CountNoOv, std_logic_vector(to_unsigned(DEPTH - 1, PeekRamDepth)), "No-overwrite DUT: Count stays DEPTH - 1");
+
+
+        set_test_name(test_name_display, "Pop and write in the same cycle when full");
+        reset_dut(clk, rst);
+        for i in 0 to DEPTH - 2 loop
             write_strobe(ByteIn, WriteReq, x"00");
         end loop;
-        assert_equal(DataEndAddress, std_logic_vector(to_unsigned(DEPTH - 1, PeekRamDepth)), "Write pointer stays at DEPTH - 1 when full");
-        assert_equal(Full, '1', "Still full after a write into a full buffer");
-        assert_equal(Empty, '0', "Not empty after a write into a full buffer");
-        assert_equal(Count, std_logic_vector(to_unsigned(DEPTH - 1, PeekRamDepth)), "Count stays DEPTH - 1 when full");
+        wait until falling_edge(clk);
+        PopAddress <= std_logic_vector(to_unsigned(10, PeekRamDepth));
+        PopReq <= '1';
+        wait until falling_edge(clk); -- PopAccepted is registered: it is high during the next cycle
+        PopReq <= '0';
+        ByteIn <= x"CC";
+        WriteReq <= '1';             -- write edge in the same cycle as PopAccepted: the pop frees space, no overwrite
+        wait until falling_edge(clk);
+        WriteReq <= '0';
+        wait until falling_edge(clk);
+        assert_equal(DataStartAddress, std_logic_vector(to_unsigned(10, PeekRamDepth)), "Start goes to the pop address, not pop + 1");
+        assert_equal(DataEndAddress, std_logic_vector(to_unsigned(0, PeekRamDepth)), "The write was accepted at DEPTH - 1");
+        assert_equal(Count, std_logic_vector(to_unsigned(DEPTH - 10, PeekRamDepth)), "Count after pop + write");
+
+
+        set_test_name(test_name_display, "Overwriting a found packet's first byte clears PacketFound");
+        reset_dut(clk, rst);
+        send_packet(ByteIn, WriteReq, x"1234", (x"A1", x"B2", x"C3")); -- addresses 0..18, HeaderEndPos = 3
+        assert_equal(PacketFound, '1', "PacketFound before the buffer fills");
+        for i in 19 to DEPTH - 2 loop -- fill the rest without overwriting
+            write_strobe(ByteIn, WriteReq, x"00");
+        end loop;
+        assert_equal(Full, '1', "Full after filling behind the packet");
+        assert_equal(PacketFound, '1', "PacketFound still set: nothing of the packet was overwritten yet");
+        write_strobe(ByteIn, WriteReq, x"00"); -- drops address 0, the packet's first header byte
+        wait until falling_edge(clk);
+        assert_equal(PacketFound, '0', "PacketFound cleared once the packet's first byte is overwritten");
+        assert_equal(DataStartAddress, std_logic_vector(to_unsigned(1, PeekRamDepth)), "Start advanced by one");
 
 
         set_test_name(test_name_display, "Valid packet: fields latched, CRC matches");
@@ -276,6 +336,25 @@ begin
             Empty                       => Empty,
             Full                        => Full,
             Count                       => Count
+        );
+
+    dut_no_overwrite : entity work.PeekRingBuffer
+        generic map (
+            OVERWRITE_WHEN_FULL => false
+        )
+        port map (
+            clk                         => clk,
+            rst                         => rst,
+            DataStartAddress            => DataStartAddressNoOv,
+            DataEndAddress              => DataEndAddressNoOv,
+            ByteIn                      => ByteIn,
+            WriteReq                    => WriteReq,
+            PeekAddress                 => PeekAddress,
+            ByteOut                     => open,
+            PopAddress                  => PopAddress,
+            PopReq                      => PopReq,
+            Full                        => FullNoOv,
+            Count                       => CountNoOv
         );
 
 end architecture sim;

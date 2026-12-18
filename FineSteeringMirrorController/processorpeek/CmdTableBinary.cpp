@@ -68,6 +68,30 @@ const BinaryCmd BinaryCmds[] =
 		"BinaryFSMStatusCommand",
 		BinaryFSMStatusCommand
     ),
+	
+	BinaryCmd (
+		CGraphPayloadTypeFSMHardwareConfigRegister,
+		"BinaryFSMStatusCommand",
+		BinaryFSMHardwareConfigCommand
+    ),
+
+	BinaryCmd (
+		CGraphPayloadTypeFSMAdcConfigRegister,
+		"BinaryFSMStatusCommand",
+		BinaryFSMAdcConfigCommand
+    ),
+
+	BinaryCmd (
+		CGraphPayloadTypeFSMAccumulatorConfigRegister,
+		"BinaryFSMStatusCommand",
+		BinaryFSMAccumConfigCommand
+    ),
+
+	BinaryCmd (
+		CGraphPayloadTypeFSMDacConfigRegister,
+		"BinaryFSMStatusCommand",
+		BinaryFSMDacConfigCommand
+    ),
 };
 
 //Calculate the number of commands instanciated in the system - links with CmdSystem.cpp.o

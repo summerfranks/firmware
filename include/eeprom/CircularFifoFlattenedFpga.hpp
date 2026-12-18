@@ -27,6 +27,7 @@ public:
     size_t Depth() const override;
     size_t MaxDepth() const override { return(Len); }
 	void PopMany(const size_t LastReadAddrToPop) override;
+	//StartOffset is an absolute FPGA ring address, like operator[] / peek() and the FPGA's own position registers.
 	size_t CopyToFlatBuffer(const size_t StartOffset, size_t& NumToCopy, uint8_t* const Buffer, const size_t BufferMaxLen) const override;
 
 	

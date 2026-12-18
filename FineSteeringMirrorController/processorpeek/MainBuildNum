@@ -4,8 +4,8 @@
 //
 
 #pragma once
-static const unsigned int BuildNum = 96;
-static const time_t BuildTimeT = 1797606395;
-static const char BuildTimeStr[] = "Fri Dec 18 15:06:35 2026";
+static const unsigned int BuildNum = 113;
+static const time_t BuildTimeT = 1797627327;
+static const char BuildTimeStr[] = "Fri Dec 18 20:55:27 2026";
 
 //EOF

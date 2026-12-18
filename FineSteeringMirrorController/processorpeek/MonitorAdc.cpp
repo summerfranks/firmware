@@ -113,7 +113,7 @@ void CGraphFSMMonitorAdc::Init()
 	}
 	
 	//DEBUG
-	AdcFound = true;
+	//~ AdcFound = true;
 	//DEBUG
 	
 	if (AdcFound)
@@ -201,13 +201,13 @@ void CGraphFSMMonitorAdc::Process()
 				
 				ProcessAllUarts();
 								
-				if ( (sample0.status.isbrownout) || (sample0.status.isclipped) || (sample1.status.isbrownout) || (sample1.status.isclipped) )
-				{ 
-					if (Monitor) { ::formatf("\nMonitorAdc: bad status: Adc0: ch %u: 0x%.2X, Adc1: ch %u: 0x%.2X\n", sample0.status.channel, sample0.status.all, sample1.status.channel, sample1.status.all); }
-				}					
-				else
+				//~ if ( (sample0.status.isbrownout) || (sample0.status.isclipped) || (sample1.status.isbrownout) || (sample1.status.isclipped) )
+				//~ { 
+					//~ if (Monitor) { ::formatf("\nMonitorAdc: bad status: Adc0: ch %u: 0x%.2X, Adc1: ch %u: 0x%.2X\n", sample0.status.channel, sample0.status.all, sample1.status.channel, sample1.status.all); }
+				//~ }					
+				//~ else
 				{
-					if ( (sample0.status.isnew) || (sample1.status.isnew) )
+					//~ if ( (sample0.status.isnew) || (sample1.status.isnew) )
 					{
 						if (Monitor) { ::formatf("\nMonitorAdc: Adc0: ch %u reads: %lf Volts [%lu lsb's]; Adc1: ch %u reads: %lf Volts [%lu lsb's]\n", sample0.status.channel, Adc.CountsToVolts(sample0.sample), sample0.sample, sample1.status.channel, Adc.CountsToVolts(sample1.sample), sample1.sample); }
 
@@ -259,9 +259,9 @@ void CGraphFSMMonitorAdc::Process()
 							default: { break; } //do nothing; we can scan all 16 channels and discard the unused ones.
 						}
 					}
-					else
+					//~ else
 					{
-						if (Monitor) { ::formatf("\nMonitorAdc: ch %u no new sample this scan.\n", sample0.status.channel); }
+						//~ if (Monitor) { ::formatf("\nMonitorAdc: ch %u no new sample this scan.\n", sample0.status.channel); }
 					}						
 				}
 			}

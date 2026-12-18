@@ -355,6 +355,13 @@ begin
 	ControlAdcMaxAccums <= ControlAdcMaxAccums_i;
 	MonitorAdcMaxAccums <= MonitorAdcMaxAccums_i;
 	DitherClkDiv <= DitherClkDiv_i;
+
+	-- Processor-written peek and pop addresses for the Uart0/1 Rx peek ring buffers (these ports were never driven, so
+	-- Synplify tied them to 0: every processor peek read address 0 and every pop moved the start pointer to 0).
+	Uart0RxFifoPeekPeekAddr <= Uart0RxFifoPeekPeekAddr_i;
+	Uart0RxFifoPeekMultiPopAddr <= Uart0RxFifoPeekMultiPopAddr_i;
+	Uart1RxFifoPeekPeekAddr <= Uart1RxFifoPeekPeekAddr_i;
+	Uart1RxFifoPeekMultiPopAddr <= Uart1RxFifoPeekMultiPopAddr_i;
 	
 	process (clk, rst)
 	begin
@@ -1243,6 +1250,7 @@ begin
 						--~ ??nFaultsClr_i <= DataIn(29);
 						
 						Uart0RxFifoPeekMultiPopStrobe <= '0';
+						Uart1RxFifoPeekMultiPopStrobe <= '0';
 						
 					end if;
 					

@@ -253,7 +253,7 @@ set_iobank Bank7      \
 
 	set_io PPS	\
 		-iostd LVCMOS25	\
-		-pinname 129	\
+		-pinname 131	\
 		-fixed yes	\
 		-SCHMITT_TRIGGER On	\
 		-RES_PULL UP	\
@@ -303,7 +303,7 @@ set_iobank Bank7      \
 
 	set_io PowernEnHV	\
 		-iostd LVCMOS25	\
-		-pinname 136	\
+		-pinname 137	\
 		-fixed yes	\
 		-out_drive 4	\
 		-slew MEDIUM	\
@@ -311,7 +311,7 @@ set_iobank Bank7      \
 
 	set_io nPowerCycClr	\
 		-iostd LVCMOS25	\
-		-pinname 130	\
+		-pinname 129	\
 		-fixed yes	\
 		-out_drive 4	\
 		-slew MEDIUM	\
@@ -319,7 +319,7 @@ set_iobank Bank7      \
 
 	set_io FaultHV	\
 		-iostd LVCMOS25	\
-		-pinname 135	\
+		-pinname 136	\
 		-fixed yes	\
 		-SCHMITT_TRIGGER On	\
 		-RES_PULL UP	\
@@ -327,14 +327,14 @@ set_iobank Bank7      \
 
 	set_io FaultNegV	\
 		-iostd LVCMOS25	\
-		-pinname 134	\
+		-pinname 135	\
 		-fixed yes	\
 		-SCHMITT_TRIGGER On	\
 		-DIRECTION INPUT
 
 	set_io PowerCycd	\
 		-iostd LVCMOS25	\
-		-pinname 131	\
+		-pinname 134	\
 		-fixed yes	\
 		-SCHMITT_TRIGGER On	\
 		-RES_PULL UP	\
