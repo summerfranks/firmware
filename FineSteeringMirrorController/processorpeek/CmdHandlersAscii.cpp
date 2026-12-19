@@ -1082,5 +1082,210 @@ int8_t ConfigDacCommand(char const* Name, char const* Params, const size_t Param
 	return(ParamsLen);
 }
 
+int8_t HVEnableCommand(char const* Name, char const* Params, const size_t ParamsLen, const void* Argument)
+{
+	CGraphFSMHardwareControlRegister cr;
+	
+	if (NULL == FSM)
+	{
+		formatf("\nHVEnable: Fpga interface is not initialized!");
+		return(ParamsLen);
+	}
+
+	char onoff;
+    bool OnOff = false;
+
+	//Convert parameters
+    int8_t numfound = sscanf(Params, " %c", &onoff);
+    if (numfound >= 1)
+    {
+		if ( ('Y' == onoff) || ('y' == onoff) || ('T' == onoff) || ('t' == onoff) || ('1' == onoff) ) { OnOff = true; }
+		
+		cr = FSM->ControlRegister;
+		
+		if (OnOff) { cr.PowernEnHV = 0;}
+		else { cr.PowernEnHV = 1; }
+		
+		FSM->ControlRegister = cr.all;
+		
+		formatf("\n\nHVEnable: %c ('%c').\n", OnOff?'0':'1', onoff);
+	}
+	
+	cr = FSM->ControlRegister;
+	formatf("\nHVEnable: Current value: %c.\n", (bool)(cr.PowernEnHV)?'0':'1');
+	
+    return(strlen(Params));
+}
+
+int8_t LVEnableCommand(char const* Name, char const* Params, const size_t ParamsLen, const void* Argument)
+{
+	CGraphFSMHardwareControlRegister cr;
+	
+	if (NULL == FSM)
+	{
+		formatf("\nLVEnable: Fpga interface is not initialized!");
+		return(ParamsLen);
+	}
+
+	char onoff;
+    bool OnOff = false;
+
+	//Convert parameters
+    int8_t numfound = sscanf(Params, " %c", &onoff);
+    if (numfound >= 1)
+    {
+		if ( ('Y' == onoff) || ('y' == onoff) || ('T' == onoff) || ('t' == onoff) || ('1' == onoff) ) { OnOff = true; }
+		
+		cr = FSM->ControlRegister;
+		
+		if (OnOff) { cr.PowernEn = 0; }
+		else { cr.PowernEn = 1; }
+		
+		FSM->ControlRegister = cr.all;
+		
+		formatf("\n\nLVEnable: %c ('%c').\n", OnOff?'0':'1', onoff);
+	}
+	
+	cr = FSM->ControlRegister;
+	formatf("\nLVEnable: Current value: %c.\n", (bool)(cr.PowernEn)?'0':'1');
+	
+    return(strlen(Params));
+}
+
+int8_t ClearFaultsCommand(char const* Name, char const* Params, const size_t ParamsLen, const void* Argument)
+{
+	CGraphFSMHardwareControlRegister cr;
+	
+	if (NULL == FSM)
+	{
+		formatf("\nClearFaults: Fpga interface is not initialized!");
+		return(ParamsLen);
+	}
+
+	char onoff;
+    bool OnOff = false;
+
+	//Convert parameters
+    int8_t numfound = sscanf(Params, " %c", &onoff);
+    if (numfound >= 1)
+    {
+		if ( ('Y' == onoff) || ('y' == onoff) || ('T' == onoff) || ('t' == onoff) || ('1' == onoff) ) { OnOff = true; }
+		
+		cr = FSM->ControlRegister;
+		
+		if (OnOff) { cr.nFaultsClr = 0; }
+		else { cr.nFaultsClr = 1; }
+		
+		FSM->ControlRegister = cr.all;
+		
+		formatf("\n\nClearFaults: %c ('%c').\n", OnOff?'0':'1', onoff);
+	}
+	
+	cr = FSM->ControlRegister;
+	formatf("\nClearFaults: Current value: %c.\n", (bool)(cr.nFaultsClr)?'0':'1');
+	
+    return(strlen(Params));
+}
+
+int8_t InhibitFaultsCommand(char const* Name, char const* Params, const size_t ParamsLen, const void* Argument)
+{
+	CGraphFSMHardwareControlRegister cr;
+	
+	if (NULL == FSM)
+	{
+		formatf("\nDisableFaults: Fpga interface is not initialized!");
+		return(ParamsLen);
+	}
+
+	char onoff;
+    bool OnOff = false;
+
+	//Convert parameters
+    int8_t numfound = sscanf(Params, " %c", &onoff);
+    if (numfound >= 1)
+    {
+		if ( ('Y' == onoff) || ('y' == onoff) || ('T' == onoff) || ('t' == onoff) || ('1' == onoff) ) { OnOff = true; }
+		
+		cr = FSM->ControlRegister;
+		
+		if (OnOff) { cr.GlobalFaultInhibit = 1; }
+		else { cr.GlobalFaultInhibit = 0; }
+		
+		FSM->ControlRegister = cr.all;
+		
+		formatf("\n\nDisableFaults: %c ('%c').\n", OnOff?'1':'0', onoff);
+	}
+	
+	cr = FSM->ControlRegister;
+	formatf("\nDisableFaults: Current value: %c.\n", (bool)(cr.GlobalFaultInhibit)?'1':'0');
+	
+    return(strlen(Params));
+}
+
+int8_t CrashDataCommand(char const* Name, char const* Params, const size_t ParamsLen, const void* Argument)
+{
+	unsigned long A = 0;
+	
+	if (NULL == FSM)
+	{
+		formatf("\n\nCrashDataCommand: Fpga interface is not initialized! Please call InitFpga first!.");
+		return(ParamsLen);
+	}
+	
+	//Convert parameters
+    int8_t numfound = sscanf(Params, "%lX", &A);
+    if (numfound >= 1)
+    {
+		if (0xDEADCAFEUL != A)
+		{
+			formatf("\n\nCrashDataCommand: invalid key: 0x%.8LX.", A);
+			return(ParamsLen);
+		}
+		else
+		{
+			//Test Data Fault:
+			int* TestDFault = (int*)(0xDEADBEE5UL);
+			*TestDFault = 0;
+			return(ParamsLen);
+		}
+	}
+	
+	formatf("\n\nCrashDataCommand: You have been intelligent and not provided the enable key.");
+	return(ParamsLen);
+}
+
+int8_t CrashCodeCommand(char const* Name, char const* Params, const size_t ParamsLen, const void* Argument)
+{
+		unsigned long A = 0;
+	
+	if (NULL == FSM)
+	{
+		formatf("\n\nCrashCodeCommand: Fpga interface is not initialized! Please call InitFpga first!.");
+		return(ParamsLen);
+	}
+	
+	//Convert parameters
+    int8_t numfound = sscanf(Params, "%lX", &A);
+    if (numfound >= 1)
+    {
+		if (0xDEADCAFEUL != A)
+		{
+			formatf("\n\nCrashCodeCommand: invalid key: 0x%.8LX.", A);
+			return(ParamsLen);
+		}
+		else
+		{
+			//Test Code Fault:
+			void (*TestCFault)() = (void(*)())(0xDEADBEE5UL); //This value comes up in the opcode register, perhaps indicating an off-by-1 error in the abort decode asm...
+			TestCFault();
+			return(ParamsLen);
+		}
+	}
+	
+	formatf("\n\nCrashCodeCommand: You have been intelligent and not provided the enable key.");
+	return(ParamsLen);
+}
+
+
 //EOF
 

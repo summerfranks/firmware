@@ -50,6 +50,12 @@ int8_t SelectDacCommand(char const* Name, char const* Params, const size_t Param
 int8_t SelectOutputCommand(char const* Name, char const* Params, const size_t ParamsLen, const void* Argument);
 int8_t ClockDacCommand(char const* Name, char const* Params, const size_t ParamsLen, const void* Argument);
 int8_t ConfigDacCommand(char const* Name, char const* Params, const size_t ParamsLen, const void* Argument);
+int8_t HVEnableCommand(char const* Name, char const* Params, const size_t ParamsLen, const void* Argument);
+int8_t LVEnableCommand(char const* Name, char const* Params, const size_t ParamsLen, const void* Argument);
+int8_t ClearFaultsCommand(char const* Name, char const* Params, const size_t ParamsLen, const void* Argument);
+int8_t InhibitFaultsCommand(char const* Name, char const* Params, const size_t ParamsLen, const void* Argument);
+int8_t CrashDataCommand(char const* Name, char const* Params, const size_t ParamsLen, const void* Argument);
+int8_t CrashCodeCommand(char const* Name, char const* Params, const size_t ParamsLen, const void* Argument);
 
 ///The actual table (array) of commands for the system - links with CmdSystem.cpp.o
 extern const Cmd AsciiCmds[];

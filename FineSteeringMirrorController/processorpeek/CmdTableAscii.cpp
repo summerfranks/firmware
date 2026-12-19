@@ -221,6 +221,43 @@ const Cmd AsciiCmds[] =
         "\"ConfigDac <0 - 65535>\": Set/Query D/A dither clock divider (note: values < 100 will kill D/A SPI timing).",
         ConfigDacCommand
     ),
+	
+	Cmd(
+        "HVENABLE",
+        "\"HVEnable <0/1>\": Set/Query High-voltage power supply enable.",
+        HVEnableCommand
+    ),
+
+	Cmd(
+        "LVENABLE",
+        "\"LVEnable <0/1>\": Set/Query Low-voltage power supply enable.",
+        LVEnableCommand
+    ),
+
+	Cmd(
+        "CLEARFAULTS",
+        "\"ClearFaults <0/1>\": Set/Query Latched faults clear signal.",
+        ClearFaultsCommand
+    ),
+
+	Cmd(
+        "INHIBITFAULTS",
+        "\"InhibitFaults <0/1>\": Set/Query Fault inhibit signal.",
+        InhibitFaultsCommand
+    ),
+
+	Cmd(
+        "BUSFAULT",
+        "\"BusFault <0xDEADCAFE>\": Generate a fault...don't do this.",
+        CrashDataCommand
+    ),
+
+	Cmd(
+        "CODEFAULT",
+        "\"CodeFault <0xDEADCAFE>\": Generate a fault...don't do this.",
+        CrashCodeCommand
+    ),
+
 };
 
 //Calculate the number of commands instanciated in the system - links with CmdSystem.cpp.o
